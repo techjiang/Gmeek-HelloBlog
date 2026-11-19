@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://helloblog.eik.cc/post/Debian-cong-ru-men-dao-jing-tong.html">
 <meta property="og:image" content="https://docs.asoe.cn/img/Hello-Logo.svg">
 <title>Debian从入门到精通</title>
-
+<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
 
 
 </head>
@@ -306,21 +306,19 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </tbody>
 </table></markdown-accessiblity-table>
 <p><strong>验证镜像完整性：</strong></p>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 校验 SHA256
-sha256sum -c SHA256SUMS 2&gt;&amp;1 | grep -v 'FAILED' | grep OK
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 校验 SHA256</span>
+sha256sum -c SHA256SUMS <span class="pl-k">2&gt;&amp;1</span> <span class="pl-k">|</span> grep -v <span class="pl-s"><span class="pl-pds">'</span>FAILED<span class="pl-pds">'</span></span> <span class="pl-k">|</span> grep OK
 
-# 校验 GPG 签名
+<span class="pl-c"><span class="pl-c">#</span> 校验 GPG 签名</span>
 gpg --verify SHA256SUMS.sign SHA256SUMS
 
-# 下载签名密钥
-gpg --keyserver keyring.debian.org --recv-keys 647F28654894E3BD457199BE38DBBDC86092693E
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 下载签名密钥</span>
+gpg --keyserver keyring.debian.org --recv-keys 647F28654894E3BD457199BE38DBBDC86092693E</pre></div>
 <h3>2.2 制作启动盘</h3>
 <p><strong>Linux 下：</strong></p>
-<pre lang="bash" class="notranslate"><code class="notranslate">lsblk                                     # 确认 U 盘设备
+<div class="highlight highlight-source-shell"><pre class="notranslate">lsblk                                     <span class="pl-c"><span class="pl-c">#</span> 确认 U 盘设备</span>
 sudo dd if=debian-12.x-amd64-netinst.iso of=/dev/sdX bs=4M status=progress
-sync
-</code></pre>
+sync</pre></div>
 <p><strong>Windows 下（Rufus）：</strong></p>
 <pre class="notranslate"><code class="notranslate">1. 打开 Rufus
 2. 选择 U 盘和 Debian ISO
@@ -403,34 +401,32 @@ swap        内存 1-2 倍  swap  交换分区（内存 ≥ 16GB 可省略）
 /home       剩余空间   ext4    用户数据
 </code></pre>
 <h3>2.5 固件与非自由软件</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># Debian 默认不包含非自由固件（如 WiFi 驱动）
-# 安装时如果缺少固件，可以：
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Debian 默认不包含非自由固件（如 WiFi 驱动）</span>
+<span class="pl-c"><span class="pl-c">#</span> 安装时如果缺少固件，可以：</span>
 
-# 方法 1：使用包含非自由固件的安装镜像
-# 下载 "non-free firmware" 版本的 ISO
+<span class="pl-c"><span class="pl-c">#</span> 方法 1：使用包含非自由固件的安装镜像</span>
+<span class="pl-c"><span class="pl-c">#</span> 下载 "non-free firmware" 版本的 ISO</span>
 
-# 方法 2：安装后手动添加 non-free 源
+<span class="pl-c"><span class="pl-c">#</span> 方法 2：安装后手动添加 non-free 源</span>
 sudo nano /etc/apt/sources.list
-# 添加 non-free non-free-firmware 组件
-# deb http://deb.debian.org/debian bookworm main contrib non-free non-free-firmware
+<span class="pl-c"><span class="pl-c">#</span> 添加 non-free non-free-firmware 组件</span>
+<span class="pl-c"><span class="pl-c">#</span> deb http://deb.debian.org/debian bookworm main contrib non-free non-free-firmware</span>
 
 sudo apt update
-sudo apt install firmware-linux-nonfree   # 通用固件
-sudo apt install firmware-iwlwifi         # Intel WiFi 固件
-sudo apt install firmware-realtek         # Realtek 固件
-</code></pre>
+sudo apt install firmware-linux-nonfree   <span class="pl-c"><span class="pl-c">#</span> 通用固件</span>
+sudo apt install firmware-iwlwifi         <span class="pl-c"><span class="pl-c">#</span> Intel WiFi 固件</span>
+sudo apt install firmware-realtek         <span class="pl-c"><span class="pl-c">#</span> Realtek 固件</span></pre></div>
 <h3>2.6 最小安装与服务器安装</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 最小安装（无桌面）
-# 安装时只勾选 "SSH server" 和 "standard system tools"
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 最小安装（无桌面）</span>
+<span class="pl-c"><span class="pl-c">#</span> 安装时只勾选 "SSH server" 和 "standard system tools"</span>
 
-# 安装后按需添加
-sudo apt install -y task-gnome-desktop    # GNOME 桌面
-sudo apt install -y task-xfce-desktop     # Xfce 桌面
-sudo apt install -y task-kde-desktop      # KDE 桌面
+<span class="pl-c"><span class="pl-c">#</span> 安装后按需添加</span>
+sudo apt install -y task-gnome-desktop    <span class="pl-c"><span class="pl-c">#</span> GNOME 桌面</span>
+sudo apt install -y task-xfce-desktop     <span class="pl-c"><span class="pl-c">#</span> Xfce 桌面</span>
+sudo apt install -y task-kde-desktop      <span class="pl-c"><span class="pl-c">#</span> KDE 桌面</span>
 
-# 服务器常用组件
-sudo apt install -y nginx mysql-server redis-server
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 服务器常用组件</span>
+sudo apt install -y nginx mysql-server redis-server</pre></div>
 <h3>2.7 双系统安装（Windows + Debian）</h3>
 <pre class="notranslate"><code class="notranslate">1. Windows 中压缩磁盘，留出 ≥ 40GB 未分配空间
 2. BIOS 设置：关闭 Secure Boot、Fast Boot
@@ -442,15 +438,14 @@ sudo apt install -y nginx mysql-server redis-server
 <hr>
 <h2>三、初始配置</h2>
 <h3>3.1 配置 apt 源</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 查看当前源
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 查看当前源</span>
 cat /etc/apt/sources.list
 
-# 备份
+<span class="pl-c"><span class="pl-c">#</span> 备份</span>
 sudo cp /etc/apt/sources.list /etc/apt/sources.list.bak
 
-# Debian 12 (bookworm) 配置示例
-sudo nano /etc/apt/sources.list
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> Debian 12 (bookworm) 配置示例</span>
+sudo nano /etc/apt/sources.list</pre></div>
 <p><strong>官方源：</strong></p>
 <pre class="notranslate"><code class="notranslate">deb http://deb.debian.org/debian bookworm main contrib non-free non-free-firmware
 deb http://deb.debian.org/debian bookworm-updates main contrib non-free non-free-firmware
@@ -498,131 +493,122 @@ deb https://mirrors.ustc.edu.cn/debian-security bookworm-security main contrib n
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 更新
-sudo apt update
-</code></pre>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 更新</span>
+sudo apt update</pre></div>
 <p><strong>启用 Backports（获取新版软件）：</strong></p>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 添加 backports 源
-echo "deb https://mirrors.aliyun.com/debian bookworm-backports main contrib non-free non-free-firmware" | sudo tee /etc/apt/sources.list.d/backports.list
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 添加 backports 源</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>deb https://mirrors.aliyun.com/debian bookworm-backports main contrib non-free non-free-firmware<span class="pl-pds">"</span></span> <span class="pl-k">|</span> sudo tee /etc/apt/sources.list.d/backports.list
 
 sudo apt update
 
-# 从 backports 安装
-sudo apt install -t bookworm-backports package_name
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 从 backports 安装</span>
+sudo apt install -t bookworm-backports package_name</pre></div>
 <h3>3.2 系统更新</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">sudo apt update                              # 更新索引
-sudo apt upgrade                             # 升级已安装包
-sudo apt full-upgrade                        # 完整升级（处理依赖变化）
-sudo apt autoremove -y                       # 清理不需要的依赖
-sudo apt autoclean                           # 清理旧包缓存
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo apt update                              <span class="pl-c"><span class="pl-c">#</span> 更新索引</span>
+sudo apt upgrade                             <span class="pl-c"><span class="pl-c">#</span> 升级已安装包</span>
+sudo apt full-upgrade                        <span class="pl-c"><span class="pl-c">#</span> 完整升级（处理依赖变化）</span>
+sudo apt autoremove -y                       <span class="pl-c"><span class="pl-c">#</span> 清理不需要的依赖</span>
+sudo apt autoclean                           <span class="pl-c"><span class="pl-c">#</span> 清理旧包缓存</span>
 
-# 查看可升级的包
+<span class="pl-c"><span class="pl-c">#</span> 查看可升级的包</span>
 apt list --upgradable
 
-# 查看安全更新
-sudo apt list --upgradable | grep security
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 查看安全更新</span>
+sudo apt list --upgradable <span class="pl-k">|</span> grep security</pre></div>
 <h3>3.3 创建 sudo 用户</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># Debian 默认安装后使用 root，建议创建 sudo 用户
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Debian 默认安装后使用 root，建议创建 sudo 用户</span>
 
-# 创建用户
+<span class="pl-c"><span class="pl-c">#</span> 创建用户</span>
 sudo adduser username
 
-# 安装 sudo（最小安装可能未包含）
+<span class="pl-c"><span class="pl-c">#</span> 安装 sudo（最小安装可能未包含）</span>
 su -
 apt install -y sudo
 
-# 将用户加入 sudo 组
+<span class="pl-c"><span class="pl-c">#</span> 将用户加入 sudo 组</span>
 usermod -aG sudo username
 
-# 验证
+<span class="pl-c"><span class="pl-c">#</span> 验证</span>
 su - username
-sudo whoami          # 输出 root
+sudo whoami          <span class="pl-c"><span class="pl-c">#</span> 输出 root</span>
 
-# 配置 sudo 免密码（可选）
+<span class="pl-c"><span class="pl-c">#</span> 配置 sudo 免密码（可选）</span>
 sudo visudo
-# username ALL=(ALL:ALL) NOPASSWD: ALL
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> username ALL=(ALL:ALL) NOPASSWD: ALL</span></pre></div>
 <h3>3.4 设置主机名</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 查看
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 查看</span>
 hostname
 hostnamectl
 
-# 修改（永久）
+<span class="pl-c"><span class="pl-c">#</span> 修改（永久）</span>
 sudo hostnamectl set-hostname debian-server
 
-# 修改 /etc/hosts
+<span class="pl-c"><span class="pl-c">#</span> 修改 /etc/hosts</span>
 sudo nano /etc/hosts
-# 127.0.1.1    debian-server
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 127.0.1.1    debian-server</span></pre></div>
 <h3>3.5 时间与时区</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 设置时区
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 设置时区</span>
 sudo timedatectl set-timezone Asia/Shanghai
 
-# 开启 NTP 同步
-sudo timedatectl set-ntp true
+<span class="pl-c"><span class="pl-c">#</span> 开启 NTP 同步</span>
+sudo timedatectl set-ntp <span class="pl-c1">true</span>
 
-# 查看
+<span class="pl-c"><span class="pl-c">#</span> 查看</span>
 timedatectl
 date
 
-# 手动设置（如 NTP 不可用）
-sudo date -s "2024-01-15 10:30:00"
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 手动设置（如 NTP 不可用）</span>
+sudo date -s <span class="pl-s"><span class="pl-pds">"</span>2024-01-15 10:30:00<span class="pl-pds">"</span></span></pre></div>
 <h3>3.6 中文支持</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 安装中文字体
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 安装中文字体</span>
 sudo apt install -y fonts-wqy-zenhei fonts-wqy-microhei fonts-noto-cjk
 
-# 安装中文输入法（Fcitx5）
+<span class="pl-c"><span class="pl-c">#</span> 安装中文输入法（Fcitx5）</span>
 sudo apt install -y fcitx5 fcitx5-chinese-addons
 
-# 设置环境变量
-cat &gt;&gt; ~/.profile &lt;&lt; 'EOF'
-export GTK_IM_MODULE=fcitx
-export QT_IM_MODULE=fcitx
-export XMODIFIERS=@im=fcitx
-EOF
+<span class="pl-c"><span class="pl-c">#</span> 设置环境变量</span>
+cat <span class="pl-k">&gt;&gt;</span> <span class="pl-k">~</span>/.profile <span class="pl-s"><span class="pl-k">&lt;&lt;</span> '<span class="pl-k">EOF</span>'</span>
+<span class="pl-s">export GTK_IM_MODULE=fcitx</span>
+<span class="pl-s">export QT_IM_MODULE=fcitx</span>
+<span class="pl-s">export XMODIFIERS=@im=fcitx</span>
+<span class="pl-s"><span class="pl-k">EOF</span></span>
 
-# 设置系统语言
+<span class="pl-c"><span class="pl-c">#</span> 设置系统语言</span>
 sudo dpkg-reconfigure locales
-# 选择 zh_CN.UTF-8 UTF-8
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 选择 zh_CN.UTF-8 UTF-8</span></pre></div>
 <h3>3.7 SSH 配置</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 安装 SSH 服务
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 安装 SSH 服务</span>
 sudo apt install -y openssh-server
 
-# 启动
-sudo systemctl enable ssh
+<span class="pl-c"><span class="pl-c">#</span> 启动</span>
+sudo systemctl <span class="pl-c1">enable</span> ssh
 sudo systemctl start ssh
 
-# 远程连接
+<span class="pl-c"><span class="pl-c">#</span> 远程连接</span>
 ssh username@192.168.1.100
 
-# 密钥登录
-ssh-keygen -t ed25519 -C "your_email@example.com"
+<span class="pl-c"><span class="pl-c">#</span> 密钥登录</span>
+ssh-keygen -t ed25519 -C <span class="pl-s"><span class="pl-pds">"</span>your_email@example.com<span class="pl-pds">"</span></span>
 ssh-copy-id username@192.168.1.100
 
-# SSH 客户端配置（~/.ssh/config）
+<span class="pl-c"><span class="pl-c">#</span> SSH 客户端配置（~/.ssh/config）</span>
 Host myserver
     HostName 192.168.1.100
     User username
     Port 22
-    IdentityFile ~/.ssh/id_ed25519
-</code></pre>
+    IdentityFile <span class="pl-k">~</span>/.ssh/id_ed25519</pre></div>
 <p><strong>SSH 服务端安全配置：</strong></p>
-<pre lang="bash" class="notranslate"><code class="notranslate">sudo nano /etc/ssh/sshd_config
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo nano /etc/ssh/sshd_config
 
-Port 2222                       # 修改端口
-PermitRootLogin no              # 禁止 root 登录
-PasswordAuthentication no       # 仅密钥登录
-MaxAuthTries 3                  # 最大尝试次数
-ClientAliveInterval 300         # 空闲超时
+Port 2222                       <span class="pl-c"><span class="pl-c">#</span> 修改端口</span>
+PermitRootLogin no              <span class="pl-c"><span class="pl-c">#</span> 禁止 root 登录</span>
+PasswordAuthentication no       <span class="pl-c"><span class="pl-c">#</span> 仅密钥登录</span>
+MaxAuthTries 3                  <span class="pl-c"><span class="pl-c">#</span> 最大尝试次数</span>
+ClientAliveInterval 300         <span class="pl-c"><span class="pl-c">#</span> 空闲超时</span>
 
-sudo systemctl restart ssh
-</code></pre>
+sudo systemctl restart ssh</pre></div>
 <h3>3.8 基础软件安装</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">sudo apt install -y \
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo apt install -y \
     curl wget git vim nano htop tree unzip zip \
     net-tools openssh-server \
     build-essential \
@@ -630,81 +616,75 @@ sudo systemctl restart ssh
     apt-transport-https ca-certificates gnupg lsb-release \
     sudo bash-completion
 
-# 桌面环境（可选）
-sudo apt install -y task-xfce-desktop    # Xfce（轻量）
-sudo apt install -y task-gnome-desktop   # GNOME
-sudo apt install -y task-kde-desktop     # KDE
+<span class="pl-c"><span class="pl-c">#</span> 桌面环境（可选）</span>
+sudo apt install -y task-xfce-desktop    <span class="pl-c"><span class="pl-c">#</span> Xfce（轻量）</span>
+sudo apt install -y task-gnome-desktop   <span class="pl-c"><span class="pl-c">#</span> GNOME</span>
+sudo apt install -y task-kde-desktop     <span class="pl-c"><span class="pl-c">#</span> KDE</span>
 
-# 常用桌面工具
-sudo apt install -y firefox-esr vlc gparted flameshot terminator
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 常用桌面工具</span>
+sudo apt install -y firefox-esr vlc gparted flameshot terminator</pre></div>
 <hr>
 <h2>四、命令行基础</h2>
 <h3>4.1 终端使用</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 快捷键
-Ctrl + Alt + T        # 打开终端（桌面环境）
-Ctrl + C              # 终止命令
-Ctrl + Z              # 暂停任务（fg / bg）
-Ctrl + D              # 退出 / EOF
-Ctrl + R              # 搜索历史
-Ctrl + L              # 清屏
-Ctrl + A / E          # 行首 / 行尾
-Ctrl + U / K          # 删除行前 / 行后
-Ctrl + W              # 删除前一个单词
-Tab                   # 自动补全
-!!                    # 重复上一条命令
-sudo !!               # sudo 执行上一条命令
-</code></pre>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 快捷键</span>
+Ctrl + Alt + T        <span class="pl-c"><span class="pl-c">#</span> 打开终端（桌面环境）</span>
+Ctrl + C              <span class="pl-c"><span class="pl-c">#</span> 终止命令</span>
+Ctrl + Z              <span class="pl-c"><span class="pl-c">#</span> 暂停任务（fg / bg）</span>
+Ctrl + D              <span class="pl-c"><span class="pl-c">#</span> 退出 / EOF</span>
+Ctrl + R              <span class="pl-c"><span class="pl-c">#</span> 搜索历史</span>
+Ctrl + L              <span class="pl-c"><span class="pl-c">#</span> 清屏</span>
+Ctrl + A / E          <span class="pl-c"><span class="pl-c">#</span> 行首 / 行尾</span>
+Ctrl + U / K          <span class="pl-c"><span class="pl-c">#</span> 删除行前 / 行后</span>
+Ctrl + W              <span class="pl-c"><span class="pl-c">#</span> 删除前一个单词</span>
+Tab                   <span class="pl-c"><span class="pl-c">#</span> 自动补全</span>
+<span class="pl-k">!!</span>                    <span class="pl-c"><span class="pl-c">#</span> 重复上一条命令</span>
+sudo <span class="pl-k">!!</span>               <span class="pl-c"><span class="pl-c">#</span> sudo 执行上一条命令</span></pre></div>
 <h3>4.2 命令帮助</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">man command           # 查看手册
-command --help        # 简要帮助
-info command          # info 文档
-whatis command        # 简要说明
-which command         # 命令位置
-whereis command       # 相关文件
-type command          # 命令类型
-apropos keyword       # 搜索命令
-</code></pre>
+<div class="highlight highlight-source-shell"><pre class="notranslate">man <span class="pl-c1">command</span>           <span class="pl-c"><span class="pl-c">#</span> 查看手册</span>
+<span class="pl-c1">command</span> --help        <span class="pl-c"><span class="pl-c">#</span> 简要帮助</span>
+info <span class="pl-c1">command</span>          <span class="pl-c"><span class="pl-c">#</span> info 文档</span>
+whatis <span class="pl-c1">command</span>        <span class="pl-c"><span class="pl-c">#</span> 简要说明</span>
+which <span class="pl-c1">command</span>         <span class="pl-c"><span class="pl-c">#</span> 命令位置</span>
+whereis <span class="pl-c1">command</span>       <span class="pl-c"><span class="pl-c">#</span> 相关文件</span>
+<span class="pl-c1">type</span> <span class="pl-c1">command</span>          <span class="pl-c"><span class="pl-c">#</span> 命令类型</span>
+apropos keyword       <span class="pl-c"><span class="pl-c">#</span> 搜索命令</span></pre></div>
 <h3>4.3 Shell 环境</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">echo $SHELL           # 当前 Shell
-cat /etc/shells       # 可用 Shell
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c1">echo</span> <span class="pl-smi">$SHELL</span>           <span class="pl-c"><span class="pl-c">#</span> 当前 Shell</span>
+cat /etc/shells       <span class="pl-c"><span class="pl-c">#</span> 可用 Shell</span>
 
-# 安装 Zsh + Oh My Zsh
+<span class="pl-c"><span class="pl-c">#</span> 安装 Zsh + Oh My Zsh</span>
 sudo apt install -y zsh
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-chsh -s $(which zsh)
-</code></pre>
+sh -c <span class="pl-s"><span class="pl-pds">"</span><span class="pl-s"><span class="pl-pds">$(</span>curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh<span class="pl-pds">)</span></span><span class="pl-pds">"</span></span>
+chsh -s <span class="pl-s"><span class="pl-pds">$(</span>which zsh<span class="pl-pds">)</span></span></pre></div>
 <h3>4.4 环境变量</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">echo $PATH            # PATH 变量
-env                   # 所有环境变量
-printenv HOME         # 查看指定变量
-export MY_VAR="val"   # 设置环境变量（临时）
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c1">echo</span> <span class="pl-smi">$PATH</span>            <span class="pl-c"><span class="pl-c">#</span> PATH 变量</span>
+env                   <span class="pl-c"><span class="pl-c">#</span> 所有环境变量</span>
+printenv HOME         <span class="pl-c"><span class="pl-c">#</span> 查看指定变量</span>
+<span class="pl-k">export</span> MY_VAR=<span class="pl-s"><span class="pl-pds">"</span>val<span class="pl-pds">"</span></span>   <span class="pl-c"><span class="pl-c">#</span> 设置环境变量（临时）</span>
 
-# 永久设置
-echo 'export MY_VAR="val"' &gt;&gt; ~/.bashrc
-source ~/.bashrc
+<span class="pl-c"><span class="pl-c">#</span> 永久设置</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">'</span>export MY_VAR="val"<span class="pl-pds">'</span></span> <span class="pl-k">&gt;&gt;</span> <span class="pl-k">~</span>/.bashrc
+<span class="pl-c1">source</span> <span class="pl-k">~</span>/.bashrc
 
-# 系统级设置
+<span class="pl-c"><span class="pl-c">#</span> 系统级设置</span>
 sudo nano /etc/environment
-# PATH="/usr/local/bin:/usr/bin:/bin"
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> PATH="/usr/local/bin:/usr/bin:/bin"</span></pre></div>
 <h3>4.5 Man 手册与文档</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">man 5 passwd          # 查看 passwd 文件格式（第 5 章）
-man 7 signal          # 查看信号（第 7 章）
+<div class="highlight highlight-source-shell"><pre class="notranslate">man 5 passwd          <span class="pl-c"><span class="pl-c">#</span> 查看 passwd 文件格式（第 5 章）</span>
+man 7 signal          <span class="pl-c"><span class="pl-c">#</span> 查看信号（第 7 章）</span>
 
-# man 章节
-# 1  用户命令
-# 2  系统调用
-# 3  C 库函数
-# 4  设备文件
-# 5  文件格式
-# 6  游戏
-# 7  杂项
-# 8  系统管理命令
+<span class="pl-c"><span class="pl-c">#</span> man 章节</span>
+<span class="pl-c"><span class="pl-c">#</span> 1  用户命令</span>
+<span class="pl-c"><span class="pl-c">#</span> 2  系统调用</span>
+<span class="pl-c"><span class="pl-c">#</span> 3  C 库函数</span>
+<span class="pl-c"><span class="pl-c">#</span> 4  设备文件</span>
+<span class="pl-c"><span class="pl-c">#</span> 5  文件格式</span>
+<span class="pl-c"><span class="pl-c">#</span> 6  游戏</span>
+<span class="pl-c"><span class="pl-c">#</span> 7  杂项</span>
+<span class="pl-c"><span class="pl-c">#</span> 8  系统管理命令</span>
 
-# Debian 手册
-sudo apt install -y debian-handbook
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> Debian 手册</span>
+sudo apt install -y debian-handbook</pre></div>
 <hr>
 <h2>五、文件与目录管理</h2>
 <h3>5.1 文件系统结构</h3>
@@ -739,148 +719,142 @@ sudo apt install -y debian-handbook
     └── www       Web 数据
 </code></pre>
 <h3>5.2 目录操作</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">pwd                   # 当前路径
-ls -lha               # 详细列出（含隐藏文件）
-ls -lt                # 按时间排序
-ls -lS                # 按大小排序
-ls -R                 # 递归列出
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c1">pwd</span>                   <span class="pl-c"><span class="pl-c">#</span> 当前路径</span>
+ls -lha               <span class="pl-c"><span class="pl-c">#</span> 详细列出（含隐藏文件）</span>
+ls -lt                <span class="pl-c"><span class="pl-c">#</span> 按时间排序</span>
+ls -lS                <span class="pl-c"><span class="pl-c">#</span> 按大小排序</span>
+ls -R                 <span class="pl-c"><span class="pl-c">#</span> 递归列出</span>
 
-cd /path              # 切换目录
-cd ~ / cd             # 家目录
-cd -                  # 上一个目录
-cd ..                 # 上级目录
+<span class="pl-c1">cd</span> /path              <span class="pl-c"><span class="pl-c">#</span> 切换目录</span>
+<span class="pl-c1">cd</span> <span class="pl-k">~</span> / <span class="pl-c1">cd</span>             <span class="pl-c"><span class="pl-c">#</span> 家目录</span>
+<span class="pl-c1">cd</span> -                  <span class="pl-c"><span class="pl-c">#</span> 上一个目录</span>
+<span class="pl-c1">cd</span> ..                 <span class="pl-c"><span class="pl-c">#</span> 上级目录</span>
 
-mkdir dirname         # 创建目录
-mkdir -p a/b/c        # 递归创建
-rmdir dirname         # 删除空目录
-rm -rf dirname        # 强制递归删除（慎用）
-</code></pre>
+mkdir dirname         <span class="pl-c"><span class="pl-c">#</span> 创建目录</span>
+mkdir -p a/b/c        <span class="pl-c"><span class="pl-c">#</span> 递归创建</span>
+rmdir dirname         <span class="pl-c"><span class="pl-c">#</span> 删除空目录</span>
+rm -rf dirname        <span class="pl-c"><span class="pl-c">#</span> 强制递归删除（慎用）</span></pre></div>
 <h3>5.3 文件操作</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">touch file.txt        # 创建空文件
-cp file1 file2        # 复制
-cp -a src/ dest/      # 递归复制（保留属性）
-mv file1 file2        # 移动/重命名
-rm file.txt           # 删除
-rm -i file.txt        # 交互式删除
-rm -f file.txt        # 强制删除
-ln -s target link     # 软链接
-ln target link        # 硬链接
-</code></pre>
+<div class="highlight highlight-source-shell"><pre class="notranslate">touch file.txt        <span class="pl-c"><span class="pl-c">#</span> 创建空文件</span>
+cp file1 file2        <span class="pl-c"><span class="pl-c">#</span> 复制</span>
+cp -a src/ dest/      <span class="pl-c"><span class="pl-c">#</span> 递归复制（保留属性）</span>
+mv file1 file2        <span class="pl-c"><span class="pl-c">#</span> 移动/重命名</span>
+rm file.txt           <span class="pl-c"><span class="pl-c">#</span> 删除</span>
+rm -i file.txt        <span class="pl-c"><span class="pl-c">#</span> 交互式删除</span>
+rm -f file.txt        <span class="pl-c"><span class="pl-c">#</span> 强制删除</span>
+ln -s target link     <span class="pl-c"><span class="pl-c">#</span> 软链接</span>
+ln target link        <span class="pl-c"><span class="pl-c">#</span> 硬链接</span></pre></div>
 <h3>5.4 文件查看</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">cat file.txt          # 全部内容
-less file.txt         # 分页查看（推荐）
-more file.txt         # 分页
-head -n 20 file.txt   # 前 20 行
-tail -n 20 file.txt   # 后 20 行
-tail -f file.txt      # 实时追踪
-wc -l file.txt        # 行数
-file file.txt         # 文件类型
-stat file.txt         # 详细信息
-</code></pre>
+<div class="highlight highlight-source-shell"><pre class="notranslate">cat file.txt          <span class="pl-c"><span class="pl-c">#</span> 全部内容</span>
+less file.txt         <span class="pl-c"><span class="pl-c">#</span> 分页查看（推荐）</span>
+more file.txt         <span class="pl-c"><span class="pl-c">#</span> 分页</span>
+head -n 20 file.txt   <span class="pl-c"><span class="pl-c">#</span> 前 20 行</span>
+tail -n 20 file.txt   <span class="pl-c"><span class="pl-c">#</span> 后 20 行</span>
+tail -f file.txt      <span class="pl-c"><span class="pl-c">#</span> 实时追踪</span>
+wc -l file.txt        <span class="pl-c"><span class="pl-c">#</span> 行数</span>
+file file.txt         <span class="pl-c"><span class="pl-c">#</span> 文件类型</span>
+stat file.txt         <span class="pl-c"><span class="pl-c">#</span> 详细信息</span></pre></div>
 <h3>5.5 查找文件</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># find
-find / -name "*.conf"                 # 按名称
-find /etc -type f -name "*.conf"      # 查找文件
-find /var -type d -name "log*"        # 查找目录
-find / -size +100M                    # 大于 100M
-find / -mtime -7                      # 7 天内修改
-find / -user www-data                 # 按用户
-find / -perm 755                      # 按权限
-find /tmp -name "*.tmp" -delete       # 查找并删除
-find /var -name "*.log" -exec grep "error" {} \;  # 查找并执行
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> find</span>
+find / -name <span class="pl-s"><span class="pl-pds">"</span>*.conf<span class="pl-pds">"</span></span>                 <span class="pl-c"><span class="pl-c">#</span> 按名称</span>
+find /etc -type f -name <span class="pl-s"><span class="pl-pds">"</span>*.conf<span class="pl-pds">"</span></span>      <span class="pl-c"><span class="pl-c">#</span> 查找文件</span>
+find /var -type d -name <span class="pl-s"><span class="pl-pds">"</span>log*<span class="pl-pds">"</span></span>        <span class="pl-c"><span class="pl-c">#</span> 查找目录</span>
+find / -size +100M                    <span class="pl-c"><span class="pl-c">#</span> 大于 100M</span>
+find / -mtime -7                      <span class="pl-c"><span class="pl-c">#</span> 7 天内修改</span>
+find / -user www-data                 <span class="pl-c"><span class="pl-c">#</span> 按用户</span>
+find / -perm 755                      <span class="pl-c"><span class="pl-c">#</span> 按权限</span>
+find /tmp -name <span class="pl-s"><span class="pl-pds">"</span>*.tmp<span class="pl-pds">"</span></span> -delete       <span class="pl-c"><span class="pl-c">#</span> 查找并删除</span>
+find /var -name <span class="pl-s"><span class="pl-pds">"</span>*.log<span class="pl-pds">"</span></span> -exec grep <span class="pl-s"><span class="pl-pds">"</span>error<span class="pl-pds">"</span></span> {} <span class="pl-cce">\;</span>  <span class="pl-c"><span class="pl-c">#</span> 查找并执行</span>
 
-# locate
+<span class="pl-c"><span class="pl-c">#</span> locate</span>
 sudo apt install -y mlocate
 sudo updatedb
 locate filename
 
-# which / whereis
+<span class="pl-c"><span class="pl-c">#</span> which / whereis</span>
 which python3
-whereis nginx
-</code></pre>
+whereis nginx</pre></div>
 <h3>5.6 文本处理</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># grep
-grep "keyword" file.txt
-grep -r "keyword" /etc/
-grep -i "keyword" file.txt           # 忽略大小写
-grep -n "keyword" file.txt           # 显示行号
-grep -v "keyword" file.txt           # 反向
-grep -c "keyword" file.txt           # 计数
-grep -E "error|warn" file.txt        # 多模式
-grep -A 3 "error" file.txt           # 后 3 行
-grep -B 3 "error" file.txt           # 前 3 行
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> grep</span>
+grep <span class="pl-s"><span class="pl-pds">"</span>keyword<span class="pl-pds">"</span></span> file.txt
+grep -r <span class="pl-s"><span class="pl-pds">"</span>keyword<span class="pl-pds">"</span></span> /etc/
+grep -i <span class="pl-s"><span class="pl-pds">"</span>keyword<span class="pl-pds">"</span></span> file.txt           <span class="pl-c"><span class="pl-c">#</span> 忽略大小写</span>
+grep -n <span class="pl-s"><span class="pl-pds">"</span>keyword<span class="pl-pds">"</span></span> file.txt           <span class="pl-c"><span class="pl-c">#</span> 显示行号</span>
+grep -v <span class="pl-s"><span class="pl-pds">"</span>keyword<span class="pl-pds">"</span></span> file.txt           <span class="pl-c"><span class="pl-c">#</span> 反向</span>
+grep -c <span class="pl-s"><span class="pl-pds">"</span>keyword<span class="pl-pds">"</span></span> file.txt           <span class="pl-c"><span class="pl-c">#</span> 计数</span>
+grep -E <span class="pl-s"><span class="pl-pds">"</span>error|warn<span class="pl-pds">"</span></span> file.txt        <span class="pl-c"><span class="pl-c">#</span> 多模式</span>
+grep -A 3 <span class="pl-s"><span class="pl-pds">"</span>error<span class="pl-pds">"</span></span> file.txt           <span class="pl-c"><span class="pl-c">#</span> 后 3 行</span>
+grep -B 3 <span class="pl-s"><span class="pl-pds">"</span>error<span class="pl-pds">"</span></span> file.txt           <span class="pl-c"><span class="pl-c">#</span> 前 3 行</span>
 
-# sed
-sed 's/old/new/g' file.txt           # 替换
-sed -i 's/old/new/g' file.txt        # 原地替换
-sed -n '5,10p' file.txt              # 打印 5-10 行
-sed '3d' file.txt                    # 删除第 3 行
+<span class="pl-c"><span class="pl-c">#</span> sed</span>
+sed <span class="pl-s"><span class="pl-pds">'</span>s/old/new/g<span class="pl-pds">'</span></span> file.txt           <span class="pl-c"><span class="pl-c">#</span> 替换</span>
+sed -i <span class="pl-s"><span class="pl-pds">'</span>s/old/new/g<span class="pl-pds">'</span></span> file.txt        <span class="pl-c"><span class="pl-c">#</span> 原地替换</span>
+sed -n <span class="pl-s"><span class="pl-pds">'</span>5,10p<span class="pl-pds">'</span></span> file.txt              <span class="pl-c"><span class="pl-c">#</span> 打印 5-10 行</span>
+sed <span class="pl-s"><span class="pl-pds">'</span>3d<span class="pl-pds">'</span></span> file.txt                    <span class="pl-c"><span class="pl-c">#</span> 删除第 3 行</span>
 
-# awk
-awk '{print $1}' file.txt            # 第 1 列
-awk -F: '{print $1}' /etc/passwd     # 指定分隔符
-awk '$3 &gt; 100' file.txt              # 条件过滤
-awk '{sum+=$1} END {print sum}'      # 求和
+<span class="pl-c"><span class="pl-c">#</span> awk</span>
+awk <span class="pl-s"><span class="pl-pds">'</span>{print $1}<span class="pl-pds">'</span></span> file.txt            <span class="pl-c"><span class="pl-c">#</span> 第 1 列</span>
+awk -F: <span class="pl-s"><span class="pl-pds">'</span>{print $1}<span class="pl-pds">'</span></span> /etc/passwd     <span class="pl-c"><span class="pl-c">#</span> 指定分隔符</span>
+awk <span class="pl-s"><span class="pl-pds">'</span>$3 &gt; 100<span class="pl-pds">'</span></span> file.txt              <span class="pl-c"><span class="pl-c">#</span> 条件过滤</span>
+awk <span class="pl-s"><span class="pl-pds">'</span>{sum+=$1} END {print sum}<span class="pl-pds">'</span></span>      <span class="pl-c"><span class="pl-c">#</span> 求和</span>
 
-# sort / uniq
-sort file.txt                        # 排序
-sort -n file.txt                     # 数值排序
-sort -r file.txt                     # 降序
-sort file.txt | uniq -c              # 去重计数
+<span class="pl-c"><span class="pl-c">#</span> sort / uniq</span>
+sort file.txt                        <span class="pl-c"><span class="pl-c">#</span> 排序</span>
+sort -n file.txt                     <span class="pl-c"><span class="pl-c">#</span> 数值排序</span>
+sort -r file.txt                     <span class="pl-c"><span class="pl-c">#</span> 降序</span>
+sort file.txt <span class="pl-k">|</span> uniq -c              <span class="pl-c"><span class="pl-c">#</span> 去重计数</span>
 
-# cut
+<span class="pl-c"><span class="pl-c">#</span> cut</span>
 cut -d: -f1 /etc/passwd
 cut -c1-10 file.txt
 
-# tr
-echo "hello" | tr 'a-z' 'A-Z'       # 转大写
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> tr</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>hello<span class="pl-pds">"</span></span> <span class="pl-k">|</span> tr <span class="pl-s"><span class="pl-pds">'</span>a-z<span class="pl-pds">'</span></span> <span class="pl-s"><span class="pl-pds">'</span>A-Z<span class="pl-pds">'</span></span>       <span class="pl-c"><span class="pl-c">#</span> 转大写</span></pre></div>
 <h3>5.7 压缩与解压</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">tar -czvf a.tar.gz dir/              # 打包 gzip
-tar -xzvf a.tar.gz                   # 解压 .tar.gz
-tar -xjvf a.tar.bz2                  # 解压 .tar.bz2
-tar -xJvf a.tar.xz                   # 解压 .tar.xz
-tar -tf a.tar.gz                     # 查看内容
+<div class="highlight highlight-source-shell"><pre class="notranslate">tar -czvf a.tar.gz dir/              <span class="pl-c"><span class="pl-c">#</span> 打包 gzip</span>
+tar -xzvf a.tar.gz                   <span class="pl-c"><span class="pl-c">#</span> 解压 .tar.gz</span>
+tar -xjvf a.tar.bz2                  <span class="pl-c"><span class="pl-c">#</span> 解压 .tar.bz2</span>
+tar -xJvf a.tar.xz                   <span class="pl-c"><span class="pl-c">#</span> 解压 .tar.xz</span>
+tar -tf a.tar.gz                     <span class="pl-c"><span class="pl-c">#</span> 查看内容</span>
 
-zip -r a.zip dir/                    # 打包 zip
-unzip a.zip                          # 解压 zip
+zip -r a.zip dir/                    <span class="pl-c"><span class="pl-c">#</span> 打包 zip</span>
+unzip a.zip                          <span class="pl-c"><span class="pl-c">#</span> 解压 zip</span>
 
-gzip file                            # gzip 压缩
-gunzip file.gz                       # gzip 解压
+gzip file                            <span class="pl-c"><span class="pl-c">#</span> gzip 压缩</span>
+gunzip file.gz                       <span class="pl-c"><span class="pl-c">#</span> gzip 解压</span>
 
-# 7z
+<span class="pl-c"><span class="pl-c">#</span> 7z</span>
 sudo apt install -y p7zip-full
 7z x a.7z
 
-# zstd
+<span class="pl-c"><span class="pl-c">#</span> zstd</span>
 sudo apt install -y zstd
 zstd file
-zstd -d file.zst
-</code></pre>
+zstd -d file.zst</pre></div>
 <hr>
 <h2>六、用户与权限管理</h2>
 <h3>6.1 用户管理</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># Debian 特有：默认有 root 用户，sudo 可选
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Debian 特有：默认有 root 用户，sudo 可选</span>
 
-# 创建用户
-sudo adduser username                # 交互式（推荐）
+<span class="pl-c"><span class="pl-c">#</span> 创建用户</span>
+sudo adduser username                <span class="pl-c"><span class="pl-c">#</span> 交互式（推荐）</span>
 sudo useradd -m -s /bin/bash username
 
-# 修改密码
+<span class="pl-c"><span class="pl-c">#</span> 修改密码</span>
 sudo passwd username
-passwd                               # 改自己的密码
+passwd                               <span class="pl-c"><span class="pl-c">#</span> 改自己的密码</span>
 
-# 删除用户
-sudo deluser username                # 删除用户
-sudo userdel -r username             # 删除用户及家目录
+<span class="pl-c"><span class="pl-c">#</span> 删除用户</span>
+sudo deluser username                <span class="pl-c"><span class="pl-c">#</span> 删除用户</span>
+sudo userdel -r username             <span class="pl-c"><span class="pl-c">#</span> 删除用户及家目录</span>
 
-# 修改用户
-sudo usermod -l newname oldname      # 改名
-sudo usermod -d /new/home username   # 改家目录
-sudo usermod -s /bin/zsh username    # 改 Shell
-sudo usermod -aG sudo username       # 加入 sudo 组
+<span class="pl-c"><span class="pl-c">#</span> 修改用户</span>
+sudo usermod -l newname oldname      <span class="pl-c"><span class="pl-c">#</span> 改名</span>
+sudo usermod -d /new/home username   <span class="pl-c"><span class="pl-c">#</span> 改家目录</span>
+sudo usermod -s /bin/zsh username    <span class="pl-c"><span class="pl-c">#</span> 改 Shell</span>
+sudo usermod -aG sudo username       <span class="pl-c"><span class="pl-c">#</span> 加入 sudo 组</span>
 
-# 查看用户
+<span class="pl-c"><span class="pl-c">#</span> 查看用户</span>
 whoami
 who
 w
@@ -889,226 +863,214 @@ groups username
 last
 lastlog
 cat /etc/passwd
-cat /etc/group
-</code></pre>
+cat /etc/group</pre></div>
 <h3>6.2 用户组管理</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">sudo addgroup groupname
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo addgroup groupname
 sudo delgroup groupname
 sudo usermod -aG groupname username
-sudo gpasswd -d username groupname
-</code></pre>
+sudo gpasswd -d username groupname</pre></div>
 <h3>6.3 sudo 与 su</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># su：切换到 root
-su -                  # 切换到 root（需要 root 密码）
-su - username         # 切换到指定用户
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> su：切换到 root</span>
+su -                  <span class="pl-c"><span class="pl-c">#</span> 切换到 root（需要 root 密码）</span>
+su - username         <span class="pl-c"><span class="pl-c">#</span> 切换到指定用户</span>
 
-# sudo：以 root 权限执行命令
-sudo command
-sudo -u username command   # 以指定用户执行
+<span class="pl-c"><span class="pl-c">#</span> sudo：以 root 权限执行命令</span>
+sudo <span class="pl-c1">command</span>
+sudo -u username <span class="pl-c1">command</span>   <span class="pl-c"><span class="pl-c">#</span> 以指定用户执行</span>
 
-# 配置 sudo
+<span class="pl-c"><span class="pl-c">#</span> 配置 sudo</span>
 sudo visudo
 
-# 常用配置
-# username ALL=(ALL:ALL) ALL                # 需要密码
-# username ALL=(ALL:ALL) NOPASSWD: ALL      # 免密码
-# %sudo ALL=(ALL:ALL) ALL                   # sudo 组所有成员
+<span class="pl-c"><span class="pl-c">#</span> 常用配置</span>
+<span class="pl-c"><span class="pl-c">#</span> username ALL=(ALL:ALL) ALL                # 需要密码</span>
+<span class="pl-c"><span class="pl-c">#</span> username ALL=(ALL:ALL) NOPASSWD: ALL      # 免密码</span>
+<span class="pl-c"><span class="pl-c">#</span> %sudo ALL=(ALL:ALL) ALL                   # sudo 组所有成员</span>
 
-# Debian 默认 sudo 组配置
-# %sudo ALL=(ALL:ALL) ALL
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> Debian 默认 sudo 组配置</span>
+<span class="pl-c"><span class="pl-c">#</span> %sudo ALL=(ALL:ALL) ALL</span></pre></div>
 <h3>6.4 文件权限</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 权限：r(4) w(2) x(1)，所有者/组/其他
-# 例：rwxr-xr-x = 755
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 权限：r(4) w(2) x(1)，所有者/组/其他</span>
+<span class="pl-c"><span class="pl-c">#</span> 例：rwxr-xr-x = 755</span>
 
 chmod 755 file
 chmod 644 file
 chmod +x script.sh
 chmod -R 755 dir/
-chmod u+x file                    # 所有者添加执行
-chmod g-w file                    # 组去掉写
-chmod o=r file                    # 其他只读
+chmod u+x file                    <span class="pl-c"><span class="pl-c">#</span> 所有者添加执行</span>
+chmod g-w file                    <span class="pl-c"><span class="pl-c">#</span> 组去掉写</span>
+chmod o=r file                    <span class="pl-c"><span class="pl-c">#</span> 其他只读</span>
 
 sudo chown user:group file
 sudo chown -R user:group dir/
 sudo chgrp groupname file
 
-# 特殊权限
-chmod u+s file                    # SUID
-chmod g+s dir                     # SGID
-chmod +t dir                      # Sticky bit
+<span class="pl-c"><span class="pl-c">#</span> 特殊权限</span>
+chmod u+s file                    <span class="pl-c"><span class="pl-c">#</span> SUID</span>
+chmod g+s dir                     <span class="pl-c"><span class="pl-c">#</span> SGID</span>
+chmod +t dir                      <span class="pl-c"><span class="pl-c">#</span> Sticky bit</span>
 
-# umask
-umask                             # 查看
-umask 022                         # 设置
+<span class="pl-c"><span class="pl-c">#</span> umask</span>
+<span class="pl-c1">umask</span>                             <span class="pl-c"><span class="pl-c">#</span> 查看</span>
+<span class="pl-c1">umask</span> 022                         <span class="pl-c"><span class="pl-c">#</span> 设置</span>
 
-# ACL
+<span class="pl-c"><span class="pl-c">#</span> ACL</span>
 getfacl file
 setfacl -m u:username:rw file
-setfacl -x u:username file
-</code></pre>
+setfacl -x u:username file</pre></div>
 <hr>
 <h2>七、软件包管理</h2>
 <h3>7.1 APT 包管理</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 基本操作
-sudo apt update                              # 更新索引
-sudo apt upgrade                             # 升级
-sudo apt full-upgrade                        # 完整升级
-sudo apt install package_name               # 安装
-sudo apt install -y package_name            # 自动确认
-sudo apt remove package_name                # 卸载（保留配置）
-sudo apt purge package_name                 # 彻底卸载
-sudo apt autoremove                         # 清理依赖
-sudo apt clean                              # 清理缓存
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 基本操作</span>
+sudo apt update                              <span class="pl-c"><span class="pl-c">#</span> 更新索引</span>
+sudo apt upgrade                             <span class="pl-c"><span class="pl-c">#</span> 升级</span>
+sudo apt full-upgrade                        <span class="pl-c"><span class="pl-c">#</span> 完整升级</span>
+sudo apt install package_name               <span class="pl-c"><span class="pl-c">#</span> 安装</span>
+sudo apt install -y package_name            <span class="pl-c"><span class="pl-c">#</span> 自动确认</span>
+sudo apt remove package_name                <span class="pl-c"><span class="pl-c">#</span> 卸载（保留配置）</span>
+sudo apt purge package_name                 <span class="pl-c"><span class="pl-c">#</span> 彻底卸载</span>
+sudo apt autoremove                         <span class="pl-c"><span class="pl-c">#</span> 清理依赖</span>
+sudo apt clean                              <span class="pl-c"><span class="pl-c">#</span> 清理缓存</span>
 
-# 查询
+<span class="pl-c"><span class="pl-c">#</span> 查询</span>
 apt search keyword
 apt show package_name
 apt list --installed
 apt list --upgradable
 apt list --all-versions package_name
-dpkg -l | grep keyword
-dpkg -L package_name                       # 查看安装文件
-dpkg -S /path/to/file                      # 查找文件所属包
-apt-cache depends package_name             # 查看依赖
-apt-cache rdepends package_name            # 反向依赖
-apt-cache policy package_name              # 查看版本来源
+dpkg -l <span class="pl-k">|</span> grep keyword
+dpkg -L package_name                       <span class="pl-c"><span class="pl-c">#</span> 查看安装文件</span>
+dpkg -S /path/to/file                      <span class="pl-c"><span class="pl-c">#</span> 查找文件所属包</span>
+apt-cache depends package_name             <span class="pl-c"><span class="pl-c">#</span> 查看依赖</span>
+apt-cache rdepends package_name            <span class="pl-c"><span class="pl-c">#</span> 反向依赖</span>
+apt-cache policy package_name              <span class="pl-c"><span class="pl-c">#</span> 查看版本来源</span>
 
-# 修复
+<span class="pl-c"><span class="pl-c">#</span> 修复</span>
 sudo apt --fix-broken install
 sudo dpkg --configure -a
-sudo apt reinstall package_name
-</code></pre>
+sudo apt reinstall package_name</pre></div>
 <h3>7.2 dpkg 包管理</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">sudo dpkg -i package.deb                   # 安装 .deb
-sudo dpkg -r package_name                  # 卸载
-sudo dpkg -P package_name                  # 彻底卸载
-sudo dpkg -l                               # 已安装列表
-dpkg -L package_name                       # 文件列表
-dpkg -s package_name                       # 包状态
-dpkg --audit                               # 检查不一致
-</code></pre>
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo dpkg -i package.deb                   <span class="pl-c"><span class="pl-c">#</span> 安装 .deb</span>
+sudo dpkg -r package_name                  <span class="pl-c"><span class="pl-c">#</span> 卸载</span>
+sudo dpkg -P package_name                  <span class="pl-c"><span class="pl-c">#</span> 彻底卸载</span>
+sudo dpkg -l                               <span class="pl-c"><span class="pl-c">#</span> 已安装列表</span>
+dpkg -L package_name                       <span class="pl-c"><span class="pl-c">#</span> 文件列表</span>
+dpkg -s package_name                       <span class="pl-c"><span class="pl-c">#</span> 包状态</span>
+dpkg --audit                               <span class="pl-c"><span class="pl-c">#</span> 检查不一致</span></pre></div>
 <h3>7.3 Backports（获取新版软件）</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># Debian 的特色：backports 仓库提供新版软件
-# 添加 backports 源
-echo "deb https://mirrors.aliyun.com/debian bookworm-backports main contrib non-free non-free-firmware" | sudo tee /etc/apt/sources.list.d/backports.list
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Debian 的特色：backports 仓库提供新版软件</span>
+<span class="pl-c"><span class="pl-c">#</span> 添加 backports 源</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>deb https://mirrors.aliyun.com/debian bookworm-backports main contrib non-free non-free-firmware<span class="pl-pds">"</span></span> <span class="pl-k">|</span> sudo tee /etc/apt/sources.list.d/backports.list
 
 sudo apt update
 
-# 从 backports 安装
+<span class="pl-c"><span class="pl-c">#</span> 从 backports 安装</span>
 sudo apt install -t bookworm-backports package_name
 
-# 查看可用的 backports 包
-apt list -t bookworm-backports 2&gt;/dev/null | grep backports
+<span class="pl-c"><span class="pl-c">#</span> 查看可用的 backports 包</span>
+apt list -t bookworm-backports <span class="pl-k">2&gt;</span>/dev/null <span class="pl-k">|</span> grep backports
 
-# 设置默认优先使用 backports（不推荐全局设置）
+<span class="pl-c"><span class="pl-c">#</span> 设置默认优先使用 backports（不推荐全局设置）</span>
 sudo nano /etc/apt/preferences.d/backports
-# Package: *
-# Pin: release a=bookworm-backports
-# Pin-Priority: 100
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> Package: *</span>
+<span class="pl-c"><span class="pl-c">#</span> Pin: release a=bookworm-backports</span>
+<span class="pl-c"><span class="pl-c">#</span> Pin-Priority: 100</span></pre></div>
 <h3>7.4 第三方软件安装</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># .deb 包
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> .deb 包</span>
 sudo dpkg -i package.deb
-sudo apt install -f                     # 修复依赖
+sudo apt install -f                     <span class="pl-c"><span class="pl-c">#</span> 修复依赖</span>
 
-# 源码编译
+<span class="pl-c"><span class="pl-c">#</span> 源码编译</span>
 tar -xzf source.tar.gz
-cd source
+<span class="pl-c1">cd</span> <span class="pl-c1">source</span>
 ./configure
 make
 sudo make install
 sudo make uninstall
 
-# Snap（需要手动安装）
+<span class="pl-c"><span class="pl-c">#</span> Snap（需要手动安装）</span>
 sudo apt install -y snapd
 sudo ln -s /var/lib/snapd/snap /snap
 sudo snap install package_name
 
-# Flatpak
+<span class="pl-c"><span class="pl-c">#</span> Flatpak</span>
 sudo apt install -y flatpak
 sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 flatpak install flathub package_name
 
-# Python 包
+<span class="pl-c"><span class="pl-c">#</span> Python 包</span>
 pip3 install package_name
-pip3 install --break-system-packages package_name   # Debian 12+
+pip3 install --break-system-packages package_name   <span class="pl-c"><span class="pl-c">#</span> Debian 12+</span>
 
-# 从源码安装 .deb
-apt source package_name
-cd package-*/
+<span class="pl-c"><span class="pl-c">#</span> 从源码安装 .deb</span>
+apt <span class="pl-c1">source</span> package_name
+<span class="pl-c1">cd</span> package-<span class="pl-k">*</span>/
 dpkg-buildpackage -us -uc
-sudo dpkg -i ../package_*.deb
-</code></pre>
+sudo dpkg -i ../package_<span class="pl-k">*</span>.deb</pre></div>
 <h3>7.5 软件包固定（Pin）</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 防止某包被升级
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 防止某包被升级</span>
 sudo nano /etc/apt/preferences.d/hold-package
-# Package: package_name
-# Pin: version *
-# Pin-Priority: -1
+<span class="pl-c"><span class="pl-c">#</span> Package: package_name</span>
+<span class="pl-c"><span class="pl-c">#</span> Pin: version *</span>
+<span class="pl-c"><span class="pl-c">#</span> Pin-Priority: -1</span>
 
-# 或使用 apt-mark
+<span class="pl-c"><span class="pl-c">#</span> 或使用 apt-mark</span>
 sudo apt-mark hold package_name
 sudo apt-mark unhold package_name
 apt-mark showhold
 
-# 强制安装特定版本
-sudo apt install package_name=version
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 强制安装特定版本</span>
+sudo apt install package_name=version</pre></div>
 <h3>7.6 构建自己的软件仓库</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 安装 reprepro
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 安装 reprepro</span>
 sudo apt install -y reprepro
 
-# 创建仓库结构
+<span class="pl-c"><span class="pl-c">#</span> 创建仓库结构</span>
 mkdir -p /var/www/repository/conf
-cat &gt; /var/www/repository/conf/distributions &lt;&lt; EOF
-Origin: My Repository
-Label: My Repository
-Codename: bookworm
-Architectures: amd64
-Components: main
-Description: My local repository
-SignWith: YOUR_GPG_KEY_ID
-EOF
+cat <span class="pl-k">&gt;</span> /var/www/repository/conf/distributions <span class="pl-s"><span class="pl-k">&lt;&lt;</span> <span class="pl-k">EOF</span></span>
+<span class="pl-s">Origin: My Repository</span>
+<span class="pl-s">Label: My Repository</span>
+<span class="pl-s">Codename: bookworm</span>
+<span class="pl-s">Architectures: amd64</span>
+<span class="pl-s">Components: main</span>
+<span class="pl-s">Description: My local repository</span>
+<span class="pl-s">SignWith: YOUR_GPG_KEY_ID</span>
+<span class="pl-s"><span class="pl-k">EOF</span></span>
 
-# 添加包
-cd /var/www/repository
+<span class="pl-c"><span class="pl-c">#</span> 添加包</span>
+<span class="pl-c1">cd</span> /var/www/repository
 reprepro includedeb bookworm /path/to/package.deb
 
-# 配置客户端
-echo "deb file:///var/www/repository bookworm main" | sudo tee /etc/apt/sources.list.d/local.list
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 配置客户端</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>deb file:///var/www/repository bookworm main<span class="pl-pds">"</span></span> <span class="pl-k">|</span> sudo tee /etc/apt/sources.list.d/local.list</pre></div>
 <hr>
 <h2>八、网络配置与管理</h2>
 <h3>8.1 网络信息查看</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># IP 地址
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> IP 地址</span>
 ip addr show
 ip a
-ifconfig                       # 需安装 net-tools
+ifconfig                       <span class="pl-c"><span class="pl-c">#</span> 需安装 net-tools</span>
 
-# 路由
+<span class="pl-c"><span class="pl-c">#</span> 路由</span>
 ip route show
 route -n
 
-# DNS
+<span class="pl-c"><span class="pl-c">#</span> DNS</span>
 cat /etc/resolv.conf
-resolvectl status              # systemd-resolved
+resolvectl status              <span class="pl-c"><span class="pl-c">#</span> systemd-resolved</span>
 
-# 连接
-ss -tlnp                       # TCP 监听
-ss -ulnp                       # UDP 监听
-ss -tunap                      # 所有连接
+<span class="pl-c"><span class="pl-c">#</span> 连接</span>
+ss -tlnp                       <span class="pl-c"><span class="pl-c">#</span> TCP 监听</span>
+ss -ulnp                       <span class="pl-c"><span class="pl-c">#</span> UDP 监听</span>
+ss -tunap                      <span class="pl-c"><span class="pl-c">#</span> 所有连接</span>
 
-# 流量
+<span class="pl-c"><span class="pl-c">#</span> 流量</span>
 nload
 iftop
 nethogs
-vnstat
-</code></pre>
+vnstat</pre></div>
 <h3>8.2 网络配置方式</h3>
 <p><strong>方式一：/etc/network/interfaces（传统）</strong></p>
-<pre lang="bash" class="notranslate"><code class="notranslate">sudo nano /etc/network/interfaces
-</code></pre>
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo nano /etc/network/interfaces</pre></div>
 <p><strong>DHCP 配置：</strong></p>
 <pre class="notranslate"><code class="notranslate"># 回环接口
 auto lo
@@ -1134,86 +1096,82 @@ iface wlan0 inet dhcp
     wpa-ssid "WiFi名称"
     wpa-psk "WiFi密码"
 </code></pre>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 重启网络
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 重启网络</span>
 sudo systemctl restart networking
-sudo ifdown eth0 &amp;&amp; sudo ifup eth0
-</code></pre>
+sudo ifdown eth0 <span class="pl-k">&amp;&amp;</span> sudo ifup eth0</pre></div>
 <p><strong>方式二：NetworkManager（桌面环境默认）</strong></p>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 查看连接
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 查看连接</span>
 nmcli device status
 nmcli connection show
 
-# 修改连接
-nmcli connection modify "Wired connection 1" ipv4.addresses 192.168.1.100/24
-nmcli connection modify "Wired connection 1" ipv4.gateway 192.168.1.1
-nmcli connection modify "Wired connection 1" ipv4.dns "8.8.8.8 8.8.4.4"
-nmcli connection modify "Wired connection 1" ipv4.method manual
+<span class="pl-c"><span class="pl-c">#</span> 修改连接</span>
+nmcli connection modify <span class="pl-s"><span class="pl-pds">"</span>Wired connection 1<span class="pl-pds">"</span></span> ipv4.addresses 192.168.1.100/24
+nmcli connection modify <span class="pl-s"><span class="pl-pds">"</span>Wired connection 1<span class="pl-pds">"</span></span> ipv4.gateway 192.168.1.1
+nmcli connection modify <span class="pl-s"><span class="pl-pds">"</span>Wired connection 1<span class="pl-pds">"</span></span> ipv4.dns <span class="pl-s"><span class="pl-pds">"</span>8.8.8.8 8.8.4.4<span class="pl-pds">"</span></span>
+nmcli connection modify <span class="pl-s"><span class="pl-pds">"</span>Wired connection 1<span class="pl-pds">"</span></span> ipv4.method manual
 
-# 生效
-nmcli connection up "Wired connection 1"
+<span class="pl-c"><span class="pl-c">#</span> 生效</span>
+nmcli connection up <span class="pl-s"><span class="pl-pds">"</span>Wired connection 1<span class="pl-pds">"</span></span>
 
-# WiFi
+<span class="pl-c"><span class="pl-c">#</span> WiFi</span>
 nmcli device wifi list
-nmcli device wifi connect "SSID" password "password"
-</code></pre>
+nmcli device wifi connect <span class="pl-s"><span class="pl-pds">"</span>SSID<span class="pl-pds">"</span></span> password <span class="pl-s"><span class="pl-pds">"</span>password<span class="pl-pds">"</span></span></pre></div>
 <h3>8.3 DNS 配置</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 传统方式（/etc/resolv.conf）
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 传统方式（/etc/resolv.conf）</span>
 sudo nano /etc/resolv.conf
-# nameserver 8.8.8.8
-# nameserver 8.8.4.4
-# nameserver 223.5.5.5
+<span class="pl-c"><span class="pl-c">#</span> nameserver 8.8.8.8</span>
+<span class="pl-c"><span class="pl-c">#</span> nameserver 8.8.4.4</span>
+<span class="pl-c"><span class="pl-c">#</span> nameserver 223.5.5.5</span>
 
-# 使用 resolvconf（防止被覆盖）
+<span class="pl-c"><span class="pl-c">#</span> 使用 resolvconf（防止被覆盖）</span>
 sudo apt install -y resolvconf
 sudo nano /etc/resolvconf/resolv.conf.d/head
-# nameserver 8.8.8.8
+<span class="pl-c"><span class="pl-c">#</span> nameserver 8.8.8.8</span>
 sudo resolvconf -u
 
-# hosts 文件
+<span class="pl-c"><span class="pl-c">#</span> hosts 文件</span>
 sudo nano /etc/hosts
-# 192.168.1.100   myserver.local
+<span class="pl-c"><span class="pl-c">#</span> 192.168.1.100   myserver.local</span>
 
-# DNS 查询
+<span class="pl-c"><span class="pl-c">#</span> DNS 查询</span>
 nslookup google.com
 dig google.com
 dig @8.8.8.8 google.com
-host google.com
-</code></pre>
+host google.com</pre></div>
 <h3>8.4 网络排查</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 连通性
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 连通性</span>
 ping -c 4 8.8.8.8
 ping -c 4 google.com
 
-# 路由追踪
+<span class="pl-c"><span class="pl-c">#</span> 路由追踪</span>
 traceroute google.com
 mtr google.com
 
-# 端口测试
+<span class="pl-c"><span class="pl-c">#</span> 端口测试</span>
 nc -zv 192.168.1.100 22
 nmap -p 22,80,443 192.168.1.100
 
-# HTTP 测试
+<span class="pl-c"><span class="pl-c">#</span> HTTP 测试</span>
 curl -I https://google.com
 curl -v https://google.com
 
-# 抓包
+<span class="pl-c"><span class="pl-c">#</span> 抓包</span>
 sudo tcpdump -i eth0 -nn
 sudo tcpdump -i eth0 port 80 -nn -w capture.pcap
 sudo wireshark
 
-# 网卡信息
+<span class="pl-c"><span class="pl-c">#</span> 网卡信息</span>
 ip link show
-ethtool eth0
-</code></pre>
+ethtool eth0</pre></div>
 <h3>8.5 防火墙（iptables / nftables）</h3>
 <p><strong>iptables（传统）：</strong></p>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 安装
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 安装</span>
 sudo apt install -y iptables iptables-persistent
 
-# 查看规则
+<span class="pl-c"><span class="pl-c">#</span> 查看规则</span>
 sudo iptables -L -n -v
 
-# 基本规则
+<span class="pl-c"><span class="pl-c">#</span> 基本规则</span>
 sudo iptables -A INPUT -i lo -j ACCEPT
 sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
 sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
@@ -1221,16 +1179,14 @@ sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT
 sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT
 sudo iptables -A INPUT -j DROP
 
-# 保存规则
-sudo netfilter-persistent save
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 保存规则</span>
+sudo netfilter-persistent save</pre></div>
 <p><strong>nftables（Debian 10+ 默认）：</strong></p>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 查看规则
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 查看规则</span>
 sudo nft list ruleset
 
-# 基本配置
-sudo nano /etc/nftables.conf
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 基本配置</span>
+sudo nano /etc/nftables.conf</pre></div>
 <pre lang="nft" class="notranslate"><code class="notranslate">#!/usr/sbin/nft -f
 flush ruleset
 
@@ -1251,905 +1207,860 @@ table inet filter {
     }
 }
 </code></pre>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 启用
-sudo systemctl enable nftables
-sudo systemctl start nftables
-</code></pre>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 启用</span>
+sudo systemctl <span class="pl-c1">enable</span> nftables
+sudo systemctl start nftables</pre></div>
 <p><strong>UFW（简化防火墙，可选）：</strong></p>
-<pre lang="bash" class="notranslate"><code class="notranslate">sudo apt install -y ufw
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo apt install -y ufw
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
 sudo ufw allow 22/tcp
 sudo ufw allow 80/tcp
 sudo ufw allow 443/tcp
-sudo ufw enable
-sudo ufw status verbose
-</code></pre>
+sudo ufw <span class="pl-c1">enable</span>
+sudo ufw status verbose</pre></div>
 <h3>8.6 代理配置</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 环境变量
-export http_proxy=http://127.0.0.1:7890
-export https_proxy=http://127.0.0.1:7890
-export no_proxy=localhost,127.0.0.1
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 环境变量</span>
+<span class="pl-k">export</span> http_proxy=http://127.0.0.1:7890
+<span class="pl-k">export</span> https_proxy=http://127.0.0.1:7890
+<span class="pl-k">export</span> no_proxy=localhost,127.0.0.1
 
-# 永久配置
-cat &gt;&gt; ~/.bashrc &lt;&lt; 'EOF'
-export http_proxy=http://127.0.0.1:7890
-export https_proxy=http://127.0.0.1:7890
-export no_proxy=localhost,127.0.0.1
-EOF
+<span class="pl-c"><span class="pl-c">#</span> 永久配置</span>
+cat <span class="pl-k">&gt;&gt;</span> <span class="pl-k">~</span>/.bashrc <span class="pl-s"><span class="pl-k">&lt;&lt;</span> '<span class="pl-k">EOF</span>'</span>
+<span class="pl-s">export http_proxy=http://127.0.0.1:7890</span>
+<span class="pl-s">export https_proxy=http://127.0.0.1:7890</span>
+<span class="pl-s">export no_proxy=localhost,127.0.0.1</span>
+<span class="pl-s"><span class="pl-k">EOF</span></span>
 
-# APT 代理
-echo 'Acquire::http::Proxy "http://127.0.0.1:7890";' | sudo tee /etc/apt/apt.conf.d/proxy
+<span class="pl-c"><span class="pl-c">#</span> APT 代理</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">'</span>Acquire::http::Proxy "http://127.0.0.1:7890";<span class="pl-pds">'</span></span> <span class="pl-k">|</span> sudo tee /etc/apt/apt.conf.d/proxy
 
-# Git 代理
-git config --global http.proxy http://127.0.0.1:7890
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> Git 代理</span>
+git config --global http.proxy http://127.0.0.1:7890</pre></div>
 <hr>
 <h2>九、服务与进程管理</h2>
 <h3>9.1 systemd 服务管理</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 基本操作
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 基本操作</span>
 sudo systemctl start service_name
 sudo systemctl stop service_name
 sudo systemctl restart service_name
 sudo systemctl reload service_name
 sudo systemctl status service_name
-sudo systemctl enable service_name
+sudo systemctl <span class="pl-c1">enable</span> service_name
 sudo systemctl disable service_name
 sudo systemctl is-active service_name
 sudo systemctl is-enabled service_name
 
-# 查看服务
+<span class="pl-c"><span class="pl-c">#</span> 查看服务</span>
 systemctl list-units --type=service
 systemctl list-units --type=service --state=running
 systemctl list-units --type=service --state=failed
 systemctl list-unit-files --type=service
 
-# 日志
+<span class="pl-c"><span class="pl-c">#</span> 日志</span>
 journalctl -u service_name
 journalctl -u service_name -f
-journalctl -u service_name --since "1 hour ago"
+journalctl -u service_name --since <span class="pl-s"><span class="pl-pds">"</span>1 hour ago<span class="pl-pds">"</span></span>
 journalctl -u service_name -n 100
 journalctl -p err
 journalctl --disk-usage
-sudo journalctl --vacuum-size=100M
-</code></pre>
+sudo journalctl --vacuum-size=100M</pre></div>
 <h3>9.2 自定义 systemd 服务</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">sudo nano /etc/systemd/system/myapp.service
-</code></pre>
-<pre lang="ini" class="notranslate"><code class="notranslate">[Unit]
-Description=My Application
-After=network.target
-Wants=network.target
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo nano /etc/systemd/system/myapp.service</pre></div>
+<div class="highlight highlight-source-ini"><pre class="notranslate"><span class="pl-en">[Unit]</span>
+<span class="pl-k">Description</span>=My Application
+<span class="pl-k">After</span>=network.target
+<span class="pl-k">Wants</span>=network.target
 
-[Service]
-Type=simple
-User=www-data
-Group=www-data
-WorkingDirectory=/opt/myapp
-ExecStart=/usr/bin/python3 /opt/myapp/app.py
-ExecStop=/bin/kill -s TERM $MAINPID
-Restart=always
-RestartSec=5
-StandardOutput=journal
-StandardError=journal
-Environment=NODE_ENV=production
+<span class="pl-en">[Service]</span>
+<span class="pl-k">Type</span>=simple
+<span class="pl-k">User</span>=www-data
+<span class="pl-k">Group</span>=www-data
+<span class="pl-k">WorkingDirectory</span>=/opt/myapp
+<span class="pl-k">ExecStart</span>=/usr/bin/python3 /opt/myapp/app.py
+<span class="pl-k">ExecStop</span>=/bin/kill -s TERM $MAINPID
+<span class="pl-k">Restart</span>=always
+<span class="pl-k">RestartSec</span>=5
+<span class="pl-k">StandardOutput</span>=journal
+<span class="pl-k">StandardError</span>=journal
+<span class="pl-k">Environment</span>=<span class="pl-k">NODE_ENV</span>=production
 
-[Install]
-WantedBy=multi-user.target
-</code></pre>
-<pre lang="bash" class="notranslate"><code class="notranslate">sudo systemctl daemon-reload
+<span class="pl-en">[Install]</span>
+<span class="pl-k">WantedBy</span>=multi-user.target</pre></div>
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo systemctl daemon-reload
 sudo systemctl start myapp
-sudo systemctl enable myapp
+sudo systemctl <span class="pl-c1">enable</span> myapp
 sudo systemctl status myapp
-journalctl -u myapp -f
-</code></pre>
+journalctl -u myapp -f</pre></div>
 <h3>9.3 进程管理</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 查看进程
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 查看进程</span>
 ps aux
-ps -ef | grep nginx
-ps aux --sort=-%mem | head
-ps aux --sort=-%cpu | head
+ps -ef <span class="pl-k">|</span> grep nginx
+ps aux --sort=-%mem <span class="pl-k">|</span> head
+ps aux --sort=-%cpu <span class="pl-k">|</span> head
 top
 htop
-pgrep -f "process_name"
+pgrep -f <span class="pl-s"><span class="pl-pds">"</span>process_name<span class="pl-pds">"</span></span>
 pgrep -u username
 
-# 管理进程
-kill PID
-kill -9 PID
+<span class="pl-c"><span class="pl-c">#</span> 管理进程</span>
+<span class="pl-c1">kill</span> PID
+<span class="pl-c1">kill</span> -9 PID
 killall process_name
-pkill -f "pattern"
+pkill -f <span class="pl-s"><span class="pl-pds">"</span>pattern<span class="pl-pds">"</span></span>
 
-# 后台运行
-command &amp;
-nohup command &gt; output.log 2&gt;&amp;1 &amp;
+<span class="pl-c"><span class="pl-c">#</span> 后台运行</span>
+<span class="pl-c1">command</span> <span class="pl-k">&amp;</span>
+nohup <span class="pl-c1">command</span> <span class="pl-k">&gt;</span> output.log <span class="pl-k">2&gt;&amp;1</span> <span class="pl-k">&amp;</span>
 screen -S session_name
-tmux new -s session_name
-</code></pre>
+tmux new -s session_name</pre></div>
 <h3>9.4 定时任务（Cron）</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 编辑当前用户的定时任务
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 编辑当前用户的定时任务</span>
 crontab -e
 
-# 查看
+<span class="pl-c"><span class="pl-c">#</span> 查看</span>
 crontab -l
 
-# 系统级定时任务
+<span class="pl-c"><span class="pl-c">#</span> 系统级定时任务</span>
 sudo nano /etc/crontab
 
-# cron 格式
-# ┌──────────── 分钟 (0-59)
-# │ ┌────────── 小时 (0-23)
-# │ │ ┌──────── 日 (1-31)
-# │ │ │ ┌────── 月 (1-12)
-# │ │ │ │ ┌──── 星期 (0-7, 0和7=周日)
-# * * * * * command
+<span class="pl-c"><span class="pl-c">#</span> cron 格式</span>
+<span class="pl-c"><span class="pl-c">#</span> ┌──────────── 分钟 (0-59)</span>
+<span class="pl-c"><span class="pl-c">#</span> │ ┌────────── 小时 (0-23)</span>
+<span class="pl-c"><span class="pl-c">#</span> │ │ ┌──────── 日 (1-31)</span>
+<span class="pl-c"><span class="pl-c">#</span> │ │ │ ┌────── 月 (1-12)</span>
+<span class="pl-c"><span class="pl-c">#</span> │ │ │ │ ┌──── 星期 (0-7, 0和7=周日)</span>
+<span class="pl-c"><span class="pl-c">#</span> * * * * * command</span>
 
-# 常用示例
-0 2 * * * /root/backup.sh              # 每天凌晨 2 点
-*/5 * * * * /root/check.sh             # 每 5 分钟
-0 0 * * 0 /root/weekly.sh              # 每周日
-0 0 1 * * /root/monthly.sh             # 每月 1 号
+<span class="pl-c"><span class="pl-c">#</span> 常用示例</span>
+0 2 <span class="pl-k">*</span> <span class="pl-k">*</span> <span class="pl-k">*</span> /root/backup.sh              <span class="pl-c"><span class="pl-c">#</span> 每天凌晨 2 点</span>
+<span class="pl-k">*</span>/5 <span class="pl-k">*</span> <span class="pl-k">*</span> <span class="pl-k">*</span> <span class="pl-k">*</span> /root/check.sh             <span class="pl-c"><span class="pl-c">#</span> 每 5 分钟</span>
+0 0 <span class="pl-k">*</span> <span class="pl-k">*</span> 0 /root/weekly.sh              <span class="pl-c"><span class="pl-c">#</span> 每周日</span>
+0 0 1 <span class="pl-k">*</span> <span class="pl-k">*</span> /root/monthly.sh             <span class="pl-c"><span class="pl-c">#</span> 每月 1 号</span>
 
-# anacron（适合不常开机的桌面机）
-sudo apt install -y anacron
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> anacron（适合不常开机的桌面机）</span>
+sudo apt install -y anacron</pre></div>
 <h3>9.5 init.d 脚本（传统 SysVinit）</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># Debian 仍兼容 SysVinit 脚本
-# 位置：/etc/init.d/
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Debian 仍兼容 SysVinit 脚本</span>
+<span class="pl-c"><span class="pl-c">#</span> 位置：/etc/init.d/</span>
 ls /etc/init.d/
 
-# 管理
+<span class="pl-c"><span class="pl-c">#</span> 管理</span>
 sudo /etc/init.d/service_name start
 sudo /etc/init.d/service_name stop
 sudo /etc/init.d/service_name restart
 
-# 注册服务
+<span class="pl-c"><span class="pl-c">#</span> 注册服务</span>
 sudo update-rc.d service_name defaults
 sudo update-rc.d service_name remove
 
-# 查看运行级别
+<span class="pl-c"><span class="pl-c">#</span> 查看运行级别</span>
 runlevel
-who -r
-</code></pre>
+who -r</pre></div>
 <hr>
 <h2>十、磁盘与存储管理</h2>
 <h3>10.1 磁盘信息</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">df -h                           # 文件系统使用
-df -i                           # inode 使用
-du -sh /path                    # 目录大小
-du -sh * | sort -hr             # 排序
+<div class="highlight highlight-source-shell"><pre class="notranslate">df -h                           <span class="pl-c"><span class="pl-c">#</span> 文件系统使用</span>
+df -i                           <span class="pl-c"><span class="pl-c">#</span> inode 使用</span>
+du -sh /path                    <span class="pl-c"><span class="pl-c">#</span> 目录大小</span>
+du -sh <span class="pl-k">*</span> <span class="pl-k">|</span> sort -hr             <span class="pl-c"><span class="pl-c">#</span> 排序</span>
 
-lsblk                           # 块设备
-sudo fdisk -l                   # 分区详情
-sudo parted -l                  # 分区信息
-blkid                           # 分区 UUID
-</code></pre>
+lsblk                           <span class="pl-c"><span class="pl-c">#</span> 块设备</span>
+sudo fdisk -l                   <span class="pl-c"><span class="pl-c">#</span> 分区详情</span>
+sudo parted -l                  <span class="pl-c"><span class="pl-c">#</span> 分区信息</span>
+blkid                           <span class="pl-c"><span class="pl-c">#</span> 分区 UUID</span></pre></div>
 <h3>10.2 分区管理</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># fdisk（MBR）
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> fdisk（MBR）</span>
 sudo fdisk /dev/sdb
-# n 创建、d 删除、p 打印、w 保存
+<span class="pl-c"><span class="pl-c">#</span> n 创建、d 删除、p 打印、w 保存</span>
 
-# parted（GPT）
+<span class="pl-c"><span class="pl-c">#</span> parted（GPT）</span>
 sudo parted /dev/sdb
-# mklabel gpt
-# mkpart primary ext4 0% 50%
-# print / quit
+<span class="pl-c"><span class="pl-c">#</span> mklabel gpt</span>
+<span class="pl-c"><span class="pl-c">#</span> mkpart primary ext4 0% 50%</span>
+<span class="pl-c"><span class="pl-c">#</span> print / quit</span>
 
-# gparted（图形化）
+<span class="pl-c"><span class="pl-c">#</span> gparted（图形化）</span>
 sudo apt install -y gparted
 sudo gparted
 
-# 格式化
+<span class="pl-c"><span class="pl-c">#</span> 格式化</span>
 sudo mkfs.ext4 /dev/sdb1
 sudo mkfs.xfs /dev/sdb1
 sudo mkfs.vfat /dev/sdb1
 sudo mkfs.ntfs /dev/sdb1
-sudo mkswap /dev/sdb2
-</code></pre>
+sudo mkswap /dev/sdb2</pre></div>
 <h3>10.3 挂载管理</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 手动挂载
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 手动挂载</span>
 sudo mount /dev/sdb1 /mnt/data
 sudo mount -o ro /dev/sdb1 /mnt/data
 sudo umount /mnt/data
 
-# 永久挂载（/etc/fstab）
-sudo blkid                            # 获取 UUID
+<span class="pl-c"><span class="pl-c">#</span> 永久挂载（/etc/fstab）</span>
+sudo blkid                            <span class="pl-c"><span class="pl-c">#</span> 获取 UUID</span>
 sudo nano /etc/fstab
-# UUID=xxxx-xxxx  /mnt/data  ext4  defaults  0  2
+<span class="pl-c"><span class="pl-c">#</span> UUID=xxxx-xxxx  /mnt/data  ext4  defaults  0  2</span>
 
-# 测试
+<span class="pl-c"><span class="pl-c">#</span> 测试</span>
 sudo mount -a
 
-# Swap 管理
+<span class="pl-c"><span class="pl-c">#</span> Swap 管理</span>
 sudo swapon /dev/sdb2
 sudo swapoff /dev/sdb2
 swapon --show
-free -h
-</code></pre>
+free -h</pre></div>
 <h3>10.4 LVM 逻辑卷</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 安装
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 安装</span>
 sudo apt install -y lvm2
 
-# 创建物理卷
+<span class="pl-c"><span class="pl-c">#</span> 创建物理卷</span>
 sudo pvcreate /dev/sdb1
 sudo pvs
 
-# 创建卷组
+<span class="pl-c"><span class="pl-c">#</span> 创建卷组</span>
 sudo vgcreate myvg /dev/sdb1
 sudo vgs
 
-# 创建逻辑卷
+<span class="pl-c"><span class="pl-c">#</span> 创建逻辑卷</span>
 sudo lvcreate -L 20G -n mydata myvg
 sudo lvcreate -l 100%FREE -n myhome myvg
 sudo lvs
 
-# 格式化并挂载
+<span class="pl-c"><span class="pl-c">#</span> 格式化并挂载</span>
 sudo mkfs.ext4 /dev/myvg/mydata
 sudo mount /dev/myvg/mydata /mnt/data
 
-# 扩容
+<span class="pl-c"><span class="pl-c">#</span> 扩容</span>
 sudo lvextend -L +10G /dev/myvg/mydata
-sudo resize2fs /dev/myvg/mydata       # ext4
-# sudo xfs_growfs /mnt/data            # XFS
+sudo resize2fs /dev/myvg/mydata       <span class="pl-c"><span class="pl-c">#</span> ext4</span>
+<span class="pl-c"><span class="pl-c">#</span> sudo xfs_growfs /mnt/data            # XFS</span>
 
-# 缩容（ext4）
+<span class="pl-c"><span class="pl-c">#</span> 缩容（ext4）</span>
 sudo umount /mnt/data
 sudo e2fsck -f /dev/myvg/mydata
 sudo resize2fs /dev/myvg/mydata 15G
 sudo lvreduce -L 15G /dev/myvg/mydata
-sudo mount /dev/myvg/mydata /mnt/data
-</code></pre>
+sudo mount /dev/myvg/mydata /mnt/data</pre></div>
 <h3>10.5 RAID 配置</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">sudo apt install -y mdadm
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo apt install -y mdadm
 
-# 创建 RAID 1
+<span class="pl-c"><span class="pl-c">#</span> 创建 RAID 1</span>
 sudo mdadm --create /dev/md0 --level=1 --raid-devices=2 /dev/sdb1 /dev/sdc1
 
-# 查看
+<span class="pl-c"><span class="pl-c">#</span> 查看</span>
 cat /proc/mdstat
 sudo mdadm --detail /dev/md0
 
-# 保存配置
-sudo mdadm --detail --scan &gt;&gt; /etc/mdadm/mdadm.conf
+<span class="pl-c"><span class="pl-c">#</span> 保存配置</span>
+sudo mdadm --detail --scan <span class="pl-k">&gt;&gt;</span> /etc/mdadm/mdadm.conf
 
-# 格式化并挂载
+<span class="pl-c"><span class="pl-c">#</span> 格式化并挂载</span>
 sudo mkfs.ext4 /dev/md0
 sudo mount /dev/md0 /mnt/raid
 
-# 故障处理
+<span class="pl-c"><span class="pl-c">#</span> 故障处理</span>
 sudo mdadm /dev/md0 --fail /dev/sdb1
 sudo mdadm /dev/md0 --remove /dev/sdb1
-sudo mdadm /dev/md0 --add /dev/sdd1
-</code></pre>
+sudo mdadm /dev/md0 --add /dev/sdd1</pre></div>
 <h3>10.6 文件系统检查与修复</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 检查 ext4
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 检查 ext4</span>
 sudo e2fsck -f /dev/sdb1
 
-# 检查 XFS
+<span class="pl-c"><span class="pl-c">#</span> 检查 XFS</span>
 sudo xfs_repair /dev/sdb1
 
-# 查看文件系统信息
+<span class="pl-c"><span class="pl-c">#</span> 查看文件系统信息</span>
 sudo tune2fs -l /dev/sdb1
 
-# 调整 ext4 参数
-sudo tune2fs -m 1 /dev/sdb1           # 减少预留空间为 1%
-sudo tune2fs -c 30 /dev/sdb1          # 每 30 次挂载检查
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 调整 ext4 参数</span>
+sudo tune2fs -m 1 /dev/sdb1           <span class="pl-c"><span class="pl-c">#</span> 减少预留空间为 1%</span>
+sudo tune2fs -c 30 /dev/sdb1          <span class="pl-c"><span class="pl-c">#</span> 每 30 次挂载检查</span></pre></div>
 <hr>
 <h2>十一、Shell 脚本编程</h2>
 <h3>11.1 脚本基础</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">#!/bin/bash
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
 
-# 变量
-name="Debian"
+<span class="pl-c"><span class="pl-c">#</span> 变量</span>
+name=<span class="pl-s"><span class="pl-pds">"</span>Debian<span class="pl-pds">"</span></span>
 version=12
-echo "Hello, $name $version"
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>Hello, <span class="pl-smi">$name</span> <span class="pl-smi">$version</span><span class="pl-pds">"</span></span>
 
-# 只读变量
-readonly PI=3.14159
+<span class="pl-c"><span class="pl-c">#</span> 只读变量</span>
+<span class="pl-k">readonly</span> PI=3.14159
 
-# 特殊变量
-$0                              # 脚本名
-$1 $2 $3                        # 参数
-$#                              # 参数个数
-$@                              # 所有参数
-$?                              # 上一命令退出码
-$$                              # 当前 PID
+<span class="pl-c"><span class="pl-c">#</span> 特殊变量</span>
+<span class="pl-smi">$0</span>                              <span class="pl-c"><span class="pl-c">#</span> 脚本名</span>
+<span class="pl-smi">$1</span> <span class="pl-smi">$2</span> <span class="pl-smi">$3</span>                        <span class="pl-c"><span class="pl-c">#</span> 参数</span>
+<span class="pl-smi">$#</span>                              <span class="pl-c"><span class="pl-c">#</span> 参数个数</span>
+<span class="pl-smi">$@</span>                              <span class="pl-c"><span class="pl-c">#</span> 所有参数</span>
+<span class="pl-smi">$?</span>                              <span class="pl-c"><span class="pl-c">#</span> 上一命令退出码</span>
+<span class="pl-smi">$$</span>                              <span class="pl-c"><span class="pl-c">#</span> 当前 PID</span>
 
-# 字符串操作
-str="Hello, World"
-echo ${#str}                    # 长度
-echo ${str:0:5}                 # 截取
-echo ${str/World/Bash}          # 替换
-echo ${str^^}                   # 转大写
-echo ${str,,}                   # 转小写
+<span class="pl-c"><span class="pl-c">#</span> 字符串操作</span>
+str=<span class="pl-s"><span class="pl-pds">"</span>Hello, World<span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-smi">${<span class="pl-k">#</span>str}</span>                    <span class="pl-c"><span class="pl-c">#</span> 长度</span>
+<span class="pl-c1">echo</span> <span class="pl-smi">${str<span class="pl-k">:</span>0<span class="pl-k">:</span>5}</span>                 <span class="pl-c"><span class="pl-c">#</span> 截取</span>
+<span class="pl-c1">echo</span> <span class="pl-smi">${str<span class="pl-k">/</span>World<span class="pl-k">/</span>Bash}</span>          <span class="pl-c"><span class="pl-c">#</span> 替换</span>
+<span class="pl-c1">echo</span> <span class="pl-smi">${str^^}</span>                   <span class="pl-c"><span class="pl-c">#</span> 转大写</span>
+<span class="pl-c1">echo</span> <span class="pl-smi">${str,,}</span>                   <span class="pl-c"><span class="pl-c">#</span> 转小写</span>
 
-# 算术运算
-a=10; b=3
-echo $(( a + b ))
-echo $(( a - b ))
-echo $(( a * b ))
-echo $(( a / b ))
-echo $(( a % b ))
-echo $(( a ** b ))              # 幂
-(( a++ ))
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 算术运算</span>
+a=10<span class="pl-k">;</span> b=3
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">$((</span> a <span class="pl-k">+</span> b <span class="pl-pds">))</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">$((</span> a <span class="pl-k">-</span> b <span class="pl-pds">))</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">$((</span> a <span class="pl-k">*</span> b <span class="pl-pds">))</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">$((</span> a <span class="pl-k">/</span> b <span class="pl-pds">))</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">$((</span> a <span class="pl-k">%</span> b <span class="pl-pds">))</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">$((</span> a <span class="pl-k">**</span> b <span class="pl-pds">))</span></span>              <span class="pl-c"><span class="pl-c">#</span> 幂</span>
+<span class="pl-s"><span class="pl-pds">((</span> a<span class="pl-k">++</span> <span class="pl-pds">))</span></span></pre></div>
 <h3>11.2 条件判断</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># if 语句
-if [ "$x" -gt 10 ]; then
-    echo "大于 10"
-elif [ "$x" -eq 10 ]; then
-    echo "等于 10"
-else
-    echo "小于 10"
-fi
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> if 语句</span>
+<span class="pl-k">if</span> [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$x</span><span class="pl-pds">"</span></span> <span class="pl-k">-gt</span> 10 ]<span class="pl-k">;</span> <span class="pl-k">then</span>
+    <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>大于 10<span class="pl-pds">"</span></span>
+<span class="pl-k">elif</span> [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$x</span><span class="pl-pds">"</span></span> <span class="pl-k">-eq</span> 10 ]<span class="pl-k">;</span> <span class="pl-k">then</span>
+    <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>等于 10<span class="pl-pds">"</span></span>
+<span class="pl-k">else</span>
+    <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>小于 10<span class="pl-pds">"</span></span>
+<span class="pl-k">fi</span>
 
-# 文件测试
-[ -f file ]        # 是文件
-[ -d dir ]         # 是目录
-[ -e path ]        # 存在
-[ -r file ]        # 可读
-[ -w file ]        # 可写
-[ -x file ]        # 可执行
-[ -s file ]        # 非空
+<span class="pl-c"><span class="pl-c">#</span> 文件测试</span>
+[ <span class="pl-k">-f</span> file ]        <span class="pl-c"><span class="pl-c">#</span> 是文件</span>
+[ <span class="pl-k">-d</span> dir ]         <span class="pl-c"><span class="pl-c">#</span> 是目录</span>
+[ <span class="pl-k">-e</span> path ]        <span class="pl-c"><span class="pl-c">#</span> 存在</span>
+[ <span class="pl-k">-r</span> file ]        <span class="pl-c"><span class="pl-c">#</span> 可读</span>
+[ <span class="pl-k">-w</span> file ]        <span class="pl-c"><span class="pl-c">#</span> 可写</span>
+[ <span class="pl-k">-x</span> file ]        <span class="pl-c"><span class="pl-c">#</span> 可执行</span>
+[ <span class="pl-k">-s</span> file ]        <span class="pl-c"><span class="pl-c">#</span> 非空</span>
 
-# 字符串测试
-[ -z "$str" ]      # 为空
-[ -n "$str" ]      # 非空
-[ "$a" = "$b" ]    # 相等
-[ "$a" != "$b" ]   # 不等
+<span class="pl-c"><span class="pl-c">#</span> 字符串测试</span>
+[ <span class="pl-k">-z</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$str</span><span class="pl-pds">"</span></span> ]      <span class="pl-c"><span class="pl-c">#</span> 为空</span>
+[ <span class="pl-k">-n</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$str</span><span class="pl-pds">"</span></span> ]      <span class="pl-c"><span class="pl-c">#</span> 非空</span>
+[ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$a</span><span class="pl-pds">"</span></span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$b</span><span class="pl-pds">"</span></span> ]    <span class="pl-c"><span class="pl-c">#</span> 相等</span>
+[ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$a</span><span class="pl-pds">"</span></span> <span class="pl-k">!=</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$b</span><span class="pl-pds">"</span></span> ]   <span class="pl-c"><span class="pl-c">#</span> 不等</span>
 
-# 数值测试
-[ "$a" -eq "$b" ]  # 等于
-[ "$a" -ne "$b" ]  # 不等于
-[ "$a" -gt "$b" ]  # 大于
-[ "$a" -lt "$b" ]  # 小于
-[ "$a" -ge "$b" ]  # 大于等于
-[ "$a" -le "$b" ]  # 小于等于
+<span class="pl-c"><span class="pl-c">#</span> 数值测试</span>
+[ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$a</span><span class="pl-pds">"</span></span> <span class="pl-k">-eq</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$b</span><span class="pl-pds">"</span></span> ]  <span class="pl-c"><span class="pl-c">#</span> 等于</span>
+[ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$a</span><span class="pl-pds">"</span></span> <span class="pl-k">-ne</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$b</span><span class="pl-pds">"</span></span> ]  <span class="pl-c"><span class="pl-c">#</span> 不等于</span>
+[ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$a</span><span class="pl-pds">"</span></span> <span class="pl-k">-gt</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$b</span><span class="pl-pds">"</span></span> ]  <span class="pl-c"><span class="pl-c">#</span> 大于</span>
+[ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$a</span><span class="pl-pds">"</span></span> <span class="pl-k">-lt</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$b</span><span class="pl-pds">"</span></span> ]  <span class="pl-c"><span class="pl-c">#</span> 小于</span>
+[ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$a</span><span class="pl-pds">"</span></span> <span class="pl-k">-ge</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$b</span><span class="pl-pds">"</span></span> ]  <span class="pl-c"><span class="pl-c">#</span> 大于等于</span>
+[ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$a</span><span class="pl-pds">"</span></span> <span class="pl-k">-le</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$b</span><span class="pl-pds">"</span></span> ]  <span class="pl-c"><span class="pl-c">#</span> 小于等于</span>
 
-# 逻辑运算
-[ "$a" -gt 5 ] &amp;&amp; [ "$b" -lt 10 ]    # 与
-[ "$a" -gt 5 ] || [ "$b" -lt 10 ]    # 或
+<span class="pl-c"><span class="pl-c">#</span> 逻辑运算</span>
+[ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$a</span><span class="pl-pds">"</span></span> <span class="pl-k">-gt</span> 5 ] <span class="pl-k">&amp;&amp;</span> [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$b</span><span class="pl-pds">"</span></span> <span class="pl-k">-lt</span> 10 ]    <span class="pl-c"><span class="pl-c">#</span> 与</span>
+[ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$a</span><span class="pl-pds">"</span></span> <span class="pl-k">-gt</span> 5 ] <span class="pl-k">||</span> [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$b</span><span class="pl-pds">"</span></span> <span class="pl-k">-lt</span> 10 ]    <span class="pl-c"><span class="pl-c">#</span> 或</span>
 
-# 双括号 / 双方括号
-if (( x &gt; 10 )); then fi
-if [[ "$str" == hello* ]]; then fi
+<span class="pl-c"><span class="pl-c">#</span> 双括号 / 双方括号</span>
+<span class="pl-k">if</span> <span class="pl-s"><span class="pl-pds">((</span> x <span class="pl-k">&gt;</span> <span class="pl-c1">10</span> <span class="pl-pds">))</span></span><span class="pl-k">;</span> <span class="pl-k">then</span> <span class="pl-k">fi</span>
+<span class="pl-k">if</span> [[ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$str</span><span class="pl-pds">"</span></span> <span class="pl-k">==</span> hello<span class="pl-k">*</span> ]]<span class="pl-k">;</span> <span class="pl-k">then</span> <span class="pl-k">fi</span>
 
-# case
-case "$option" in
-    start)  echo "启动" ;;
-    stop)   echo "停止" ;;
-    *)      echo "用法: $0 {start|stop}" ; exit 1 ;;
-esac
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> case</span>
+<span class="pl-k">case</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$option</span><span class="pl-pds">"</span></span> <span class="pl-k">in</span>
+    start)  <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>启动<span class="pl-pds">"</span></span> ;;
+    stop)   <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>停止<span class="pl-pds">"</span></span> ;;
+    <span class="pl-k">*</span>)      <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>用法: <span class="pl-smi">$0</span> {start|stop}<span class="pl-pds">"</span></span> <span class="pl-k">;</span> <span class="pl-c1">exit</span> 1 ;;
+<span class="pl-k">esac</span></pre></div>
 <h3>11.3 循环</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># for
-for i in 1 2 3 4 5; do echo $i; done
-for i in {1..10}; do echo $i; done
-for i in $(seq 1 10); do echo $i; done
-for file in *.txt; do echo "$file"; done
-for ((i=0; i&lt;10; i++)); do echo $i; done
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> for</span>
+<span class="pl-k">for</span> <span class="pl-smi">i</span> <span class="pl-k">in</span> 1 2 3 4 5<span class="pl-k">;</span> <span class="pl-k">do</span> <span class="pl-c1">echo</span> <span class="pl-smi">$i</span><span class="pl-k">;</span> <span class="pl-k">done</span>
+<span class="pl-k">for</span> <span class="pl-smi">i</span> <span class="pl-k">in</span> {1..10}<span class="pl-k">;</span> <span class="pl-k">do</span> <span class="pl-c1">echo</span> <span class="pl-smi">$i</span><span class="pl-k">;</span> <span class="pl-k">done</span>
+<span class="pl-k">for</span> <span class="pl-smi">i</span> <span class="pl-k">in</span> <span class="pl-s"><span class="pl-pds">$(</span>seq 1 10<span class="pl-pds">)</span></span><span class="pl-k">;</span> <span class="pl-k">do</span> <span class="pl-c1">echo</span> <span class="pl-smi">$i</span><span class="pl-k">;</span> <span class="pl-k">done</span>
+<span class="pl-k">for</span> <span class="pl-smi">file</span> <span class="pl-k">in</span> <span class="pl-k">*</span>.txt<span class="pl-k">;</span> <span class="pl-k">do</span> <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$file</span><span class="pl-pds">"</span></span><span class="pl-k">;</span> <span class="pl-k">done</span>
+<span class="pl-k">for</span> <span class="pl-s"><span class="pl-pds">((</span>i<span class="pl-k">=</span><span class="pl-c1">0</span>; i<span class="pl-k">&lt;</span><span class="pl-c1">10</span>; i<span class="pl-k">++</span><span class="pl-pds">))</span></span><span class="pl-k">;</span> <span class="pl-k">do</span> <span class="pl-c1">echo</span> <span class="pl-smi">$i</span><span class="pl-k">;</span> <span class="pl-k">done</span>
 
-# while
-while [ "$count" -lt 10 ]; do
-    echo $count
-    ((count++))
-done
+<span class="pl-c"><span class="pl-c">#</span> while</span>
+<span class="pl-k">while</span> [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$count</span><span class="pl-pds">"</span></span> <span class="pl-k">-lt</span> 10 ]<span class="pl-k">;</span> <span class="pl-k">do</span>
+    <span class="pl-c1">echo</span> <span class="pl-smi">$count</span>
+    <span class="pl-s"><span class="pl-pds">((</span>count<span class="pl-k">++</span><span class="pl-pds">))</span></span>
+<span class="pl-k">done</span>
 
-# 读取文件
-while IFS= read -r line; do
-    echo "$line"
-done &lt; file.txt
+<span class="pl-c"><span class="pl-c">#</span> 读取文件</span>
+<span class="pl-k">while</span> IFS= <span class="pl-c1">read</span> -r line<span class="pl-k">;</span> <span class="pl-k">do</span>
+    <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$line</span><span class="pl-pds">"</span></span>
+<span class="pl-k">done</span> <span class="pl-k">&lt;</span> file.txt
 
-# until
-until [ "$count" -ge 10 ]; do
-    echo $count
-    ((count++))
-done
+<span class="pl-c"><span class="pl-c">#</span> until</span>
+<span class="pl-k">until</span> [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$count</span><span class="pl-pds">"</span></span> <span class="pl-k">-ge</span> 10 ]<span class="pl-k">;</span> <span class="pl-k">do</span>
+    <span class="pl-c1">echo</span> <span class="pl-smi">$count</span>
+    <span class="pl-s"><span class="pl-pds">((</span>count<span class="pl-k">++</span><span class="pl-pds">))</span></span>
+<span class="pl-k">done</span>
 
-# break / continue
-for i in {1..10}; do
-    [ "$i" -eq 5 ] &amp;&amp; continue
-    [ "$i" -eq 8 ] &amp;&amp; break
-    echo $i
-done
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> break / continue</span>
+<span class="pl-k">for</span> <span class="pl-smi">i</span> <span class="pl-k">in</span> {1..10}<span class="pl-k">;</span> <span class="pl-k">do</span>
+    [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$i</span><span class="pl-pds">"</span></span> <span class="pl-k">-eq</span> 5 ] <span class="pl-k">&amp;&amp;</span> <span class="pl-k">continue</span>
+    [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$i</span><span class="pl-pds">"</span></span> <span class="pl-k">-eq</span> 8 ] <span class="pl-k">&amp;&amp;</span> <span class="pl-c1">break</span>
+    <span class="pl-c1">echo</span> <span class="pl-smi">$i</span>
+<span class="pl-k">done</span></pre></div>
 <h3>11.4 函数</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">greet() {
-    local name="$1"
-    echo "Hello, $name!"
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-en">greet</span>() {
+    <span class="pl-k">local</span> name=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$1</span><span class="pl-pds">"</span></span>
+    <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>Hello, <span class="pl-smi">$name</span>!<span class="pl-pds">"</span></span>
 }
-greet "Alice"
+greet <span class="pl-s"><span class="pl-pds">"</span>Alice<span class="pl-pds">"</span></span>
 
-# 返回值
-add() {
-    local result=$(( $1 + $2 ))
-    echo $result
+<span class="pl-c"><span class="pl-c">#</span> 返回值</span>
+<span class="pl-en">add</span>() {
+    <span class="pl-k">local</span> result=<span class="pl-s"><span class="pl-pds">$((</span> <span class="pl-smi">$1</span> <span class="pl-k">+</span> <span class="pl-smi">$2</span> <span class="pl-pds">))</span></span>
+    <span class="pl-c1">echo</span> <span class="pl-smi">$result</span>
 }
-sum=$(add 3 4)
+sum=<span class="pl-s"><span class="pl-pds">$(</span>add 3 4<span class="pl-pds">)</span></span>
 
-# 退出码
-check_file() {
-    [ -f "$1" ] &amp;&amp; return 0 || return 1
+<span class="pl-c"><span class="pl-c">#</span> 退出码</span>
+<span class="pl-en">check_file</span>() {
+    [ <span class="pl-k">-f</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$1</span><span class="pl-pds">"</span></span> ] <span class="pl-k">&amp;&amp;</span> <span class="pl-k">return</span> 0 <span class="pl-k">||</span> <span class="pl-k">return</span> 1
 }
 
-# 递归
-factorial() {
-    if [ "$1" -le 1 ]; then
-        echo 1
-    else
-        local prev=$(factorial $(( $1 - 1 )))
-        echo $(( $1 * prev ))
-    fi
-}
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 递归</span>
+<span class="pl-en">factorial</span>() {
+    <span class="pl-k">if</span> [ <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$1</span><span class="pl-pds">"</span></span> <span class="pl-k">-le</span> 1 ]<span class="pl-k">;</span> <span class="pl-k">then</span>
+        <span class="pl-c1">echo</span> 1
+    <span class="pl-k">else</span>
+        <span class="pl-k">local</span> prev=<span class="pl-s"><span class="pl-pds">$(</span>factorial <span class="pl-s"><span class="pl-pds">$((</span> <span class="pl-smi">$1</span> <span class="pl-k">-</span> <span class="pl-c1">1</span> <span class="pl-pds">))</span></span><span class="pl-pds">)</span></span>
+        <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">$((</span> <span class="pl-smi">$1</span> <span class="pl-k">*</span> prev <span class="pl-pds">))</span></span>
+    <span class="pl-k">fi</span>
+}</pre></div>
 <h3>11.5 数组</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">arr=(apple banana cherry)
-echo ${arr[0]}                   # apple
-echo ${arr[@]}                   # 所有
-echo ${#arr[@]}                  # 长度
-arr[3]="date"
-arr+=("elderberry")
+<div class="highlight highlight-source-shell"><pre class="notranslate">arr=(apple banana cherry)
+<span class="pl-c1">echo</span> <span class="pl-smi">${arr[0]}</span>                   <span class="pl-c"><span class="pl-c">#</span> apple</span>
+<span class="pl-c1">echo</span> <span class="pl-smi">${arr[@]}</span>                   <span class="pl-c"><span class="pl-c">#</span> 所有</span>
+<span class="pl-c1">echo</span> <span class="pl-smi">${<span class="pl-k">#</span>arr[@]}</span>                  <span class="pl-c"><span class="pl-c">#</span> 长度</span>
+arr[3]=<span class="pl-s"><span class="pl-pds">"</span>date<span class="pl-pds">"</span></span>
+arr+=(<span class="pl-s"><span class="pl-pds">"</span>elderberry<span class="pl-pds">"</span></span>)
 
-for item in "${arr[@]}"; do echo "$item"; done
+<span class="pl-k">for</span> <span class="pl-smi">item</span> <span class="pl-k">in</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${arr[@]}</span><span class="pl-pds">"</span></span><span class="pl-k">;</span> <span class="pl-k">do</span> <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$item</span><span class="pl-pds">"</span></span><span class="pl-k">;</span> <span class="pl-k">done</span>
 
-# 关联数组
-declare -A map
-map[name]="Alice"
+<span class="pl-c"><span class="pl-c">#</span> 关联数组</span>
+<span class="pl-k">declare</span> -A map
+map[name]=<span class="pl-s"><span class="pl-pds">"</span>Alice<span class="pl-pds">"</span></span>
 map[age]=25
-echo ${map[name]}
-echo ${!map[@]}                  # 所有键
-</code></pre>
+<span class="pl-c1">echo</span> <span class="pl-smi">${map[name]}</span>
+<span class="pl-c1">echo</span> <span class="pl-smi">${<span class="pl-k">!</span>map[@]}</span>                  <span class="pl-c"><span class="pl-c">#</span> 所有键</span></pre></div>
 <h3>11.6 实用脚本示例</h3>
 <p><strong>系统巡检脚本：</strong></p>
-<pre lang="bash" class="notranslate"><code class="notranslate">#!/bin/bash
-# system_check.sh
-REPORT="/tmp/system_check_$(date +%Y%m%d_%H%M%S).txt"
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
+<span class="pl-c"><span class="pl-c">#</span> system_check.sh</span>
+REPORT=<span class="pl-s"><span class="pl-pds">"</span>/tmp/system_check_<span class="pl-s"><span class="pl-pds">$(</span>date +%Y%m%d_%H%M%S<span class="pl-pds">)</span></span>.txt<span class="pl-pds">"</span></span>
 
 {
-echo "=== 系统巡检报告 ==="
-echo "时间: $(date)"
-echo "主机: $(hostname)"
-echo ""
-echo "=== 系统信息 ==="
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>=== 系统巡检报告 ===<span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>时间: <span class="pl-s"><span class="pl-pds">$(</span>date<span class="pl-pds">)</span></span><span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>主机: <span class="pl-s"><span class="pl-pds">$(</span>hostname<span class="pl-pds">)</span></span><span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>=== 系统信息 ===<span class="pl-pds">"</span></span>
 uname -a
 cat /etc/debian_version
-echo ""
-echo "=== CPU 负载 ==="
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>=== CPU 负载 ===<span class="pl-pds">"</span></span>
 uptime
-echo ""
-echo "=== 内存 ==="
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>=== 内存 ===<span class="pl-pds">"</span></span>
 free -h
-echo ""
-echo "=== 磁盘 ==="
-df -h | grep -E "^/dev"
-echo ""
-echo "=== 网络 ==="
-ss -tlnp | head -10
-echo ""
-echo "=== 失败服务 ==="
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>=== 磁盘 ===<span class="pl-pds">"</span></span>
+df -h <span class="pl-k">|</span> grep -E <span class="pl-s"><span class="pl-pds">"</span>^/dev<span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>=== 网络 ===<span class="pl-pds">"</span></span>
+ss -tlnp <span class="pl-k">|</span> head -10
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>=== 失败服务 ===<span class="pl-pds">"</span></span>
 systemctl list-units --state=failed --no-pager
-echo ""
-echo "=== 最近登录 ==="
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>=== 最近登录 ===<span class="pl-pds">"</span></span>
 last -5
-} &gt; "$REPORT" 2&gt;&amp;1
+} <span class="pl-k">&gt;</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$REPORT</span><span class="pl-pds">"</span></span> <span class="pl-k">2&gt;&amp;1</span>
 
-echo "报告已生成: $REPORT"
-</code></pre>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>报告已生成: <span class="pl-smi">$REPORT</span><span class="pl-pds">"</span></span></pre></div>
 <p><strong>自动备份脚本：</strong></p>
-<pre lang="bash" class="notranslate"><code class="notranslate">#!/bin/bash
-# backup.sh
-BACKUP_DIR="/backup"
-DATE=$(date +%Y%m%d_%H%M%S)
-SOURCE="/var/www/html"
-DB_NAME="mydb"
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
+<span class="pl-c"><span class="pl-c">#</span> backup.sh</span>
+BACKUP_DIR=<span class="pl-s"><span class="pl-pds">"</span>/backup<span class="pl-pds">"</span></span>
+DATE=<span class="pl-s"><span class="pl-pds">$(</span>date +%Y%m%d_%H%M%S<span class="pl-pds">)</span></span>
+SOURCE=<span class="pl-s"><span class="pl-pds">"</span>/var/www/html<span class="pl-pds">"</span></span>
+DB_NAME=<span class="pl-s"><span class="pl-pds">"</span>mydb<span class="pl-pds">"</span></span>
 RETENTION_DAYS=30
 
-mkdir -p "$BACKUP_DIR"
+mkdir -p <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$BACKUP_DIR</span><span class="pl-pds">"</span></span>
 
-# 备份文件
-tar -czf "$BACKUP_DIR/web_${DATE}.tar.gz" "$SOURCE"
+<span class="pl-c"><span class="pl-c">#</span> 备份文件</span>
+tar -czf <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$BACKUP_DIR</span>/web_<span class="pl-smi">${DATE}</span>.tar.gz<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$SOURCE</span><span class="pl-pds">"</span></span>
 
-# 备份数据库
-mysqldump -u root -p"$MYSQL_PASS" "$DB_NAME" | gzip &gt; "$BACKUP_DIR/db_${DATE}.sql.gz"
+<span class="pl-c"><span class="pl-c">#</span> 备份数据库</span>
+mysqldump -u root -p<span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$MYSQL_PASS</span><span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$DB_NAME</span><span class="pl-pds">"</span></span> <span class="pl-k">|</span> gzip <span class="pl-k">&gt;</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$BACKUP_DIR</span>/db_<span class="pl-smi">${DATE}</span>.sql.gz<span class="pl-pds">"</span></span>
 
-# 清理旧备份
-find "$BACKUP_DIR" -name "*.tar.gz" -mtime +$RETENTION_DAYS -delete
-find "$BACKUP_DIR" -name "*.sql.gz" -mtime +$RETENTION_DAYS -delete
+<span class="pl-c"><span class="pl-c">#</span> 清理旧备份</span>
+find <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$BACKUP_DIR</span><span class="pl-pds">"</span></span> -name <span class="pl-s"><span class="pl-pds">"</span>*.tar.gz<span class="pl-pds">"</span></span> -mtime +<span class="pl-smi">$RETENTION_DAYS</span> -delete
+find <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$BACKUP_DIR</span><span class="pl-pds">"</span></span> -name <span class="pl-s"><span class="pl-pds">"</span>*.sql.gz<span class="pl-pds">"</span></span> -mtime +<span class="pl-smi">$RETENTION_DAYS</span> -delete
 
-echo "备份完成: $DATE"
-</code></pre>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>备份完成: <span class="pl-smi">$DATE</span><span class="pl-pds">"</span></span></pre></div>
 <p><strong>日志分析脚本：</strong></p>
-<pre lang="bash" class="notranslate"><code class="notranslate">#!/bin/bash
-LOG="${1:-/var/log/syslog}"
-echo "=== 日志分析: $LOG ==="
-echo ""
-echo "--- 错误统计 ---"
-grep -ic "error" "$LOG"
-echo ""
-echo "--- Top 10 IP ---"
-grep -oE '\b([0-9]{1,3}\.){3}[0-9]{1,3}\b' "$LOG" | sort | uniq -c | sort -rn | head -10
-echo ""
-echo "--- 最近错误 ---"
-grep -i "error" "$LOG" | tail -10
-</code></pre>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
+LOG=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${1<span class="pl-k">:-/</span>var<span class="pl-k">/</span>log<span class="pl-k">/</span>syslog}</span><span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>=== 日志分析: <span class="pl-smi">$LOG</span> ===<span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>--- 错误统计 ---<span class="pl-pds">"</span></span>
+grep -ic <span class="pl-s"><span class="pl-pds">"</span>error<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$LOG</span><span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>--- Top 10 IP ---<span class="pl-pds">"</span></span>
+grep -oE <span class="pl-s"><span class="pl-pds">'</span>\b([0-9]{1,3}\.){3}[0-9]{1,3}\b<span class="pl-pds">'</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$LOG</span><span class="pl-pds">"</span></span> <span class="pl-k">|</span> sort <span class="pl-k">|</span> uniq -c <span class="pl-k">|</span> sort -rn <span class="pl-k">|</span> head -10
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>--- 最近错误 ---<span class="pl-pds">"</span></span>
+grep -i <span class="pl-s"><span class="pl-pds">"</span>error<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$LOG</span><span class="pl-pds">"</span></span> <span class="pl-k">|</span> tail -10</pre></div>
 <hr>
 <h2>十二、开发环境搭建</h2>
 <h3>12.1 Git</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">sudo apt install -y git
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo apt install -y git
 
-git config --global user.name "Your Name"
-git config --global user.email "your@email.com"
+git config --global user.name <span class="pl-s"><span class="pl-pds">"</span>Your Name<span class="pl-pds">"</span></span>
+git config --global user.email <span class="pl-s"><span class="pl-pds">"</span>your@email.com<span class="pl-pds">"</span></span>
 git config --global init.defaultBranch main
 
-# 基本操作
+<span class="pl-c"><span class="pl-c">#</span> 基本操作</span>
 git init
 git clone https://github.com/user/repo.git
-git add .
-git commit -m "message"
+git add <span class="pl-c1">.</span>
+git commit -m <span class="pl-s"><span class="pl-pds">"</span>message<span class="pl-pds">"</span></span>
 git push origin main
 git pull origin main
 
-# 分支
+<span class="pl-c"><span class="pl-c">#</span> 分支</span>
 git branch feature
 git checkout -b feature
 git merge feature
 
-# 查看
+<span class="pl-c"><span class="pl-c">#</span> 查看</span>
 git status
 git log --oneline --graph
-git diff
-</code></pre>
+git diff</pre></div>
 <h3>12.2 Python</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">sudo apt install -y python3 python3-pip python3-venv python3-dev
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo apt install -y python3 python3-pip python3-venv python3-dev
 
-# 虚拟环境
+<span class="pl-c"><span class="pl-c">#</span> 虚拟环境</span>
 python3 -m venv venv
-source venv/bin/activate
+<span class="pl-c1">source</span> venv/bin/activate
 pip install package_name
-pip freeze &gt; requirements.txt
+pip freeze <span class="pl-k">&gt;</span> requirements.txt
 
-# pyenv（管理多版本）
-curl https://pyenv.run | bash
-# 添加到 ~/.bashrc
-export PYENV_ROOT="$HOME/.pyenv"
-export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
+<span class="pl-c"><span class="pl-c">#</span> pyenv（管理多版本）</span>
+curl https://pyenv.run <span class="pl-k">|</span> bash
+<span class="pl-c"><span class="pl-c">#</span> 添加到 ~/.bashrc</span>
+<span class="pl-k">export</span> PYENV_ROOT=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$HOME</span>/.pyenv<span class="pl-pds">"</span></span>
+<span class="pl-k">export</span> PATH=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$PYENV_ROOT</span>/bin:<span class="pl-smi">$PATH</span><span class="pl-pds">"</span></span>
+<span class="pl-c1">eval</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-s"><span class="pl-pds">$(</span>pyenv init -<span class="pl-pds">)</span></span><span class="pl-pds">"</span></span>
 
-# Miniconda
+<span class="pl-c"><span class="pl-c">#</span> Miniconda</span>
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
-bash Miniconda3-latest-Linux-x86_64.sh
-</code></pre>
+bash Miniconda3-latest-Linux-x86_64.sh</pre></div>
 <h3>12.3 Node.js</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># nvm（推荐）
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
-source ~/.bashrc
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> nvm（推荐）</span>
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh <span class="pl-k">|</span> bash
+<span class="pl-c1">source</span> <span class="pl-k">~</span>/.bashrc
 nvm install --lts
 nvm use 20
 
-# 或 NodeSource
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+<span class="pl-c"><span class="pl-c">#</span> 或 NodeSource</span>
+curl -fsSL https://deb.nodesource.com/setup_20.x <span class="pl-k">|</span> sudo -E bash -
 sudo apt install -y nodejs
 
-# npm
+<span class="pl-c"><span class="pl-c">#</span> npm</span>
 npm install package_name
-npm install -g package_name
-</code></pre>
+npm install -g package_name</pre></div>
 <h3>12.4 Java</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">sudo apt install -y openjdk-17-jdk openjdk-17-jre
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo apt install -y openjdk-17-jdk openjdk-17-jre
 
-# 设置 JAVA_HOME
-echo 'export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64' &gt;&gt; ~/.bashrc
-echo 'export PATH=$JAVA_HOME/bin:$PATH' &gt;&gt; ~/.bashrc
+<span class="pl-c"><span class="pl-c">#</span> 设置 JAVA_HOME</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">'</span>export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64<span class="pl-pds">'</span></span> <span class="pl-k">&gt;&gt;</span> <span class="pl-k">~</span>/.bashrc
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">'</span>export PATH=$JAVA_HOME/bin:$PATH<span class="pl-pds">'</span></span> <span class="pl-k">&gt;&gt;</span> <span class="pl-k">~</span>/.bashrc
 
-# Maven / Gradle
+<span class="pl-c"><span class="pl-c">#</span> Maven / Gradle</span>
 sudo apt install -y maven gradle
 
-# SDKMAN
-curl -s "https://get.sdkman.io" | bash
+<span class="pl-c"><span class="pl-c">#</span> SDKMAN</span>
+curl -s <span class="pl-s"><span class="pl-pds">"</span>https://get.sdkman.io<span class="pl-pds">"</span></span> <span class="pl-k">|</span> bash
 sdk install java 21-tem
-sdk install maven
-</code></pre>
+sdk install maven</pre></div>
 <h3>12.5 Docker</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 安装 Docker
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 安装 Docker</span>
 sudo apt install -y ca-certificates curl gnupg
 sudo install -m 0755 -d /etc/apt/keyrings
-curl -fsSL https://download.docker.com/linux/debian/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/debian $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list
+curl -fsSL https://download.docker.com/linux/debian/gpg <span class="pl-k">|</span> sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>deb [arch=<span class="pl-s"><span class="pl-pds">$(</span>dpkg --print-architecture<span class="pl-pds">)</span></span> signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/debian <span class="pl-s"><span class="pl-pds">$(</span>lsb_release -cs<span class="pl-pds">)</span></span> stable<span class="pl-pds">"</span></span> <span class="pl-k">|</span> sudo tee /etc/apt/sources.list.d/docker.list
 
 sudo apt update
 sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 
-# 允许普通用户使用
-sudo usermod -aG docker $USER
+<span class="pl-c"><span class="pl-c">#</span> 允许普通用户使用</span>
+sudo usermod -aG docker <span class="pl-smi">$USER</span>
 newgrp docker
 
-# 验证
+<span class="pl-c"><span class="pl-c">#</span> 验证</span>
 docker --version
 docker run hello-world
 
-# 配置镜像加速
+<span class="pl-c"><span class="pl-c">#</span> 配置镜像加速</span>
 sudo nano /etc/docker/daemon.json
 {
-  "registry-mirrors": ["https://mirror.ccs.tencentyun.com"]
+  <span class="pl-s"><span class="pl-pds">"</span>registry-mirrors<span class="pl-pds">"</span></span>: [<span class="pl-s"><span class="pl-pds">"</span>https://mirror.ccs.tencentyun.com<span class="pl-pds">"</span></span>]
 }
-sudo systemctl restart docker
-</code></pre>
+sudo systemctl restart docker</pre></div>
 <h3>12.6 数据库</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># MySQL / MariaDB
-sudo apt install -y default-mysql-server     # MariaDB
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> MySQL / MariaDB</span>
+sudo apt install -y default-mysql-server     <span class="pl-c"><span class="pl-c">#</span> MariaDB</span>
 sudo mysql_secure_installation
 
-# PostgreSQL
+<span class="pl-c"><span class="pl-c">#</span> PostgreSQL</span>
 sudo apt install -y postgresql postgresql-contrib
 sudo -u postgres psql
 
-# Redis
+<span class="pl-c"><span class="pl-c">#</span> Redis</span>
 sudo apt install -y redis-server
 redis-cli
 
-# SQLite
-sudo apt install -y sqlite3
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> SQLite</span>
+sudo apt install -y sqlite3</pre></div>
 <h3>12.7 编译工具链</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># C/C++ 开发
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> C/C++ 开发</span>
 sudo apt install -y build-essential cmake gdb valgrind
 
-# 常用开发工具
+<span class="pl-c"><span class="pl-c">#</span> 常用开发工具</span>
 sudo apt install -y pkg-config autoconf automake libtool
 
-# 常用开发库
-sudo apt install -y libssl-dev libcurl4-openssl-dev libxml2-dev libsqlite3-dev
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 常用开发库</span>
+sudo apt install -y libssl-dev libcurl4-openssl-dev libxml2-dev libsqlite3-dev</pre></div>
 <hr>
 <h2>十三、服务器运维</h2>
 <h3>13.1 Web 服务器</h3>
 <p><strong>Nginx：</strong></p>
-<pre lang="bash" class="notranslate"><code class="notranslate">sudo apt install -y nginx
-sudo systemctl enable nginx
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo apt install -y nginx
+sudo systemctl <span class="pl-c1">enable</span> nginx
 sudo systemctl start nginx
 
-# 配置文件
+<span class="pl-c"><span class="pl-c">#</span> 配置文件</span>
 /etc/nginx/nginx.conf
 /etc/nginx/sites-available/
 /etc/nginx/sites-enabled/
 
-# 站点配置
+<span class="pl-c"><span class="pl-c">#</span> 站点配置</span>
 sudo nano /etc/nginx/sites-available/mysite
 sudo ln -s /etc/nginx/sites-available/mysite /etc/nginx/sites-enabled/
 sudo nginx -t
-sudo systemctl reload nginx
-</code></pre>
+sudo systemctl reload nginx</pre></div>
 <p><strong>Apache：</strong></p>
-<pre lang="bash" class="notranslate"><code class="notranslate">sudo apt install -y apache2
-sudo systemctl enable apache2
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo apt install -y apache2
+sudo systemctl <span class="pl-c1">enable</span> apache2
 
-# 配置
+<span class="pl-c"><span class="pl-c">#</span> 配置</span>
 /etc/apache2/apache2.conf
 /etc/apache2/sites-available/
 /etc/apache2/sites-enabled/
 
 sudo a2ensite mysite.conf
 sudo a2enmod rewrite
-sudo systemctl reload apache2
-</code></pre>
+sudo systemctl reload apache2</pre></div>
 <h3>13.2 SSL 证书</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># Certbot
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Certbot</span>
 sudo apt install -y certbot python3-certbot-nginx
 
-# Nginx 自动配置
+<span class="pl-c"><span class="pl-c">#</span> Nginx 自动配置</span>
 sudo certbot --nginx -d example.com -d www.example.com
 
-# Apache
+<span class="pl-c"><span class="pl-c">#</span> Apache</span>
 sudo apt install -y python3-certbot-apache
 sudo certbot --apache -d example.com
 
-# 自动续期
+<span class="pl-c"><span class="pl-c">#</span> 自动续期</span>
 sudo certbot renew --dry-run
 
-# 查看
-sudo certbot certificates
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 查看</span>
+sudo certbot certificates</pre></div>
 <h3>13.3 反向代理</h3>
-<pre lang="nginx" class="notranslate"><code class="notranslate"># Nginx 反向代理
-server {
-    listen 80;
-    server_name api.example.com;
+<div class="highlight highlight-source-nginx"><pre class="notranslate"><span class="pl-c"># Nginx 反向代理</span>
+<span class="pl-c1">server</span> <span class="pl-c1">{</span>
+    <span class="pl-c1">listen</span> <span class="pl-c1">80</span><span class="pl-c1">;</span>
+    <span class="pl-c1">server_name</span> api.example.com<span class="pl-c1">;</span>
 
-    location / {
-        proxy_pass http://127.0.0.1:8080;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-}
-</code></pre>
+    <span class="pl-c1">location</span> / <span class="pl-c1">{</span>
+        <span class="pl-c1">proxy_pass</span> <span class="pl-c1">http</span>://<span class="pl-c1">127.0.0.1:8080</span><span class="pl-c1">;</span>
+        <span class="pl-c1">proxy_set_header</span> Host <span class="pl-v">$host</span><span class="pl-c1">;</span>
+        <span class="pl-c1">proxy_set_header</span> X-Real-IP <span class="pl-v">$remote_addr</span><span class="pl-c1">;</span>
+        <span class="pl-c1">proxy_set_header</span> X-Forwarded-For <span class="pl-v">$proxy_add_x_forwarded_for</span><span class="pl-c1">;</span>
+        <span class="pl-c1">proxy_set_header</span> X-Forwarded-Proto <span class="pl-v">$scheme</span><span class="pl-c1">;</span>
+    <span class="pl-c1">}</span>
+<span class="pl-c1">}</span></pre></div>
 <h3>13.4 邮件服务器</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># Postfix（SMTP）
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Postfix（SMTP）</span>
 sudo apt install -y postfix
 sudo dpkg-reconfigure postfix
 
-# Dovecot（IMAP/POP3）
+<span class="pl-c"><span class="pl-c">#</span> Dovecot（IMAP/POP3）</span>
 sudo apt install -y dovecot-imapd dovecot-pop3d
 
-# 管理
-sudo systemctl status postfix dovecot
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 管理</span>
+sudo systemctl status postfix dovecot</pre></div>
 <h3>13.5 DNS 服务器</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># BIND9
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> BIND9</span>
 sudo apt install -y bind9 bind9-utils bind9-doc
 
-# 配置
+<span class="pl-c"><span class="pl-c">#</span> 配置</span>
 sudo nano /etc/bind/named.conf.local
 sudo nano /etc/bind/zones/db.example.com
 
 sudo systemctl restart bind9
-sudo systemctl enable bind9
+sudo systemctl <span class="pl-c1">enable</span> bind9
 
-# 测试
-dig @localhost example.com
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 测试</span>
+dig @localhost example.com</pre></div>
 <h3>13.6 日志管理</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 系统日志
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 系统日志</span>
 /var/log/syslog
 /var/log/auth.log
 /var/log/kern.log
 /var/log/dpkg.log
 
-# logrotate
+<span class="pl-c"><span class="pl-c">#</span> logrotate</span>
 /etc/logrotate.conf
 /etc/logrotate.d/
 
-# 自定义日志轮转
+<span class="pl-c"><span class="pl-c">#</span> 自定义日志轮转</span>
 sudo nano /etc/logrotate.d/myapp
-# /var/log/myapp/*.log {
-#     daily
-#     missingok
-#     rotate 30
-#     compress
-#     notifempty
-#     create 0640 myapp myapp
-# }
+<span class="pl-c"><span class="pl-c">#</span> /var/log/myapp/*.log {</span>
+<span class="pl-c"><span class="pl-c">#</span>     daily</span>
+<span class="pl-c"><span class="pl-c">#</span>     missingok</span>
+<span class="pl-c"><span class="pl-c">#</span>     rotate 30</span>
+<span class="pl-c"><span class="pl-c">#</span>     compress</span>
+<span class="pl-c"><span class="pl-c">#</span>     notifempty</span>
+<span class="pl-c"><span class="pl-c">#</span>     create 0640 myapp myapp</span>
+<span class="pl-c"><span class="pl-c">#</span> }</span>
 
-# journalctl
+<span class="pl-c"><span class="pl-c">#</span> journalctl</span>
 journalctl -f
-journalctl --since "2024-01-15"
-</code></pre>
+journalctl --since <span class="pl-s"><span class="pl-pds">"</span>2024-01-15<span class="pl-pds">"</span></span></pre></div>
 <hr>
 <h2>十四、安全加固</h2>
 <h3>14.1 系统更新策略</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 启用自动安全更新
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 启用自动安全更新</span>
 sudo apt install -y unattended-upgrades
 sudo dpkg-reconfigure unattended-upgrades
 
-# 手动配置
+<span class="pl-c"><span class="pl-c">#</span> 手动配置</span>
 sudo nano /etc/apt/apt.conf.d/50unattended-upgrades
-# Unattended-Upgrade::Allowed-Origins {
-#     "${distro_id}:${distro_codename}-security";
-# };
+<span class="pl-c"><span class="pl-c">#</span> Unattended-Upgrade::Allowed-Origins {</span>
+<span class="pl-c"><span class="pl-c">#</span>     "${distro_id}:${distro_codename}-security";</span>
+<span class="pl-c"><span class="pl-c">#</span> };</span>
 
 sudo nano /etc/apt/apt.conf.d/20auto-upgrades
-# APT::Periodic::Update-Package-Lists "1";
-# APT::Periodic::Unattended-Upgrade "1";
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> APT::Periodic::Update-Package-Lists "1";</span>
+<span class="pl-c"><span class="pl-c">#</span> APT::Periodic::Unattended-Upgrade "1";</span></pre></div>
 <h3>14.2 SSH 安全加固</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">sudo nano /etc/ssh/sshd_config
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo nano /etc/ssh/sshd_config
 
-Port 2222                       # 非默认端口
-PermitRootLogin no              # 禁止 root
-PasswordAuthentication no       # 仅密钥
+Port 2222                       <span class="pl-c"><span class="pl-c">#</span> 非默认端口</span>
+PermitRootLogin no              <span class="pl-c"><span class="pl-c">#</span> 禁止 root</span>
+PasswordAuthentication no       <span class="pl-c"><span class="pl-c">#</span> 仅密钥</span>
 MaxAuthTries 3
 LoginGraceTime 30
 ClientAliveInterval 300
 AllowUsers username
 X11Forwarding no
 
-sudo systemctl restart ssh
-</code></pre>
+sudo systemctl restart ssh</pre></div>
 <h3>14.3 防火墙配置</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># UFW（推荐入门）
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> UFW（推荐入门）</span>
 sudo apt install -y ufw
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
 sudo ufw allow 2222/tcp
 sudo ufw allow 80/tcp
 sudo ufw allow 443/tcp
-sudo ufw enable
+sudo ufw <span class="pl-c1">enable</span>
 
-# 或 nftables（Debian 10+ 默认）
-sudo systemctl enable nftables
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 或 nftables（Debian 10+ 默认）</span>
+sudo systemctl <span class="pl-c1">enable</span> nftables</pre></div>
 <h3>14.4 Fail2Ban</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">sudo apt install -y fail2ban
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo apt install -y fail2ban
 
 sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local
 sudo nano /etc/fail2ban/jail.local
 
-# [DEFAULT]
-# bantime = 3600
-# findtime = 600
-# maxretry = 5
+<span class="pl-c"><span class="pl-c">#</span> [DEFAULT]</span>
+<span class="pl-c"><span class="pl-c">#</span> bantime = 3600</span>
+<span class="pl-c"><span class="pl-c">#</span> findtime = 600</span>
+<span class="pl-c"><span class="pl-c">#</span> maxretry = 5</span>
 
-# [sshd]
-# enabled = true
-# port = 2222
-# maxretry = 3
+<span class="pl-c"><span class="pl-c">#</span> [sshd]</span>
+<span class="pl-c"><span class="pl-c">#</span> enabled = true</span>
+<span class="pl-c"><span class="pl-c">#</span> port = 2222</span>
+<span class="pl-c"><span class="pl-c">#</span> maxretry = 3</span>
 
-sudo systemctl enable fail2ban
+sudo systemctl <span class="pl-c1">enable</span> fail2ban
 sudo systemctl start fail2ban
 
-# 管理
+<span class="pl-c"><span class="pl-c">#</span> 管理</span>
 sudo fail2ban-client status
 sudo fail2ban-client status sshd
-sudo fail2ban-client set sshd unbanip 192.168.1.100
-</code></pre>
+sudo fail2ban-client <span class="pl-c1">set</span> sshd unbanip 192.168.1.100</pre></div>
 <h3>14.5 其他安全措施</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 1. 禁用不需要的服务
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 1. 禁用不需要的服务</span>
 sudo systemctl disable bluetooth cups avahi-daemon
 
-# 2. 文件完整性检查
+<span class="pl-c"><span class="pl-c">#</span> 2. 文件完整性检查</span>
 sudo apt install -y aide
 sudo aideinit
 sudo cp /var/lib/aide/aide.db.new /var/lib/aide/aide.db
 
-# 3. 审计
+<span class="pl-c"><span class="pl-c">#</span> 3. 审计</span>
 sudo apt install -y auditd
 sudo auditctl -w /etc/passwd -p wa -k passwd_changes
 
-# 4. 内核安全参数
+<span class="pl-c"><span class="pl-c">#</span> 4. 内核安全参数</span>
 sudo nano /etc/sysctl.d/99-security.conf
-# net.ipv4.ip_forward = 0
-# net.ipv4.conf.all.accept_redirects = 0
-# kernel.randomize_va_space = 2
-# fs.suid_dumpable = 0
+<span class="pl-c"><span class="pl-c">#</span> net.ipv4.ip_forward = 0</span>
+<span class="pl-c"><span class="pl-c">#</span> net.ipv4.conf.all.accept_redirects = 0</span>
+<span class="pl-c"><span class="pl-c">#</span> kernel.randomize_va_space = 2</span>
+<span class="pl-c"><span class="pl-c">#</span> fs.suid_dumpable = 0</span>
 sudo sysctl --system
 
-# 5. 密码策略
+<span class="pl-c"><span class="pl-c">#</span> 5. 密码策略</span>
 sudo nano /etc/login.defs
-# PASS_MAX_DAYS 90
-# PASS_MIN_DAYS 7
-# PASS_MIN_LEN 12
+<span class="pl-c"><span class="pl-c">#</span> PASS_MAX_DAYS 90</span>
+<span class="pl-c"><span class="pl-c">#</span> PASS_MIN_DAYS 7</span>
+<span class="pl-c"><span class="pl-c">#</span> PASS_MIN_LEN 12</span>
 
-# 6. 查找 SUID 文件
-sudo find / -perm -4000 -type f 2&gt;/dev/null
+<span class="pl-c"><span class="pl-c">#</span> 6. 查找 SUID 文件</span>
+sudo find / -perm -4000 -type f <span class="pl-k">2&gt;</span>/dev/null
 
-# 7. Debian 安全公告
-# 订阅 debian-security-announce 邮件列表
-# https://www.debian.org/security/
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 7. Debian 安全公告</span>
+<span class="pl-c"><span class="pl-c">#</span> 订阅 debian-security-announce 邮件列表</span>
+<span class="pl-c"><span class="pl-c">#</span> https://www.debian.org/security/</span></pre></div>
 <hr>
 <h2>十五、性能优化与监控</h2>
 <h3>15.1 监控工具</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># CPU
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> CPU</span>
 top / htop
 mpstat 1
 vmstat 1
 sar -u 1
 
-# 内存
+<span class="pl-c"><span class="pl-c">#</span> 内存</span>
 free -h
 vmstat 1
 
-# 磁盘
+<span class="pl-c"><span class="pl-c">#</span> 磁盘</span>
 iostat -xz 1
 iotop
 df -h
 
-# 网络
+<span class="pl-c"><span class="pl-c">#</span> 网络</span>
 iftop
 nethogs
 nload
 
-# 综合
+<span class="pl-c"><span class="pl-c">#</span> 综合</span>
 dstat
-glances            # sudo apt install glances
-nmon               # sudo apt install nmon
-</code></pre>
+glances            <span class="pl-c"><span class="pl-c">#</span> sudo apt install glances</span>
+nmon               <span class="pl-c"><span class="pl-c">#</span> sudo apt install nmon</span></pre></div>
 <h3>15.2 性能优化</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 内核参数优化
-sudo nano /etc/sysctl.d/99-tuning.conf
-</code></pre>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 内核参数优化</span>
+sudo nano /etc/sysctl.d/99-tuning.conf</pre></div>
 <pre class="notranslate"><code class="notranslate"># 网络
 net.core.somaxconn = 65535
 net.ipv4.tcp_max_syn_backlog = 65535
@@ -2165,64 +2076,60 @@ vm.dirty_ratio = 15
 fs.file-max = 2097152
 fs.inotify.max_user_watches = 524288
 </code></pre>
-<pre lang="bash" class="notranslate"><code class="notranslate">sudo sysctl --system
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo sysctl --system
 
-# 文件描述符
+<span class="pl-c"><span class="pl-c">#</span> 文件描述符</span>
 sudo nano /etc/security/limits.conf
-# * soft nofile 65535
-# * hard nofile 65535
+<span class="pl-c"><span class="pl-c">#</span> * soft nofile 65535</span>
+<span class="pl-c"><span class="pl-c">#</span> * hard nofile 65535</span>
 
-# I/O 调度器
+<span class="pl-c"><span class="pl-c">#</span> I/O 调度器</span>
 cat /sys/block/sda/queue/scheduler
-echo mq-deadline | sudo tee /sys/block/sda/queue/scheduler
+<span class="pl-c1">echo</span> mq-deadline <span class="pl-k">|</span> sudo tee /sys/block/sda/queue/scheduler
 
-# CPU 性能模式
+<span class="pl-c"><span class="pl-c">#</span> CPU 性能模式</span>
 sudo apt install -y cpufrequtils
-sudo cpufreq-set -g performance
-</code></pre>
+sudo cpufreq-set -g performance</pre></div>
 <h3>15.3 日志优化</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">sudo nano /etc/systemd/journald.conf
-# SystemMaxUse=200M
-# MaxRetentionSec=1month
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo nano /etc/systemd/journald.conf
+<span class="pl-c"><span class="pl-c">#</span> SystemMaxUse=200M</span>
+<span class="pl-c"><span class="pl-c">#</span> MaxRetentionSec=1month</span>
 
 sudo systemctl restart systemd-journald
-sudo journalctl --vacuum-size=100M
-</code></pre>
+sudo journalctl --vacuum-size=100M</pre></div>
 <hr>
 <h2>十六、备份与恢复</h2>
 <h3>16.1 rsync 备份</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 本地备份
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 本地备份</span>
 rsync -avz /source/ /backup/
 
-# 远程备份
+<span class="pl-c"><span class="pl-c">#</span> 远程备份</span>
 rsync -avz /source/ user@remote:/backup/
 
-# 排除文件
+<span class="pl-c"><span class="pl-c">#</span> 排除文件</span>
 rsync -avz --delete \
-    --exclude='.git' \
-    --exclude='node_modules' \
-    --exclude='*.log' \
+    --exclude=<span class="pl-s"><span class="pl-pds">'</span>.git<span class="pl-pds">'</span></span> \
+    --exclude=<span class="pl-s"><span class="pl-pds">'</span>node_modules<span class="pl-pds">'</span></span> \
+    --exclude=<span class="pl-s"><span class="pl-pds">'</span>*.log<span class="pl-pds">'</span></span> \
     /source/ /backup/
 
-# 增量备份（硬链接）
+<span class="pl-c"><span class="pl-c">#</span> 增量备份（硬链接）</span>
 rsync -avz --delete \
     --link-dest=/backup/previous \
     /source/ /backup/current/
 
-# 演练（不实际执行）
-rsync -avzn /source/ /backup/
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 演练（不实际执行）</span>
+rsync -avzn /source/ /backup/</pre></div>
 <h3>16.2 Timeshift 系统快照</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">sudo apt install -y timeshift
+<div class="highlight highlight-source-shell"><pre class="notranslate">sudo apt install -y timeshift
 
-# 图形界面
+<span class="pl-c"><span class="pl-c">#</span> 图形界面</span>
 timeshift-gtk
 
-# 命令行
-sudo timeshift --create --comments "安装完成"
+<span class="pl-c"><span class="pl-c">#</span> 命令行</span>
+sudo timeshift --create --comments <span class="pl-s"><span class="pl-pds">"</span>安装完成<span class="pl-pds">"</span></span>
 sudo timeshift --list
-sudo timeshift --restore
-</code></pre>
+sudo timeshift --restore</pre></div>
 <h3>16.3 备份策略</h3>
 <pre class="notranslate"><code class="notranslate">3-2-1 备份原则：
 - 3 份数据副本
@@ -2236,98 +2143,93 @@ sudo timeshift --restore
 └── 每次变更前：系统快照
 </code></pre>
 <h3>16.4 数据库备份</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># MySQL / MariaDB
-mysqldump -u root -p database_name &gt; backup.sql
-mysqldump -u root -p --all-databases | gzip &gt; all_backup.sql.gz
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> MySQL / MariaDB</span>
+mysqldump -u root -p database_name <span class="pl-k">&gt;</span> backup.sql
+mysqldump -u root -p --all-databases <span class="pl-k">|</span> gzip <span class="pl-k">&gt;</span> all_backup.sql.gz
 
-# 恢复
-mysql -u root -p database_name &lt; backup.sql
+<span class="pl-c"><span class="pl-c">#</span> 恢复</span>
+mysql -u root -p database_name <span class="pl-k">&lt;</span> backup.sql
 
-# PostgreSQL
-pg_dump -U username database_name &gt; backup.sql
-pg_dumpall -U postgres &gt; all_backup.sql
+<span class="pl-c"><span class="pl-c">#</span> PostgreSQL</span>
+pg_dump -U username database_name <span class="pl-k">&gt;</span> backup.sql
+pg_dumpall -U postgres <span class="pl-k">&gt;</span> all_backup.sql
 
-# 恢复
-psql -U username database_name &lt; backup.sql
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 恢复</span>
+psql -U username database_name <span class="pl-k">&lt;</span> backup.sql</pre></div>
 <hr>
 <h2>十七、故障排查</h2>
 <h3>17.1 启动问题</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 无法进入图形界面
-# Ctrl + Alt + F2 → TTY 登录
-sudo systemctl status gdm3       # 或 lightdm、sddm
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 无法进入图形界面</span>
+<span class="pl-c"><span class="pl-c">#</span> Ctrl + Alt + F2 → TTY 登录</span>
+sudo systemctl status gdm3       <span class="pl-c"><span class="pl-c">#</span> 或 lightdm、sddm</span>
 sudo systemctl restart gdm3
 sudo apt install --reinstall task-gnome-desktop
 
-# GRUB 修复
-# Live USB 启动
+<span class="pl-c"><span class="pl-c">#</span> GRUB 修复</span>
+<span class="pl-c"><span class="pl-c">#</span> Live USB 启动</span>
 sudo mount /dev/sdaX /mnt
-sudo mount /dev/sdaY /mnt/boot/efi   # 如有 EFI 分区
+sudo mount /dev/sdaY /mnt/boot/efi   <span class="pl-c"><span class="pl-c">#</span> 如有 EFI 分区</span>
 sudo grub-install --root-directory=/mnt /dev/sda
 sudo chroot /mnt update-grub
 
-# 恢复模式
-# GRUB → Advanced options → Recovery mode
-# 选项：clean、dpkg、fsck、grub、network、root shell
+<span class="pl-c"><span class="pl-c">#</span> 恢复模式</span>
+<span class="pl-c"><span class="pl-c">#</span> GRUB → Advanced options → Recovery mode</span>
+<span class="pl-c"><span class="pl-c">#</span> 选项：clean、dpkg、fsck、grub、network、root shell</span>
 
-# init=/bin/bash（忘记 root 密码）
-# GRUB 编辑启动项 → linux 行末尾加 init=/bin/bash
-# mount -o remount,rw /
-# passwd
-# sync &amp;&amp; exec /sbin/init
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> init=/bin/bash（忘记 root 密码）</span>
+<span class="pl-c"><span class="pl-c">#</span> GRUB 编辑启动项 → linux 行末尾加 init=/bin/bash</span>
+<span class="pl-c"><span class="pl-c">#</span> mount -o remount,rw /</span>
+<span class="pl-c"><span class="pl-c">#</span> passwd</span>
+<span class="pl-c"><span class="pl-c">#</span> sync &amp;&amp; exec /sbin/init</span></pre></div>
 <h3>17.2 网络问题</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">ip addr show
+<div class="highlight highlight-source-shell"><pre class="notranslate">ip addr show
 ip route show
 ping -c 4 8.8.8.8
 ping -c 4 gateway_ip
 
-# DNS
+<span class="pl-c"><span class="pl-c">#</span> DNS</span>
 nslookup google.com
-echo "nameserver 8.8.8.8" | sudo tee /etc/resolv.conf
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>nameserver 8.8.8.8<span class="pl-pds">"</span></span> <span class="pl-k">|</span> sudo tee /etc/resolv.conf
 
-# 网络服务
+<span class="pl-c"><span class="pl-c">#</span> 网络服务</span>
 sudo systemctl restart networking
 sudo systemctl restart NetworkManager
 
-# 网卡
+<span class="pl-c"><span class="pl-c">#</span> 网卡</span>
 ip link show
-sudo ip link set eth0 up
+sudo ip link <span class="pl-c1">set</span> eth0 up
 sudo dhclient eth0
 
-# 防火墙
+<span class="pl-c"><span class="pl-c">#</span> 防火墙</span>
 sudo iptables -L -n
-sudo ufw status
-</code></pre>
+sudo ufw status</pre></div>
 <h3>17.3 磁盘问题</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">df -h
-df -i                               # inode
-du -sh /var/log/*
+<div class="highlight highlight-source-shell"><pre class="notranslate">df -h
+df -i                               <span class="pl-c"><span class="pl-c">#</span> inode</span>
+du -sh /var/log/<span class="pl-k">*</span>
 sudo journalctl --vacuum-size=100M
 sudo apt autoremove
 sudo apt clean
 
-# 文件系统检查
+<span class="pl-c"><span class="pl-c">#</span> 文件系统检查</span>
 sudo fsck /dev/sda1
 sudo e2fsck -f /dev/sda1
 
-# 只读问题
-dmesg | grep -i error
-sudo mount -o remount,rw /
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 只读问题</span>
+dmesg <span class="pl-k">|</span> grep -i error
+sudo mount -o remount,rw /</pre></div>
 <h3>17.4 软件问题</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 依赖问题
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 依赖问题</span>
 sudo apt --fix-broken install
 sudo dpkg --configure -a
 
-# GPG 错误
-curl -fsSL https://archive.debian.org/debian/dists/$(cat /etc/debian_version | cut -d. -f1)/Release.gpg | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/debian.gpg
+<span class="pl-c"><span class="pl-c">#</span> GPG 错误</span>
+curl -fsSL https://archive.debian.org/debian/dists/<span class="pl-s"><span class="pl-pds">$(</span>cat /etc/debian_version <span class="pl-k">|</span> cut -d. -f1<span class="pl-pds">)</span></span>/Release.gpg <span class="pl-k">|</span> sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/debian.gpg
 
-# 软件包锁定
+<span class="pl-c"><span class="pl-c">#</span> 软件包锁定</span>
 sudo rm /var/lib/dpkg/lock-frontend
 sudo rm /var/lib/apt/lists/lock
-sudo dpkg --configure -a
-</code></pre>
+sudo dpkg --configure -a</pre></div>
 <h3>17.5 常见错误速查</h3>
 <markdown-accessiblity-table><table role="table">
 <thead>
@@ -2391,19 +2293,18 @@ sudo dpkg --configure -a
 </tbody>
 </table></markdown-accessiblity-table>
 <p><strong>Magic SysRq（强制恢复）：</strong></p>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 启用
-echo 1 | sudo tee /proc/sys/kernel/sysrq
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 启用</span>
+<span class="pl-c1">echo</span> 1 <span class="pl-k">|</span> sudo tee /proc/sys/kernel/sysrq
 
-# 按键组合（Alt + SysRq + ...）
-# R - 从 X 恢复键盘控制
-# E - 终止所有进程（SIGTERM）
-# I - 强制终止所有进程（SIGKILL）
-# S - 同步文件系统
-# U - 重新挂载为只读
-# B - 重启
+<span class="pl-c"><span class="pl-c">#</span> 按键组合（Alt + SysRq + ...）</span>
+<span class="pl-c"><span class="pl-c">#</span> R - 从 X 恢复键盘控制</span>
+<span class="pl-c"><span class="pl-c">#</span> E - 终止所有进程（SIGTERM）</span>
+<span class="pl-c"><span class="pl-c">#</span> I - 强制终止所有进程（SIGKILL）</span>
+<span class="pl-c"><span class="pl-c">#</span> S - 同步文件系统</span>
+<span class="pl-c"><span class="pl-c">#</span> U - 重新挂载为只读</span>
+<span class="pl-c"><span class="pl-c">#</span> B - 重启</span>
 
-# 安全重启顺序：Alt+SysRq+R, E, I, S, U, B
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 安全重启顺序：Alt+SysRq+R, E, I, S, U, B</span></pre></div>
 <hr>
 <h2>十八、版本管理与升级</h2>
 <h3>18.1 版本历史</h3>
@@ -2463,186 +2364,181 @@ echo 1 | sudo tee /proc/sys/kernel/sysrq
 </tbody>
 </table></markdown-accessiblity-table>
 <h3>18.2 查看版本</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">cat /etc/debian_version             # 如 12.5
-cat /etc/os-release                  # 详细信息
+<div class="highlight highlight-source-shell"><pre class="notranslate">cat /etc/debian_version             <span class="pl-c"><span class="pl-c">#</span> 如 12.5</span>
+cat /etc/os-release                  <span class="pl-c"><span class="pl-c">#</span> 详细信息</span>
 hostnamectl
-uname -r                             # 内核版本
+uname -r                             <span class="pl-c"><span class="pl-c">#</span> 内核版本</span>
 uname -a
-dpkg --print-architecture            # 架构
-</code></pre>
+dpkg --print-architecture            <span class="pl-c"><span class="pl-c">#</span> 架构</span></pre></div>
 <h3>18.3 跨版本升级</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 升级前准备
-# 1. 备份所有重要数据
-# 2. 确保磁盘空间充足
-# 3. 确保网络稳定
-# 4. 阅读发行版升级说明
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 升级前准备</span>
+<span class="pl-c"><span class="pl-c">#</span> 1. 备份所有重要数据</span>
+<span class="pl-c"><span class="pl-c">#</span> 2. 确保磁盘空间充足</span>
+<span class="pl-c"><span class="pl-c">#</span> 3. 确保网络稳定</span>
+<span class="pl-c"><span class="pl-c">#</span> 4. 阅读发行版升级说明</span>
 
-# 1. 更新当前系统到最新
-sudo apt update &amp;&amp; sudo apt full-upgrade -y
+<span class="pl-c"><span class="pl-c">#</span> 1. 更新当前系统到最新</span>
+sudo apt update <span class="pl-k">&amp;&amp;</span> sudo apt full-upgrade -y
 
-# 2. 修改 apt 源为新版本
-sudo sed -i 's/bookworm/trixie/g' /etc/apt/sources.list
-sudo sed -i 's/bookworm/trixie/g' /etc/apt/sources.list.d/*.list 2&gt;/dev/null
+<span class="pl-c"><span class="pl-c">#</span> 2. 修改 apt 源为新版本</span>
+sudo sed -i <span class="pl-s"><span class="pl-pds">'</span>s/bookworm/trixie/g<span class="pl-pds">'</span></span> /etc/apt/sources.list
+sudo sed -i <span class="pl-s"><span class="pl-pds">'</span>s/bookworm/trixie/g<span class="pl-pds">'</span></span> /etc/apt/sources.list.d/<span class="pl-k">*</span>.list <span class="pl-k">2&gt;</span>/dev/null
 
-# 3. 更新并升级
+<span class="pl-c"><span class="pl-c">#</span> 3. 更新并升级</span>
 sudo apt update
-sudo apt upgrade --without-new-pkgs     # 第一轮：不安装新包
-sudo apt full-upgrade                   # 第二轮：完整升级
+sudo apt upgrade --without-new-pkgs     <span class="pl-c"><span class="pl-c">#</span> 第一轮：不安装新包</span>
+sudo apt full-upgrade                   <span class="pl-c"><span class="pl-c">#</span> 第二轮：完整升级</span>
 
-# 4. 清理
+<span class="pl-c"><span class="pl-c">#</span> 4. 清理</span>
 sudo apt autoremove --purge
 sudo apt clean
 
-# 5. 重启
+<span class="pl-c"><span class="pl-c">#</span> 5. 重启</span>
 sudo reboot
 
-# 6. 验证
-cat /etc/debian_version
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 6. 验证</span>
+cat /etc/debian_version</pre></div>
 <h3>18.4 内核管理</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 查看内核
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 查看内核</span>
 uname -r
 
-# 已安装内核
-dpkg -l | grep linux-image
+<span class="pl-c"><span class="pl-c">#</span> 已安装内核</span>
+dpkg -l <span class="pl-k">|</span> grep linux-image
 
-# 安装新内核
+<span class="pl-c"><span class="pl-c">#</span> 安装新内核</span>
 sudo apt install -y linux-image-amd64
 
-# 删除旧内核
+<span class="pl-c"><span class="pl-c">#</span> 删除旧内核</span>
 sudo apt autoremove --purge
 
-# 查看启动参数
+<span class="pl-c"><span class="pl-c">#</span> 查看启动参数</span>
 cat /proc/cmdline
 
-# 修改 GRUB 默认启动项
+<span class="pl-c"><span class="pl-c">#</span> 修改 GRUB 默认启动项</span>
 sudo nano /etc/default/grub
-# GRUB_DEFAULT=0
-sudo update-grub
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> GRUB_DEFAULT=0</span>
+sudo update-grub</pre></div>
 <h3>18.5 使用 Testing / Sid</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate"># 添加 testing 源（不推荐用于生产）
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 添加 testing 源（不推荐用于生产）</span>
 sudo nano /etc/apt/sources.list
-# deb https://mirrors.aliyun.com/debian trixie main contrib non-free non-free-firmware
+<span class="pl-c"><span class="pl-c">#</span> deb https://mirrors.aliyun.com/debian trixie main contrib non-free non-free-firmware</span>
 
-# APT Pin 优先级控制
+<span class="pl-c"><span class="pl-c">#</span> APT Pin 优先级控制</span>
 sudo nano /etc/apt/preferences.d/stable
-# Package: *
-# Pin: release a=stable
-# Pin-Priority: 700
-#
-# Package: *
-# Pin: release a=testing
-# Pin-Priority: 650
+<span class="pl-c"><span class="pl-c">#</span> Package: *</span>
+<span class="pl-c"><span class="pl-c">#</span> Pin: release a=stable</span>
+<span class="pl-c"><span class="pl-c">#</span> Pin-Priority: 700</span>
+<span class="pl-c"><span class="pl-c">#</span></span>
+<span class="pl-c"><span class="pl-c">#</span> Package: *</span>
+<span class="pl-c"><span class="pl-c">#</span> Pin: release a=testing</span>
+<span class="pl-c"><span class="pl-c">#</span> Pin-Priority: 650</span>
 
-# 从 testing 安装指定包
-sudo apt install -t trixie package_name
-</code></pre>
+<span class="pl-c"><span class="pl-c">#</span> 从 testing 安装指定包</span>
+sudo apt install -t trixie package_name</pre></div>
 <hr>
 <h2>十九、完整实战示例</h2>
 <h3>19.1 Web 应用部署脚本</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">#!/bin/bash
-# deploy_webapp.sh
-set -e
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
+<span class="pl-c"><span class="pl-c">#</span> deploy_webapp.sh</span>
+<span class="pl-c1">set</span> -e
 
-APP_NAME="myapp"
-APP_DIR="/opt/$APP_NAME"
-NGINX_CONF="/etc/nginx/sites-available/$APP_NAME"
-DOMAIN="example.com"
+APP_NAME=<span class="pl-s"><span class="pl-pds">"</span>myapp<span class="pl-pds">"</span></span>
+APP_DIR=<span class="pl-s"><span class="pl-pds">"</span>/opt/<span class="pl-smi">$APP_NAME</span><span class="pl-pds">"</span></span>
+NGINX_CONF=<span class="pl-s"><span class="pl-pds">"</span>/etc/nginx/sites-available/<span class="pl-smi">$APP_NAME</span><span class="pl-pds">"</span></span>
+DOMAIN=<span class="pl-s"><span class="pl-pds">"</span>example.com<span class="pl-pds">"</span></span>
 
-echo "=== 部署 $APP_NAME ==="
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>=== 部署 <span class="pl-smi">$APP_NAME</span> ===<span class="pl-pds">"</span></span>
 
-# 1. 安装依赖
-echo "[1/6] 安装依赖..."
+<span class="pl-c"><span class="pl-c">#</span> 1. 安装依赖</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[1/6] 安装依赖...<span class="pl-pds">"</span></span>
 sudo apt update
 sudo apt install -y nginx git python3 python3-pip python3-venv certbot python3-certbot-nginx
 
-# 2. 克隆代码
-echo "[2/6] 克隆代码..."
-sudo mkdir -p "$APP_DIR"
-sudo git clone https://github.com/user/$APP_NAME.git "$APP_DIR"
+<span class="pl-c"><span class="pl-c">#</span> 2. 克隆代码</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[2/6] 克隆代码...<span class="pl-pds">"</span></span>
+sudo mkdir -p <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$APP_DIR</span><span class="pl-pds">"</span></span>
+sudo git clone https://github.com/user/<span class="pl-smi">$APP_NAME</span>.git <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$APP_DIR</span><span class="pl-pds">"</span></span>
 
-# 3. 配置 Python 环境
-echo "[3/6] 配置 Python..."
-cd "$APP_DIR"
+<span class="pl-c"><span class="pl-c">#</span> 3. 配置 Python 环境</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[3/6] 配置 Python...<span class="pl-pds">"</span></span>
+<span class="pl-c1">cd</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$APP_DIR</span><span class="pl-pds">"</span></span>
 python3 -m venv venv
-source venv/bin/activate
+<span class="pl-c1">source</span> venv/bin/activate
 pip install -r requirements.txt
 deactivate
 
-# 4. 创建 systemd 服务
-echo "[4/6] 创建服务..."
-sudo tee /etc/systemd/system/$APP_NAME.service &gt; /dev/null &lt;&lt; EOF
-[Unit]
-Description=$APP_NAME
-After=network.target
-
-[Service]
-Type=simple
-User=www-data
-WorkingDirectory=$APP_DIR
-ExecStart=$APP_DIR/venv/bin/gunicorn -w 4 -b 127.0.0.1:8000 app:app
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-EOF
+<span class="pl-c"><span class="pl-c">#</span> 4. 创建 systemd 服务</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[4/6] 创建服务...<span class="pl-pds">"</span></span>
+sudo tee /etc/systemd/system/<span class="pl-smi">$APP_NAME</span>.service <span class="pl-k">&gt;</span> /dev/null <span class="pl-s"><span class="pl-k">&lt;&lt;</span> <span class="pl-k">EOF</span></span>
+<span class="pl-s">[Unit]</span>
+<span class="pl-s">Description=<span class="pl-smi">$APP_NAME</span></span>
+<span class="pl-s">After=network.target</span>
+<span class="pl-s"></span>
+<span class="pl-s">[Service]</span>
+<span class="pl-s">Type=simple</span>
+<span class="pl-s">User=www-data</span>
+<span class="pl-s">WorkingDirectory=<span class="pl-smi">$APP_DIR</span></span>
+<span class="pl-s">ExecStart=<span class="pl-smi">$APP_DIR</span>/venv/bin/gunicorn -w 4 -b 127.0.0.1:8000 app:app</span>
+<span class="pl-s">Restart=always</span>
+<span class="pl-s"></span>
+<span class="pl-s">[Install]</span>
+<span class="pl-s">WantedBy=multi-user.target</span>
+<span class="pl-s"><span class="pl-k">EOF</span></span>
 
 sudo systemctl daemon-reload
-sudo systemctl enable $APP_NAME
-sudo systemctl start $APP_NAME
+sudo systemctl <span class="pl-c1">enable</span> <span class="pl-smi">$APP_NAME</span>
+sudo systemctl start <span class="pl-smi">$APP_NAME</span>
 
-# 5. 配置 Nginx
-echo "[5/6] 配置 Nginx..."
-sudo tee "$NGINX_CONF" &gt; /dev/null &lt;&lt; EOF
-server {
-    listen 80;
-    server_name $DOMAIN;
+<span class="pl-c"><span class="pl-c">#</span> 5. 配置 Nginx</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[5/6] 配置 Nginx...<span class="pl-pds">"</span></span>
+sudo tee <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$NGINX_CONF</span><span class="pl-pds">"</span></span> <span class="pl-k">&gt;</span> /dev/null <span class="pl-s"><span class="pl-k">&lt;&lt;</span> <span class="pl-k">EOF</span></span>
+<span class="pl-s">server {</span>
+<span class="pl-s">    listen 80;</span>
+<span class="pl-s">    server_name <span class="pl-smi">$DOMAIN</span>;</span>
+<span class="pl-s"></span>
+<span class="pl-s">    location / {</span>
+<span class="pl-s">        proxy_pass http://127.0.0.1:8000;</span>
+<span class="pl-s">        proxy_set_header Host <span class="pl-cce">\$</span>host;</span>
+<span class="pl-s">        proxy_set_header X-Real-IP <span class="pl-cce">\$</span>remote_addr;</span>
+<span class="pl-s">        proxy_set_header X-Forwarded-For <span class="pl-cce">\$</span>proxy_add_x_forwarded_for;</span>
+<span class="pl-s">        proxy_set_header X-Forwarded-Proto <span class="pl-cce">\$</span>scheme;</span>
+<span class="pl-s">    }</span>
+<span class="pl-s">}</span>
+<span class="pl-s"><span class="pl-k">EOF</span></span>
 
-    location / {
-        proxy_pass http://127.0.0.1:8000;
-        proxy_set_header Host \$host;
-        proxy_set_header X-Real-IP \$remote_addr;
-        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto \$scheme;
-    }
-}
-EOF
-
-sudo ln -sf "$NGINX_CONF" /etc/nginx/sites-enabled/
+sudo ln -sf <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$NGINX_CONF</span><span class="pl-pds">"</span></span> /etc/nginx/sites-enabled/
 sudo nginx -t
 sudo systemctl reload nginx
 
-# 6. 配置 SSL
-echo "[6/6] 配置 SSL..."
-sudo certbot --nginx -d "$DOMAIN" --non-interactive --agree-tos --email admin@$DOMAIN
+<span class="pl-c"><span class="pl-c">#</span> 6. 配置 SSL</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[6/6] 配置 SSL...<span class="pl-pds">"</span></span>
+sudo certbot --nginx -d <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$DOMAIN</span><span class="pl-pds">"</span></span> --non-interactive --agree-tos --email admin@<span class="pl-smi">$DOMAIN</span>
 
-echo "=== 部署完成 ==="
-echo "访问: https://$DOMAIN"
-</code></pre>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>=== 部署完成 ===<span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>访问: https://<span class="pl-smi">$DOMAIN</span><span class="pl-pds">"</span></span></pre></div>
 <h3>19.2 服务器初始化脚本</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">#!/bin/bash
-# init_server.sh - Debian 服务器初始化
-set -e
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
+<span class="pl-c"><span class="pl-c">#</span> init_server.sh - Debian 服务器初始化</span>
+<span class="pl-c1">set</span> -e
 
-echo "=== Debian 服务器初始化 ==="
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>=== Debian 服务器初始化 ===<span class="pl-pds">"</span></span>
 
-# 更新系统
-echo "[1/9] 更新系统..."
-sudo apt update &amp;&amp; sudo apt full-upgrade -y
+<span class="pl-c"><span class="pl-c">#</span> 更新系统</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[1/9] 更新系统...<span class="pl-pds">"</span></span>
+sudo apt update <span class="pl-k">&amp;&amp;</span> sudo apt full-upgrade -y
 
-# 设置时区
-echo "[2/9] 设置时区..."
+<span class="pl-c"><span class="pl-c">#</span> 设置时区</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[2/9] 设置时区...<span class="pl-pds">"</span></span>
 sudo timedatectl set-timezone Asia/Shanghai
 
-# 创建 sudo 用户
-echo "[3/9] 配置 sudo 用户..."
-read -p "输入新用户名: " NEW_USER
-sudo adduser --gecos "" "$NEW_USER"
-sudo usermod -aG sudo "$NEW_USER"
+<span class="pl-c"><span class="pl-c">#</span> 创建 sudo 用户</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[3/9] 配置 sudo 用户...<span class="pl-pds">"</span></span>
+<span class="pl-c1">read</span> -p <span class="pl-s"><span class="pl-pds">"</span>输入新用户名: <span class="pl-pds">"</span></span> NEW_USER
+sudo adduser --gecos <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$NEW_USER</span><span class="pl-pds">"</span></span>
+sudo usermod -aG sudo <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$NEW_USER</span><span class="pl-pds">"</span></span>
 
-# 安装基础软件
-echo "[4/9] 安装基础软件..."
+<span class="pl-c"><span class="pl-c">#</span> 安装基础软件</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[4/9] 安装基础软件...<span class="pl-pds">"</span></span>
 sudo apt install -y \
     curl wget git vim nano htop tree unzip zip \
     net-tools openssh-server fail2ban ufw \
@@ -2650,97 +2546,95 @@ sudo apt install -y \
     unattended-upgrades logrotate \
     ca-certificates gnupg lsb-release
 
-# 配置防火墙
-echo "[5/9] 配置防火墙..."
+<span class="pl-c"><span class="pl-c">#</span> 配置防火墙</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[5/9] 配置防火墙...<span class="pl-pds">"</span></span>
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
 sudo ufw allow 22/tcp
-sudo ufw --force enable
+sudo ufw --force <span class="pl-c1">enable</span>
 
-# 加固 SSH
-echo "[6/9] 加固 SSH..."
+<span class="pl-c"><span class="pl-c">#</span> 加固 SSH</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[6/9] 加固 SSH...<span class="pl-pds">"</span></span>
 sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
-sudo sed -i 's/#PermitRootLogin yes/PermitRootLogin no/' /etc/ssh/sshd_config
-sudo sed -i 's/#MaxAuthTries 6/MaxAuthTries 3/' /etc/ssh/sshd_config
+sudo sed -i <span class="pl-s"><span class="pl-pds">'</span>s/#PermitRootLogin yes/PermitRootLogin no/<span class="pl-pds">'</span></span> /etc/ssh/sshd_config
+sudo sed -i <span class="pl-s"><span class="pl-pds">'</span>s/#MaxAuthTries 6/MaxAuthTries 3/<span class="pl-pds">'</span></span> /etc/ssh/sshd_config
 sudo systemctl restart ssh
 
-# 配置 Fail2Ban
-echo "[7/9] 配置 Fail2Ban..."
+<span class="pl-c"><span class="pl-c">#</span> 配置 Fail2Ban</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[7/9] 配置 Fail2Ban...<span class="pl-pds">"</span></span>
 sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local
-sudo systemctl enable fail2ban
+sudo systemctl <span class="pl-c1">enable</span> fail2ban
 sudo systemctl start fail2ban
 
-# 配置自动更新
-echo "[8/9] 配置自动安全更新..."
+<span class="pl-c"><span class="pl-c">#</span> 配置自动更新</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[8/9] 配置自动安全更新...<span class="pl-pds">"</span></span>
 sudo dpkg-reconfigure -plow unattended-upgrades
 
-# 优化内核
-echo "[9/9] 优化内核参数..."
-sudo tee /etc/sysctl.d/99-tuning.conf &gt; /dev/null &lt;&lt; EOF
-net.core.somaxconn = 65535
-net.ipv4.tcp_max_syn_backlog = 65535
-net.ipv4.tcp_tw_reuse = 1
-net.ipv4.ip_local_port_range = 1024 65535
-vm.swappiness = 10
-fs.file-max = 2097152
-EOF
+<span class="pl-c"><span class="pl-c">#</span> 优化内核</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[9/9] 优化内核参数...<span class="pl-pds">"</span></span>
+sudo tee /etc/sysctl.d/99-tuning.conf <span class="pl-k">&gt;</span> /dev/null <span class="pl-s"><span class="pl-k">&lt;&lt;</span> <span class="pl-k">EOF</span></span>
+<span class="pl-s">net.core.somaxconn = 65535</span>
+<span class="pl-s">net.ipv4.tcp_max_syn_backlog = 65535</span>
+<span class="pl-s">net.ipv4.tcp_tw_reuse = 1</span>
+<span class="pl-s">net.ipv4.ip_local_port_range = 1024 65535</span>
+<span class="pl-s">vm.swappiness = 10</span>
+<span class="pl-s">fs.file-max = 2097152</span>
+<span class="pl-s"><span class="pl-k">EOF</span></span>
 sudo sysctl --system
 
-echo ""
-echo "=== 初始化完成 ==="
-echo "下一步："
-echo "1. 重新登录: ssh $NEW_USER@$(hostname -I | awk '{print $1}')"
-echo "2. 配置 SSH 密钥登录"
-echo "3. 重启系统"
-</code></pre>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>=== 初始化完成 ===<span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>下一步：<span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>1. 重新登录: ssh <span class="pl-smi">$NEW_USER</span>@<span class="pl-s"><span class="pl-pds">$(</span>hostname -I <span class="pl-k">|</span> awk <span class="pl-s"><span class="pl-pds">'</span>{print $1}<span class="pl-pds">'</span></span><span class="pl-pds">)</span></span><span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>2. 配置 SSH 密钥登录<span class="pl-pds">"</span></span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>3. 重启系统<span class="pl-pds">"</span></span></pre></div>
 <h3>19.3 Docker 环境部署</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">#!/bin/bash
-# setup_docker.sh
-set -e
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
+<span class="pl-c"><span class="pl-c">#</span> setup_docker.sh</span>
+<span class="pl-c1">set</span> -e
 
-echo "=== 安装 Docker ==="
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>=== 安装 Docker ===<span class="pl-pds">"</span></span>
 
-# 安装依赖
+<span class="pl-c"><span class="pl-c">#</span> 安装依赖</span>
 sudo apt install -y ca-certificates curl gnupg
 
-# 添加 Docker GPG 密钥
+<span class="pl-c"><span class="pl-c">#</span> 添加 Docker GPG 密钥</span>
 sudo install -m 0755 -d /etc/apt/keyrings
-curl -fsSL https://download.docker.com/linux/debian/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+curl -fsSL https://download.docker.com/linux/debian/gpg <span class="pl-k">|</span> sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
 sudo chmod a+r /etc/apt/keyrings/docker.gpg
 
-# 添加仓库
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/debian $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list
+<span class="pl-c"><span class="pl-c">#</span> 添加仓库</span>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>deb [arch=<span class="pl-s"><span class="pl-pds">$(</span>dpkg --print-architecture<span class="pl-pds">)</span></span> signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/debian <span class="pl-s"><span class="pl-pds">$(</span>lsb_release -cs<span class="pl-pds">)</span></span> stable<span class="pl-pds">"</span></span> <span class="pl-k">|</span> sudo tee /etc/apt/sources.list.d/docker.list
 
-# 安装
+<span class="pl-c"><span class="pl-c">#</span> 安装</span>
 sudo apt update
 sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 
-# 配置用户
-sudo usermod -aG docker $USER
+<span class="pl-c"><span class="pl-c">#</span> 配置用户</span>
+sudo usermod -aG docker <span class="pl-smi">$USER</span>
 
-# 配置镜像加速
-sudo tee /etc/docker/daemon.json &gt; /dev/null &lt;&lt; EOF
-{
-  "registry-mirrors": [
-    "https://mirror.ccs.tencentyun.com",
-    "https://docker.mirrors.ustc.edu.cn"
-  ],
-  "log-driver": "json-file",
-  "log-opts": {
-    "max-size": "10m",
-    "max-file": "3"
-  }
-}
-EOF
+<span class="pl-c"><span class="pl-c">#</span> 配置镜像加速</span>
+sudo tee /etc/docker/daemon.json <span class="pl-k">&gt;</span> /dev/null <span class="pl-s"><span class="pl-k">&lt;&lt;</span> <span class="pl-k">EOF</span></span>
+<span class="pl-s">{</span>
+<span class="pl-s">  "registry-mirrors": [</span>
+<span class="pl-s">    "https://mirror.ccs.tencentyun.com",</span>
+<span class="pl-s">    "https://docker.mirrors.ustc.edu.cn"</span>
+<span class="pl-s">  ],</span>
+<span class="pl-s">  "log-driver": "json-file",</span>
+<span class="pl-s">  "log-opts": {</span>
+<span class="pl-s">    "max-size": "10m",</span>
+<span class="pl-s">    "max-file": "3"</span>
+<span class="pl-s">  }</span>
+<span class="pl-s">}</span>
+<span class="pl-s"><span class="pl-k">EOF</span></span>
 
 sudo systemctl restart docker
-sudo systemctl enable docker
+sudo systemctl <span class="pl-c1">enable</span> docker
 
-echo "=== Docker 安装完成 ==="
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>=== Docker 安装完成 ===<span class="pl-pds">"</span></span>
 docker --version
 docker compose version
-echo "请重新登录以使 docker 组生效"
-</code></pre>
+<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>请重新登录以使 docker 组生效<span class="pl-pds">"</span></span></pre></div>
 <hr>
 <h2>附录 A：Debian 特有命令速查</h2>
 <markdown-accessiblity-table><table role="table">
