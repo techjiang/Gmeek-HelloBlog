@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://helloblog.eik.cc/post/Kali%20Linux-cong-ru-men-dao-jing-tong.html">
 <meta property="og:image" content="https://docs.asoe.cn/img/Hello-Logo.svg">
 <title>Kali Linux从入门到精通</title>
-<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+
 
 
 </head>
@@ -256,11 +256,12 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </tbody>
 </table></markdown-accessiblity-table>
 <p><strong>验证镜像完整性（重要）：</strong></p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 下载 SHA256SUMS 文件后验证</span>
-sha256sum -c SHA256SUMS <span class="pl-k">2&gt;&amp;1</span> <span class="pl-k">|</span> grep -v <span class="pl-s"><span class="pl-pds">'</span>FAILED<span class="pl-pds">'</span></span> <span class="pl-k">|</span> grep OK
+<pre lang="bash" class="notranslate"><code class="notranslate"># 下载 SHA256SUMS 文件后验证
+sha256sum -c SHA256SUMS 2&gt;&amp;1 | grep -v 'FAILED' | grep OK
 
-<span class="pl-c"><span class="pl-c">#</span> 或单独计算</span>
-sha256sum kali-linux-2024.x-installer-amd64.iso</pre></div>
+# 或单独计算
+sha256sum kali-linux-2024.x-installer-amd64.iso
+</code></pre>
 <h3>2.2 虚拟机安装（推荐入门）</h3>
 <h4>VMware Workstation</h4>
 <pre class="notranslate"><code class="notranslate">1. 打开 VMware → 文件 → 新建虚拟机
@@ -300,10 +301,11 @@ sha256sum kali-linux-2024.x-installer-amd64.iso</pre></div>
 <li>备份重要数据</li>
 </ul>
 <p><strong>制作启动盘：</strong></p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Linux 下使用 dd</span>
-lsblk                          <span class="pl-c"><span class="pl-c">#</span> 确认 U 盘设备名（如 /dev/sdb）</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># Linux 下使用 dd
+lsblk                          # 确认 U 盘设备名（如 /dev/sdb）
 sudo dd if=kali-linux-2024.x-installer-amd64.iso of=/dev/sdb bs=4M status=progress
-sync</pre></div>
+sync
+</code></pre>
 <pre class="notranslate"><code class="notranslate"># Windows 下使用 Rufus
 1. 打开 Rufus
 2. 选择 U 盘设备
@@ -354,99 +356,107 @@ sync</pre></div>
 6. 重启后可选择进入 Windows 或 Kali
 </code></pre>
 <h3>2.5 WSL2 安装（Windows 用户推荐）</h3>
-<div class="highlight highlight-source-powershell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 启用 WSL</span>
-wsl <span class="pl-k">--</span>install
+<pre lang="powershell" class="notranslate"><code class="notranslate"># 启用 WSL
+wsl --install
 
-<span class="pl-c"><span class="pl-c">#</span> 或者手动启用</span>
-<span class="pl-c1">dism.exe</span> <span class="pl-k">/</span>online <span class="pl-k">/</span><span class="pl-c1">enable-feature</span> <span class="pl-k">/</span>featurename:Microsoft<span class="pl-k">-</span>Windows<span class="pl-k">-</span>Subsystem<span class="pl-k">-</span>Linux <span class="pl-k">/</span>all <span class="pl-k">/</span>norestart
-<span class="pl-c1">dism.exe</span> <span class="pl-k">/</span>online <span class="pl-k">/</span><span class="pl-c1">enable-feature</span> <span class="pl-k">/</span>featurename:VirtualMachinePlatform <span class="pl-k">/</span>all <span class="pl-k">/</span>norestart
+# 或者手动启用
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
 
-<span class="pl-c"><span class="pl-c">#</span> 重启后设置 WSL2 为默认</span>
-wsl <span class="pl-k">--</span><span class="pl-c1">set-default</span><span class="pl-k">-</span>version <span class="pl-c1">2</span>
+# 重启后设置 WSL2 为默认
+wsl --set-default-version 2
 
-<span class="pl-c"><span class="pl-c">#</span> 从 Microsoft Store 安装 Kali Linux</span>
-<span class="pl-c"><span class="pl-c">#</span> 或命令行：</span>
-wsl <span class="pl-k">--</span>install <span class="pl-k">-</span>d kali<span class="pl-k">-</span>linux
+# 从 Microsoft Store 安装 Kali Linux
+# 或命令行：
+wsl --install -d kali-linux
 
-<span class="pl-c"><span class="pl-c">#</span> 更新 Kali</span>
-sudo apt update &amp;&amp; sudo apt full<span class="pl-k">-</span>upgrade <span class="pl-k">-</span>y</pre></div>
+# 更新 Kali
+sudo apt update &amp;&amp; sudo apt full-upgrade -y
+</code></pre>
 <blockquote>
 <p><g-emoji class="g-emoji" alias="warning">⚠️</g-emoji> WSL2 版本的 Kali 部分功能受限（如无线网卡注入、某些需要内核模块的工具）。</p>
 </blockquote>
 <h3>2.6 Docker 安装</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 拉取 Kali Docker 镜像</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 拉取 Kali Docker 镜像
 docker pull kalilinux/kali-rolling
 
-<span class="pl-c"><span class="pl-c">#</span> 运行容器</span>
+# 运行容器
 docker run -it --rm kalilinux/kali-rolling /bin/bash
 
-<span class="pl-c"><span class="pl-c">#</span> 在容器内更新并安装工具</span>
-apt update <span class="pl-k">&amp;&amp;</span> apt install -y kali-linux-headless
+# 在容器内更新并安装工具
+apt update &amp;&amp; apt install -y kali-linux-headless
 
-<span class="pl-c"><span class="pl-c">#</span> 运行指定工具</span>
-docker run -it --rm kalilinux/kali-rolling nmap --version</pre></div>
+# 运行指定工具
+docker run -it --rm kalilinux/kali-rolling nmap --version
+</code></pre>
 <hr>
 <h2>三、初始配置</h2>
 <h3>3.1 系统更新</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 更新软件包索引</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 更新软件包索引
 sudo apt update
 
-<span class="pl-c"><span class="pl-c">#</span> 升级所有软件包</span>
+# 升级所有软件包
 sudo apt full-upgrade -y
 
-<span class="pl-c"><span class="pl-c">#</span> 清理不需要的包</span>
+# 清理不需要的包
 sudo apt autoremove -y
 sudo apt autoclean
 
-<span class="pl-c"><span class="pl-c">#</span> 重新启动（如果内核更新了）</span>
-sudo reboot</pre></div>
+# 重新启动（如果内核更新了）
+sudo reboot
+</code></pre>
 <p><strong>配置自动更新：</strong></p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">sudo apt install unattended-upgrades
-sudo dpkg-reconfigure unattended-upgrades</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">sudo apt install unattended-upgrades
+sudo dpkg-reconfigure unattended-upgrades
+</code></pre>
 <h3>3.2 创建普通用户</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 默认只有 root 用户，建议创建普通用户</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 默认只有 root 用户，建议创建普通用户
 sudo adduser kaliuser
 
-<span class="pl-c"><span class="pl-c">#</span> 添加到 sudo 组</span>
+# 添加到 sudo 组
 sudo usermod -aG sudo kaliuser
 
-<span class="pl-c"><span class="pl-c">#</span> 切换用户</span>
+# 切换用户
 su - kaliuser
 
-<span class="pl-c"><span class="pl-c">#</span> 测试 sudo</span>
-sudo whoami</pre></div>
+# 测试 sudo
+sudo whoami
+</code></pre>
 <p><strong>配置 sudo 免密码（可选）：</strong></p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">sudo visudo
-<span class="pl-c"><span class="pl-c">#</span> 添加一行：</span>
-kaliuser ALL=(ALL:ALL) NOPASSWD: ALL</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">sudo visudo
+# 添加一行：
+kaliuser ALL=(ALL:ALL) NOPASSWD: ALL
+</code></pre>
 <h3>3.3 中文支持</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 安装中文字体</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 安装中文字体
 sudo apt install -y fonts-wqy-zenhei fonts-wqy-microhei
 
-<span class="pl-c"><span class="pl-c">#</span> 安装中文输入法（Fcitx5）</span>
+# 安装中文输入法（Fcitx5）
 sudo apt install -y fcitx5 fcitx5-chinese-addons
 
-<span class="pl-c"><span class="pl-c">#</span> 设置环境变量</span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">'</span>export GTK_IM_MODULE=fcitx</span>
-<span class="pl-s">export QT_IM_MODULE=fcitx</span>
-<span class="pl-s">export XMODIFIERS=@im=fcitx<span class="pl-pds">'</span></span> <span class="pl-k">&gt;&gt;</span> <span class="pl-k">~</span>/.profile
+# 设置环境变量
+echo 'export GTK_IM_MODULE=fcitx
+export QT_IM_MODULE=fcitx
+export XMODIFIERS=@im=fcitx' &gt;&gt; ~/.profile
 
-<span class="pl-c"><span class="pl-c">#</span> 设置系统语言</span>
+# 设置系统语言
 sudo dpkg-reconfigure locales
-<span class="pl-c"><span class="pl-c">#</span> 选择 zh_CN.UTF-8 UTF-8</span></pre></div>
+# 选择 zh_CN.UTF-8 UTF-8
+</code></pre>
 <h3>3.4 网络配置</h3>
 <p><strong>有线网络（DHCP）：</strong></p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> NetworkManager（图形界面管理）</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># NetworkManager（图形界面管理）
 nmcli device status
 nmcli device connect eth0
 
-<span class="pl-c"><span class="pl-c">#</span> 或使用 dhclient</span>
-sudo dhclient eth0</pre></div>
+# 或使用 dhclient
+sudo dhclient eth0
+</code></pre>
 <p><strong>静态 IP 配置：</strong></p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 编辑 /etc/network/interfaces</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 编辑 /etc/network/interfaces
 sudo nano /etc/network/interfaces
 
-<span class="pl-c"><span class="pl-c">#</span> 添加配置</span>
+# 添加配置
 auto eth0
 iface eth0 inet static
     address 192.168.1.100
@@ -454,124 +464,134 @@ iface eth0 inet static
     gateway 192.168.1.1
     dns-nameservers 8.8.8.8 8.8.4.4
 
-<span class="pl-c"><span class="pl-c">#</span> 重启网络</span>
-sudo systemctl restart networking</pre></div>
+# 重启网络
+sudo systemctl restart networking
+</code></pre>
 <p><strong>NetworkManager 命令行配置：</strong></p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 查看连接</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 查看连接
 nmcli connection show
 
-<span class="pl-c"><span class="pl-c">#</span> 修改连接</span>
-nmcli connection modify <span class="pl-s"><span class="pl-pds">"</span>Wired connection 1<span class="pl-pds">"</span></span> ipv4.addresses 192.168.1.100/24
-nmcli connection modify <span class="pl-s"><span class="pl-pds">"</span>Wired connection 1<span class="pl-pds">"</span></span> ipv4.gateway 192.168.1.1
-nmcli connection modify <span class="pl-s"><span class="pl-pds">"</span>Wired connection 1<span class="pl-pds">"</span></span> ipv4.dns <span class="pl-s"><span class="pl-pds">"</span>8.8.8.8 8.8.4.4<span class="pl-pds">"</span></span>
-nmcli connection modify <span class="pl-s"><span class="pl-pds">"</span>Wired connection 1<span class="pl-pds">"</span></span> ipv4.method manual
+# 修改连接
+nmcli connection modify "Wired connection 1" ipv4.addresses 192.168.1.100/24
+nmcli connection modify "Wired connection 1" ipv4.gateway 192.168.1.1
+nmcli connection modify "Wired connection 1" ipv4.dns "8.8.8.8 8.8.4.4"
+nmcli connection modify "Wired connection 1" ipv4.method manual
 
-<span class="pl-c"><span class="pl-c">#</span> 生效</span>
-nmcli connection up <span class="pl-s"><span class="pl-pds">"</span>Wired connection 1<span class="pl-pds">"</span></span></pre></div>
+# 生效
+nmcli connection up "Wired connection 1"
+</code></pre>
 <p><strong>DNS 配置：</strong></p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 编辑 /etc/resolv.conf（临时）</span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>nameserver 8.8.8.8<span class="pl-pds">"</span></span> <span class="pl-k">|</span> sudo tee /etc/resolv.conf
+<pre lang="bash" class="notranslate"><code class="notranslate"># 编辑 /etc/resolv.conf（临时）
+echo "nameserver 8.8.8.8" | sudo tee /etc/resolv.conf
 
-<span class="pl-c"><span class="pl-c">#</span> 永久配置（systemd-resolved）</span>
+# 永久配置（systemd-resolved）
 sudo nano /etc/systemd/resolved.conf
-<span class="pl-c"><span class="pl-c">#</span> DNS=8.8.8.8 8.8.4.4</span>
-sudo systemctl restart systemd-resolved</pre></div>
+# DNS=8.8.8.8 8.8.4.4
+sudo systemctl restart systemd-resolved
+</code></pre>
 <h3>3.5 SSH 配置</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 安装 SSH 服务</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 安装 SSH 服务
 sudo apt install -y openssh-server
 
-<span class="pl-c"><span class="pl-c">#</span> 启动服务</span>
-sudo systemctl <span class="pl-c1">enable</span> ssh
+# 启动服务
+sudo systemctl enable ssh
 sudo systemctl start ssh
 
-<span class="pl-c"><span class="pl-c">#</span> 查看状态</span>
+# 查看状态
 sudo systemctl status ssh
 
-<span class="pl-c"><span class="pl-c">#</span> 查看端口</span>
-ss -tlnp <span class="pl-k">|</span> grep ssh
+# 查看端口
+ss -tlnp | grep ssh
 
-<span class="pl-c"><span class="pl-c">#</span> 远程连接</span>
+# 远程连接
 ssh kaliuser@192.168.1.100
 
-<span class="pl-c"><span class="pl-c">#</span> 修改 SSH 配置（/etc/ssh/sshd_config）</span>
+# 修改 SSH 配置（/etc/ssh/sshd_config）
 sudo nano /etc/ssh/sshd_config
-<span class="pl-c"><span class="pl-c">#</span> 常用配置：</span>
-<span class="pl-c"><span class="pl-c">#</span> Port 2222                     # 修改端口</span>
-<span class="pl-c"><span class="pl-c">#</span> PermitRootLogin no            # 禁止 root 登录</span>
-<span class="pl-c"><span class="pl-c">#</span> PasswordAuthentication yes    # 允许密码登录</span>
-<span class="pl-c"><span class="pl-c">#</span> PubkeyAuthentication yes      # 允许密钥登录</span>
+# 常用配置：
+# Port 2222                     # 修改端口
+# PermitRootLogin no            # 禁止 root 登录
+# PasswordAuthentication yes    # 允许密码登录
+# PubkeyAuthentication yes      # 允许密钥登录
 
-<span class="pl-c"><span class="pl-c">#</span> 重启 SSH</span>
-sudo systemctl restart ssh</pre></div>
+# 重启 SSH
+sudo systemctl restart ssh
+</code></pre>
 <p><strong>SSH 密钥登录（更安全）：</strong></p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 生成密钥对</span>
-ssh-keygen -t ed25519 -C <span class="pl-s"><span class="pl-pds">"</span>kali@lab<span class="pl-pds">"</span></span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 生成密钥对
+ssh-keygen -t ed25519 -C "kali@lab"
 
-<span class="pl-c"><span class="pl-c">#</span> 复制公钥到远程主机</span>
+# 复制公钥到远程主机
 ssh-copy-id kaliuser@192.168.1.100
 
-<span class="pl-c"><span class="pl-c">#</span> 使用密钥登录</span>
-ssh -i <span class="pl-k">~</span>/.ssh/id_ed25519 kaliuser@192.168.1.100</pre></div>
+# 使用密钥登录
+ssh -i ~/.ssh/id_ed25519 kaliuser@192.168.1.100
+</code></pre>
 <h3>3.6 桌面环境配置</h3>
 <p><strong>安装额外桌面（以 KDE 为例）：</strong></p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">sudo apt install -y kali-desktop-kde
+<pre lang="bash" class="notranslate"><code class="notranslate">sudo apt install -y kali-desktop-kde
 
-<span class="pl-c"><span class="pl-c">#</span> 切换默认桌面</span>
+# 切换默认桌面
 sudo update-alternatives --config x-session-manager
 
-<span class="pl-c"><span class="pl-c">#</span> 或在登录界面选择桌面环境</span></pre></div>
+# 或在登录界面选择桌面环境
+</code></pre>
 <p><strong>常用桌面工具：</strong></p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">sudo apt install -y \
+<pre lang="bash" class="notranslate"><code class="notranslate">sudo apt install -y \
     firefox-esr \
     flameshot \
     terminator \
     vlc \
     gparted \
-    timeshift</pre></div>
+    timeshift
+</code></pre>
 <h3>3.7 主题与外观</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 安装 Kali 主题</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 安装 Kali 主题
 sudo apt install -y kali-themes-common
 
-<span class="pl-c"><span class="pl-c">#</span> Xfce 外观设置</span>
-<span class="pl-c"><span class="pl-c">#</span> 应用程序 → 设置 → 外观 → 选择 Kali-Dark 主题</span>
+# Xfce 外观设置
+# 应用程序 → 设置 → 外观 → 选择 Kali-Dark 主题
 
-<span class="pl-c"><span class="pl-c">#</span> 终端美化</span>
+# 终端美化
 sudo apt install -y zsh
-sh -c <span class="pl-s"><span class="pl-pds">"</span><span class="pl-s"><span class="pl-pds">$(</span>curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh<span class="pl-pds">)</span></span><span class="pl-pds">"</span></span></pre></div>
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+</code></pre>
 <h3>3.8 系统快照与备份</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Timeshift 系统快照（推荐）</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># Timeshift 系统快照（推荐）
 sudo apt install -y timeshift
 
-<span class="pl-c"><span class="pl-c">#</span> 命令行创建快照</span>
-sudo timeshift --create --comments <span class="pl-s"><span class="pl-pds">"</span>安装完成后<span class="pl-pds">"</span></span>
+# 命令行创建快照
+sudo timeshift --create --comments "安装完成后"
 
-<span class="pl-c"><span class="pl-c">#</span> 列出快照</span>
+# 列出快照
 sudo timeshift --list
 
-<span class="pl-c"><span class="pl-c">#</span> 恢复快照</span>
+# 恢复快照
 sudo timeshift --restore
 
-<span class="pl-c"><span class="pl-c">#</span> rsync 备份</span>
-sudo rsync -aAXv --exclude={<span class="pl-s"><span class="pl-pds">"</span>/dev/*<span class="pl-pds">"</span></span>,<span class="pl-s"><span class="pl-pds">"</span>/proc/*<span class="pl-pds">"</span></span>,<span class="pl-s"><span class="pl-pds">"</span>/sys/*<span class="pl-pds">"</span></span>,<span class="pl-s"><span class="pl-pds">"</span>/tmp/*<span class="pl-pds">"</span></span>,<span class="pl-s"><span class="pl-pds">"</span>/run/*<span class="pl-pds">"</span></span>,<span class="pl-s"><span class="pl-pds">"</span>/mnt/*<span class="pl-pds">"</span></span>,<span class="pl-s"><span class="pl-pds">"</span>/media/*<span class="pl-pds">"</span></span>,<span class="pl-s"><span class="pl-pds">"</span>/lost+found<span class="pl-pds">"</span></span>} / /mnt/backup/</pre></div>
+# rsync 备份
+sudo rsync -aAXv --exclude={"/dev/*","/proc/*","/sys/*","/tmp/*","/run/*","/mnt/*","/media/*","/lost+found"} / /mnt/backup/
+</code></pre>
 <hr>
 <h2>四、基础操作</h2>
 <h3>4.1 终端基础</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 打开终端快捷键</span>
-<span class="pl-c"><span class="pl-c">#</span> Xfce: Ctrl + Alt + T</span>
-<span class="pl-c"><span class="pl-c">#</span> GNOME: Ctrl + Alt + T</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 打开终端快捷键
+# Xfce: Ctrl + Alt + T
+# GNOME: Ctrl + Alt + T
 
-<span class="pl-c"><span class="pl-c">#</span> 常用快捷键</span>
-Ctrl + C          <span class="pl-c"><span class="pl-c">#</span> 终止当前命令</span>
-Ctrl + Z          <span class="pl-c"><span class="pl-c">#</span> 暂停任务（fg 恢复）</span>
-Ctrl + D          <span class="pl-c"><span class="pl-c">#</span> 退出终端 / 输入结束</span>
-Ctrl + R          <span class="pl-c"><span class="pl-c">#</span> 搜索历史命令</span>
-Ctrl + L          <span class="pl-c"><span class="pl-c">#</span> 清屏</span>
-Ctrl + A          <span class="pl-c"><span class="pl-c">#</span> 光标移到行首</span>
-Ctrl + E          <span class="pl-c"><span class="pl-c">#</span> 光标移到行尾</span>
-Ctrl + U          <span class="pl-c"><span class="pl-c">#</span> 删除光标前内容</span>
-Ctrl + K          <span class="pl-c"><span class="pl-c">#</span> 删除光标后内容</span>
-Ctrl + W          <span class="pl-c"><span class="pl-c">#</span> 删除前一个单词</span>
-Tab               <span class="pl-c"><span class="pl-c">#</span> 自动补全</span></pre></div>
+# 常用快捷键
+Ctrl + C          # 终止当前命令
+Ctrl + Z          # 暂停任务（fg 恢复）
+Ctrl + D          # 退出终端 / 输入结束
+Ctrl + R          # 搜索历史命令
+Ctrl + L          # 清屏
+Ctrl + A          # 光标移到行首
+Ctrl + E          # 光标移到行尾
+Ctrl + U          # 删除光标前内容
+Ctrl + K          # 删除光标后内容
+Ctrl + W          # 删除前一个单词
+Tab               # 自动补全
+</code></pre>
 <h3>4.2 文件系统结构</h3>
 <pre class="notranslate"><code class="notranslate">/                 根目录
 ├── bin           基本命令（二进制文件）
@@ -602,150 +622,157 @@ Tab               <span class="pl-c"><span class="pl-c">#</span> 自动补全</s
     └── www       Web 服务器数据
 </code></pre>
 <h3>4.3 Kali 常用目录</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 工具相关</span>
-/usr/share/wordlists/       <span class="pl-c"><span class="pl-c">#</span> 字典文件</span>
-/usr/share/nmap/            <span class="pl-c"><span class="pl-c">#</span> Nmap 脚本</span>
-/usr/share/metasploit-framework/  <span class="pl-c"><span class="pl-c">#</span> Metasploit</span>
-/usr/share/john/            <span class="pl-c"><span class="pl-c">#</span> John the Ripper</span>
-/usr/share/hashcat/         <span class="pl-c"><span class="pl-c">#</span> Hashcat</span>
-/usr/share/dirb/            <span class="pl-c"><span class="pl-c">#</span> Dirb 字典</span>
-/usr/share/wordlists/rockyou.txt.gz  <span class="pl-c"><span class="pl-c">#</span> 常用密码字典</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 工具相关
+/usr/share/wordlists/       # 字典文件
+/usr/share/nmap/            # Nmap 脚本
+/usr/share/metasploit-framework/  # Metasploit
+/usr/share/john/            # John the Ripper
+/usr/share/hashcat/         # Hashcat
+/usr/share/dirb/            # Dirb 字典
+/usr/share/wordlists/rockyou.txt.gz  # 常用密码字典
 
-<span class="pl-c"><span class="pl-c">#</span> 日志</span>
-/var/log/auth.log           <span class="pl-c"><span class="pl-c">#</span> 认证日志</span>
-/var/log/syslog             <span class="pl-c"><span class="pl-c">#</span> 系统日志</span>
-/var/log/kern.log           <span class="pl-c"><span class="pl-c">#</span> 内核日志</span>
+# 日志
+/var/log/auth.log           # 认证日志
+/var/log/syslog             # 系统日志
+/var/log/kern.log           # 内核日志
 
-<span class="pl-c"><span class="pl-c">#</span> 网络配置</span>
-/etc/network/interfaces     <span class="pl-c"><span class="pl-c">#</span> 网络接口配置</span>
-/etc/hosts                  <span class="pl-c"><span class="pl-c">#</span> 主机名映射</span>
-/etc/resolv.conf            <span class="pl-c"><span class="pl-c">#</span> DNS 配置</span>
-/etc/ssh/sshd_config        <span class="pl-c"><span class="pl-c">#</span> SSH 服务配置</span></pre></div>
+# 网络配置
+/etc/network/interfaces     # 网络接口配置
+/etc/hosts                  # 主机名映射
+/etc/resolv.conf            # DNS 配置
+/etc/ssh/sshd_config        # SSH 服务配置
+</code></pre>
 <h3>4.4 用户与权限</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 用户管理</span>
-sudo adduser username           <span class="pl-c"><span class="pl-c">#</span> 创建用户</span>
-sudo userdel -r username        <span class="pl-c"><span class="pl-c">#</span> 删除用户</span>
-sudo usermod -aG sudo username  <span class="pl-c"><span class="pl-c">#</span> 添加到 sudo 组</span>
-sudo passwd username            <span class="pl-c"><span class="pl-c">#</span> 修改密码</span>
-groups username                 <span class="pl-c"><span class="pl-c">#</span> 查看用户所属组</span>
-id username                     <span class="pl-c"><span class="pl-c">#</span> 查看用户 UID/GID</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 用户管理
+sudo adduser username           # 创建用户
+sudo userdel -r username        # 删除用户
+sudo usermod -aG sudo username  # 添加到 sudo 组
+sudo passwd username            # 修改密码
+groups username                 # 查看用户所属组
+id username                     # 查看用户 UID/GID
 
-<span class="pl-c"><span class="pl-c">#</span> 文件权限</span>
-chmod 755 file                  <span class="pl-c"><span class="pl-c">#</span> rwxr-xr-x</span>
-chmod +x script.sh              <span class="pl-c"><span class="pl-c">#</span> 添加执行权限</span>
-chmod -R 755 directory/         <span class="pl-c"><span class="pl-c">#</span> 递归修改</span>
-chown user:group file           <span class="pl-c"><span class="pl-c">#</span> 修改所有者</span>
+# 文件权限
+chmod 755 file                  # rwxr-xr-x
+chmod +x script.sh              # 添加执行权限
+chmod -R 755 directory/         # 递归修改
+chown user:group file           # 修改所有者
 chown -R user:group directory/
 
-<span class="pl-c"><span class="pl-c">#</span> 特殊权限</span>
-chmod +s file                   <span class="pl-c"><span class="pl-c">#</span> SUID（以文件所有者身份执行）</span>
-chmod +t directory              <span class="pl-c"><span class="pl-c">#</span> Sticky bit（只有所有者能删除文件）</span></pre></div>
+# 特殊权限
+chmod +s file                   # SUID（以文件所有者身份执行）
+chmod +t directory              # Sticky bit（只有所有者能删除文件）
+</code></pre>
 <h3>4.5 进程管理</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 查看进程</span>
-ps aux                          <span class="pl-c"><span class="pl-c">#</span> 所有进程</span>
-ps aux <span class="pl-k">|</span> grep nmap              <span class="pl-c"><span class="pl-c">#</span> 查找进程</span>
-top                             <span class="pl-c"><span class="pl-c">#</span> 实时监控</span>
-htop                            <span class="pl-c"><span class="pl-c">#</span> 更好的监控工具</span>
-pgrep -f <span class="pl-s"><span class="pl-pds">"</span>process_name<span class="pl-pds">"</span></span>         <span class="pl-c"><span class="pl-c">#</span> 按名称查找 PID</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 查看进程
+ps aux                          # 所有进程
+ps aux | grep nmap              # 查找进程
+top                             # 实时监控
+htop                            # 更好的监控工具
+pgrep -f "process_name"         # 按名称查找 PID
 
-<span class="pl-c"><span class="pl-c">#</span> 管理进程</span>
-<span class="pl-c1">kill</span> PID                        <span class="pl-c"><span class="pl-c">#</span> 终止进程</span>
-<span class="pl-c1">kill</span> -9 PID                     <span class="pl-c"><span class="pl-c">#</span> 强制终止</span>
-killall process_name            <span class="pl-c"><span class="pl-c">#</span> 按名称终止</span>
-pkill -f <span class="pl-s"><span class="pl-pds">"</span>pattern<span class="pl-pds">"</span></span>              <span class="pl-c"><span class="pl-c">#</span> 按模式终止</span>
+# 管理进程
+kill PID                        # 终止进程
+kill -9 PID                     # 强制终止
+killall process_name            # 按名称终止
+pkill -f "pattern"              # 按模式终止
 
-<span class="pl-c"><span class="pl-c">#</span> 后台运行</span>
-nohup <span class="pl-c1">command</span> <span class="pl-k">&amp;</span>                 <span class="pl-c"><span class="pl-c">#</span> 后台运行，不受终端关闭影响</span>
-screen -S session_name          <span class="pl-c"><span class="pl-c">#</span> 创建 screen 会话</span>
-tmux new -s session_name        <span class="pl-c"><span class="pl-c">#</span> 创建 tmux 会话</span>
+# 后台运行
+nohup command &amp;                 # 后台运行，不受终端关闭影响
+screen -S session_name          # 创建 screen 会话
+tmux new -s session_name        # 创建 tmux 会话
 
-<span class="pl-c"><span class="pl-c">#</span> systemd 服务管理</span>
+# systemd 服务管理
 systemctl start/stop/restart/status/enable/disable service_name
 systemctl list-units --type=service
-journalctl -u service_name -f   <span class="pl-c"><span class="pl-c">#</span> 查看服务日志</span></pre></div>
+journalctl -u service_name -f   # 查看服务日志
+</code></pre>
 <hr>
 <h2>五、软件包管理</h2>
 <h3>5.1 APT 包管理</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 基本操作</span>
-sudo apt update                          <span class="pl-c"><span class="pl-c">#</span> 更新软件包索引</span>
-sudo apt upgrade                         <span class="pl-c"><span class="pl-c">#</span> 升级已安装包</span>
-sudo apt full-upgrade                    <span class="pl-c"><span class="pl-c">#</span> 完整升级（处理依赖变化）</span>
-sudo apt install package_name            <span class="pl-c"><span class="pl-c">#</span> 安装</span>
-sudo apt install -y package_name         <span class="pl-c"><span class="pl-c">#</span> 自动确认安装</span>
-sudo apt remove package_name             <span class="pl-c"><span class="pl-c">#</span> 卸载（保留配置）</span>
-sudo apt purge package_name              <span class="pl-c"><span class="pl-c">#</span> 彻底卸载</span>
-sudo apt autoremove                      <span class="pl-c"><span class="pl-c">#</span> 清理不需要的依赖</span>
-sudo apt search keyword                  <span class="pl-c"><span class="pl-c">#</span> 搜索</span>
-sudo apt show package_name               <span class="pl-c"><span class="pl-c">#</span> 查看包详情</span>
-sudo apt list --installed                <span class="pl-c"><span class="pl-c">#</span> 已安装列表</span>
-sudo apt list --upgradable               <span class="pl-c"><span class="pl-c">#</span> 可升级列表</span></pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 基本操作
+sudo apt update                          # 更新软件包索引
+sudo apt upgrade                         # 升级已安装包
+sudo apt full-upgrade                    # 完整升级（处理依赖变化）
+sudo apt install package_name            # 安装
+sudo apt install -y package_name         # 自动确认安装
+sudo apt remove package_name             # 卸载（保留配置）
+sudo apt purge package_name              # 彻底卸载
+sudo apt autoremove                      # 清理不需要的依赖
+sudo apt search keyword                  # 搜索
+sudo apt show package_name               # 查看包详情
+sudo apt list --installed                # 已安装列表
+sudo apt list --upgradable               # 可升级列表
+</code></pre>
 <h3>5.2 Kali 元包（工具集合）</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 核心工具集</span>
-sudo apt install kali-linux-core          <span class="pl-c"><span class="pl-c">#</span> 核心工具</span>
-sudo apt install kali-linux-default       <span class="pl-c"><span class="pl-c">#</span> 默认工具集</span>
-sudo apt install kali-linux-large         <span class="pl-c"><span class="pl-c">#</span> 大型工具集</span>
-sudo apt install kali-linux-everything    <span class="pl-c"><span class="pl-c">#</span> 所有工具（非常大）</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 核心工具集
+sudo apt install kali-linux-core          # 核心工具
+sudo apt install kali-linux-default       # 默认工具集
+sudo apt install kali-linux-large         # 大型工具集
+sudo apt install kali-linux-everything    # 所有工具（非常大）
 
-<span class="pl-c"><span class="pl-c">#</span> 按类别安装</span>
-sudo apt install kali-tools-web           <span class="pl-c"><span class="pl-c">#</span> Web 应用安全</span>
-sudo apt install kali-tools-passwords     <span class="pl-c"><span class="pl-c">#</span> 密码攻击</span>
-sudo apt install kali-tools-wireless      <span class="pl-c"><span class="pl-c">#</span> 无线安全</span>
-sudo apt install kali-tools-reverse-engineering  <span class="pl-c"><span class="pl-c">#</span> 逆向工程</span>
-sudo apt install kali-tools-forensics     <span class="pl-c"><span class="pl-c">#</span> 数字取证</span>
-sudo apt install kali-tools-exploitation   <span class="pl-c"><span class="pl-c">#</span> 漏洞利用</span>
-sudo apt install kali-tools-sniffing-spoofing    <span class="pl-c"><span class="pl-c">#</span> 嗅探与欺骗</span>
-sudo apt install kali-tools-vulnerability <span class="pl-c"><span class="pl-c">#</span> 漏洞分析</span>
-sudo apt install kali-tools-information-gathering <span class="pl-c"><span class="pl-c">#</span> 信息收集</span>
-sudo apt install kali-tools-post-exploitation     <span class="pl-c"><span class="pl-c">#</span> 后渗透</span>
-sudo apt install kali-tools-social-engineering    <span class="pl-c"><span class="pl-c">#</span> 社会工程</span>
+# 按类别安装
+sudo apt install kali-tools-web           # Web 应用安全
+sudo apt install kali-tools-passwords     # 密码攻击
+sudo apt install kali-tools-wireless      # 无线安全
+sudo apt install kali-tools-reverse-engineering  # 逆向工程
+sudo apt install kali-tools-forensics     # 数字取证
+sudo apt install kali-tools-exploitation   # 漏洞利用
+sudo apt install kali-tools-sniffing-spoofing    # 嗅探与欺骗
+sudo apt install kali-tools-vulnerability # 漏洞分析
+sudo apt install kali-tools-information-gathering # 信息收集
+sudo apt install kali-tools-post-exploitation     # 后渗透
+sudo apt install kali-tools-social-engineering    # 社会工程
 
-<span class="pl-c"><span class="pl-c">#</span> 查看所有元包</span>
-apt list <span class="pl-k">2&gt;</span>/dev/null <span class="pl-k">|</span> grep kali-tools-</pre></div>
+# 查看所有元包
+apt list 2&gt;/dev/null | grep kali-tools-
+</code></pre>
 <h3>5.3 安装第三方软件</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 安装 .deb 包</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 安装 .deb 包
 sudo dpkg -i package.deb
-sudo apt install -f                     <span class="pl-c"><span class="pl-c">#</span> 修复依赖</span>
+sudo apt install -f                     # 修复依赖
 
-<span class="pl-c"><span class="pl-c">#</span> 安装 .tar.gz 源码包</span>
+# 安装 .tar.gz 源码包
 tar -xzf package.tar.gz
-<span class="pl-c1">cd</span> package
+cd package
 ./configure
 make
 sudo make install
 
-<span class="pl-c"><span class="pl-c">#</span> Snap 包</span>
+# Snap 包
 sudo apt install snapd
 sudo snap install package_name
 
-<span class="pl-c"><span class="pl-c">#</span> Flatpak</span>
+# Flatpak
 sudo apt install flatpak
 flatpak install flathub package_name
 
-<span class="pl-c"><span class="pl-c">#</span> Python 包</span>
+# Python 包
 pip3 install package_name
 pip3 install -r requirements.txt
 
-<span class="pl-c"><span class="pl-c">#</span> Node.js 包</span>
+# Node.js 包
 npm install -g package_name
 
-<span class="pl-c"><span class="pl-c">#</span> Go 工具</span>
-go install github.com/user/tool@latest</pre></div>
+# Go 工具
+go install github.com/user/tool@latest
+</code></pre>
 <h3>5.4 添加仓库</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 编辑源列表</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 编辑源列表
 sudo nano /etc/apt/sources.list
 
-<span class="pl-c"><span class="pl-c">#</span> Kali 官方源（国内可换阿里云/清华源）</span>
-<span class="pl-c"><span class="pl-c">#</span> 官方源</span>
+# Kali 官方源（国内可换阿里云/清华源）
+# 官方源
 deb http://http.kali.org/kali kali-rolling main contrib non-free non-free-firmware
 
-<span class="pl-c"><span class="pl-c">#</span> 清华源</span>
+# 清华源
 deb https://mirrors.tuna.tsinghua.edu.cn/kali kali-rolling main contrib non-free non-free-firmware
 
-<span class="pl-c"><span class="pl-c">#</span> 阿里云源</span>
+# 阿里云源
 deb https://mirrors.aliyun.com/kali kali-rolling main contrib non-free non-free-firmware
 
-<span class="pl-c"><span class="pl-c">#</span> 更新</span>
-sudo apt update</pre></div>
+# 更新
+sudo apt update
+</code></pre>
 <hr>
 <h2>六、工具体系概览</h2>
 <blockquote>
@@ -1215,87 +1242,91 @@ sudo apt update</pre></div>
 - 适合：多虚拟机互联实验
 </code></pre>
 <h3>7.2 网络排查</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 查看网络接口</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 查看网络接口
 ip addr show
 ifconfig
 
-<span class="pl-c"><span class="pl-c">#</span> 查看路由表</span>
+# 查看路由表
 ip route show
 route -n
 
-<span class="pl-c"><span class="pl-c">#</span> 测试连通性</span>
+# 测试连通性
 ping -c 4 8.8.8.8
 ping -c 4 google.com
 
-<span class="pl-c"><span class="pl-c">#</span> DNS 解析</span>
+# DNS 解析
 nslookup google.com
 dig google.com
 dig +short google.com
 
-<span class="pl-c"><span class="pl-c">#</span> 查看连接</span>
+# 查看连接
 ss -tlnp
 netstat -tlnp
 
-<span class="pl-c"><span class="pl-c">#</span> 追踪路由</span>
+# 追踪路由
 traceroute google.com
 mtr google.com
 
-<span class="pl-c"><span class="pl-c">#</span> 抓包</span>
+# 抓包
 sudo tcpdump -i eth0 -nn
 sudo tcpdump -i eth0 port 80 -nn
 sudo tcpdump -i any -w capture.pcap
 
-<span class="pl-c"><span class="pl-c">#</span> 查看 ARP 表</span>
+# 查看 ARP 表
 arp -a
 ip neigh show
 
-<span class="pl-c"><span class="pl-c">#</span> 接口监控</span>
-nload                           <span class="pl-c"><span class="pl-c">#</span> 实时流量监控</span>
-iftop                           <span class="pl-c"><span class="pl-c">#</span> 连接流量监控</span>
-nethogs                         <span class="pl-c"><span class="pl-c">#</span> 按进程显示流量</span></pre></div>
+# 接口监控
+nload                           # 实时流量监控
+iftop                           # 连接流量监控
+nethogs                         # 按进程显示流量
+</code></pre>
 <h3>7.3 防火墙（iptables / nftables）</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> iptables 基本操作</span>
-sudo iptables -L -n -v                  <span class="pl-c"><span class="pl-c">#</span> 查看规则</span>
-sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT   <span class="pl-c"><span class="pl-c">#</span> 允许 SSH</span>
-sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT   <span class="pl-c"><span class="pl-c">#</span> 允许 HTTP</span>
-sudo iptables -A INPUT -j DROP                       <span class="pl-c"><span class="pl-c">#</span> 拒绝其他</span>
-sudo iptables -F                                   <span class="pl-c"><span class="pl-c">#</span> 清除规则</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># iptables 基本操作
+sudo iptables -L -n -v                  # 查看规则
+sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT   # 允许 SSH
+sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT   # 允许 HTTP
+sudo iptables -A INPUT -j DROP                       # 拒绝其他
+sudo iptables -F                                   # 清除规则
 
-<span class="pl-c"><span class="pl-c">#</span> 保存规则</span>
+# 保存规则
 sudo apt install iptables-persistent
 sudo netfilter-persistent save
 
-<span class="pl-c"><span class="pl-c">#</span> nftables（新版默认）</span>
+# nftables（新版默认）
 sudo nft list ruleset
 sudo nft add table inet filter
-sudo nft add chain inet filter input { <span class="pl-c1">type</span> filter hook input priority 0 <span class="pl-cce">\;</span> }</pre></div>
+sudo nft add chain inet filter input { type filter hook input priority 0 \; }
+</code></pre>
 <h3>7.4 代理配置</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 环境变量代理</span>
-<span class="pl-k">export</span> http_proxy=http://127.0.0.1:8080
-<span class="pl-k">export</span> https_proxy=http://127.0.0.1:8080
-<span class="pl-k">export</span> no_proxy=localhost,127.0.0.1
+<pre lang="bash" class="notranslate"><code class="notranslate"># 环境变量代理
+export http_proxy=http://127.0.0.1:8080
+export https_proxy=http://127.0.0.1:8080
+export no_proxy=localhost,127.0.0.1
 
-<span class="pl-c"><span class="pl-c">#</span> apt 代理</span>
+# apt 代理
 sudo nano /etc/apt/apt.conf.d/proxy
-<span class="pl-c"><span class="pl-c">#</span> Acquire::http::Proxy "http://127.0.0.1:8080";</span>
+# Acquire::http::Proxy "http://127.0.0.1:8080";
 
-<span class="pl-c"><span class="pl-c">#</span> proxychains（通过代理运行工具）</span>
+# proxychains（通过代理运行工具）
 sudo nano /etc/proxychains4.conf
-<span class="pl-c"><span class="pl-c">#</span> 在末尾添加 SOCKS5 代理</span>
-<span class="pl-c"><span class="pl-c">#</span> socks5 127.0.0.1 9050</span>
+# 在末尾添加 SOCKS5 代理
+# socks5 127.0.0.1 9050
 
-proxychains nmap -sT target_ip</pre></div>
+proxychains nmap -sT target_ip
+</code></pre>
 <h3>7.5 VPN 配置</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> OpenVPN</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># OpenVPN
 sudo apt install -y openvpn
 sudo openvpn --config client.ovpn
 
-<span class="pl-c"><span class="pl-c">#</span> WireGuard</span>
+# WireGuard
 sudo apt install -y wireguard
 sudo wg-quick up wg0
 
-<span class="pl-c"><span class="pl-c">#</span> 查看 VPN 状态</span>
-sudo wg show</pre></div>
+# 查看 VPN 状态
+sudo wg show
+</code></pre>
 <hr>
 <h2>八、Web 应用安全测试基础</h2>
 <h3>8.1 测试流程概览</h3>
@@ -1341,25 +1372,26 @@ A09: Security Logging Failures      安全日志与监控失效
 A10: SSRF                           服务端请求伪造
 </code></pre>
 <h3>8.3 常用 Web 测试工具操作</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 目录枚举</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 目录枚举
 gobuster dir -u http://target.com -w /usr/share/wordlists/dirb/common.txt -x php,html,txt
 ffuf -u http://target.com/FUZZ -w /usr/share/wordlists/dirb/common.txt
 
-<span class="pl-c"><span class="pl-c">#</span> 技术识别</span>
+# 技术识别
 whatweb http://target.com
 nikto -h http://target.com
 
-<span class="pl-c"><span class="pl-c">#</span> Nuclei 漏洞扫描</span>
+# Nuclei 漏洞扫描
 nuclei -u http://target.com -t /path/to/templates/
 nuclei -l urls.txt -severity high,critical
 
-<span class="pl-c"><span class="pl-c">#</span> WordPress 扫描</span>
+# WordPress 扫描
 wpscan --url http://target.com --enumerate u,ap,at
 
-<span class="pl-c"><span class="pl-c">#</span> 目录扫描字典</span>
+# 目录扫描字典
 ls /usr/share/wordlists/dirb/
-ls /usr/share/seclists/    <span class="pl-c"><span class="pl-c">#</span> 需安装</span>
-sudo apt install seclists</pre></div>
+ls /usr/share/seclists/    # 需安装
+sudo apt install seclists
+</code></pre>
 <h3>8.4 Burp Suite 使用要点</h3>
 <pre class="notranslate"><code class="notranslate">1. 配置代理
    - Burp → Proxy → Options → 监听 127.0.0.1:8080
@@ -1381,36 +1413,38 @@ sudo apt install seclists</pre></div>
    - 右键 → Do active scan（主动扫描）
 </code></pre>
 <h3>8.5 SQL 注入测试（基础概念）</h3>
-<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-c"><span class="pl-c">--</span> SQL 注入检测（在授权测试环境中）</span>
-<span class="pl-c"><span class="pl-c">--</span> 输入 ' 观察是否报错</span>
-<span class="pl-c"><span class="pl-c">--</span> 输入 ' OR '1'='1 观察是否返回全部数据</span>
-<span class="pl-c"><span class="pl-c">--</span> 输入 ' AND 1=1 -- 与 ' AND 1=2 -- 对比差异</span>
+<pre lang="sql" class="notranslate"><code class="notranslate">-- SQL 注入检测（在授权测试环境中）
+-- 输入 ' 观察是否报错
+-- 输入 ' OR '1'='1 观察是否返回全部数据
+-- 输入 ' AND 1=1 -- 与 ' AND 1=2 -- 对比差异
 
-<span class="pl-c"><span class="pl-c">--</span> sqlmap 自动化检测（授权测试）</span>
-sqlmap <span class="pl-k">-</span>u <span class="pl-s"><span class="pl-pds">"</span>http://target.com/page?id=1<span class="pl-pds">"</span></span> <span class="pl-c"><span class="pl-c">--</span>dbs</span>
-sqlmap <span class="pl-k">-</span>u <span class="pl-s"><span class="pl-pds">"</span>http://target.com/page?id=1<span class="pl-pds">"</span></span> <span class="pl-c"><span class="pl-c">--</span>tables -D database_name</span>
-sqlmap <span class="pl-k">-</span>u <span class="pl-s"><span class="pl-pds">"</span>http://target.com/page?id=1<span class="pl-pds">"</span></span> <span class="pl-c"><span class="pl-c">--</span>dump -T table_name -D database_name</span>
+-- sqlmap 自动化检测（授权测试）
+sqlmap -u "http://target.com/page?id=1" --dbs
+sqlmap -u "http://target.com/page?id=1" --tables -D database_name
+sqlmap -u "http://target.com/page?id=1" --dump -T table_name -D database_name
 
-<span class="pl-c"><span class="pl-c">--</span> 从请求文件运行</span>
-sqlmap <span class="pl-k">-</span>r <span class="pl-c1">request</span>.<span class="pl-c1">txt</span> <span class="pl-c"><span class="pl-c">--</span>batch</span></pre></div>
+-- 从请求文件运行
+sqlmap -r request.txt --batch
+</code></pre>
 <h3>8.6 安全编码实践（防御视角）</h3>
-<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c">// 使用参数化查询（防止 SQL 注入）</span>
-<span class="pl-smi">PreparedStatement</span> <span class="pl-s1">ps</span> = <span class="pl-s1">conn</span>.<span class="pl-en">prepareStatement</span>(<span class="pl-s">"SELECT * FROM users WHERE id = ?"</span>);
-<span class="pl-s1">ps</span>.<span class="pl-en">setInt</span>(<span class="pl-c1">1</span>, <span class="pl-s1">userId</span>);
+<pre lang="java" class="notranslate"><code class="notranslate">// 使用参数化查询（防止 SQL 注入）
+PreparedStatement ps = conn.prepareStatement("SELECT * FROM users WHERE id = ?");
+ps.setInt(1, userId);
 
-<span class="pl-c">// 输入验证</span>
-<span class="pl-k">if</span> (!<span class="pl-s1">input</span>.<span class="pl-en">matches</span>(<span class="pl-s">"^[a-zA-Z0-9]+$"</span>)) {
-    <span class="pl-k">throw</span> <span class="pl-k">new</span> <span class="pl-smi">IllegalArgumentException</span>(<span class="pl-s">"Invalid input"</span>);
+// 输入验证
+if (!input.matches("^[a-zA-Z0-9]+$")) {
+    throw new IllegalArgumentException("Invalid input");
 }
 
-<span class="pl-c">// 输出编码（防止 XSS）</span>
-<span class="pl-smi">String</span> <span class="pl-s1">safe</span> = <span class="pl-smi">StringEscapeUtils</span>.<span class="pl-en">escapeHtml4</span>(<span class="pl-s1">userInput</span>);
+// 输出编码（防止 XSS）
+String safe = StringEscapeUtils.escapeHtml4(userInput);
 
-<span class="pl-c">// 安全响应头</span>
-<span class="pl-s1">response</span>.<span class="pl-en">setHeader</span>(<span class="pl-s">"X-Content-Type-Options"</span>, <span class="pl-s">"nosniff"</span>);
-<span class="pl-s1">response</span>.<span class="pl-en">setHeader</span>(<span class="pl-s">"X-Frame-Options"</span>, <span class="pl-s">"DENY"</span>);
-<span class="pl-s1">response</span>.<span class="pl-en">setHeader</span>(<span class="pl-s">"Content-Security-Policy"</span>, <span class="pl-s">"default-src 'self'"</span>);
-<span class="pl-s1">response</span>.<span class="pl-en">setHeader</span>(<span class="pl-s">"Strict-Transport-Security"</span>, <span class="pl-s">"max-age=31536000"</span>);</pre></div>
+// 安全响应头
+response.setHeader("X-Content-Type-Options", "nosniff");
+response.setHeader("X-Frame-Options", "DENY");
+response.setHeader("Content-Security-Policy", "default-src 'self'");
+response.setHeader("Strict-Transport-Security", "max-age=31536000");
+</code></pre>
 <hr>
 <h2>九、无线安全测试基础</h2>
 <h3>9.1 前提条件</h3>
@@ -1419,25 +1453,26 @@ sqlmap <span class="pl-k">-</span>r <span class="pl-c1">request</span>.<span cla
 - 在授权环境中测试
 </code></pre>
 <h3>9.2 网卡配置</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 查看无线接口</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 查看无线接口
 iwconfig
 ip link show
 
-<span class="pl-c"><span class="pl-c">#</span> 检查是否支持监听模式</span>
+# 检查是否支持监听模式
 sudo airmon-ng
 sudo airmon-ng check
 
-<span class="pl-c"><span class="pl-c">#</span> 开启监听模式</span>
+# 开启监听模式
 sudo airmon-ng start wlan0
 
-<span class="pl-c"><span class="pl-c">#</span> 查看监听接口</span>
+# 查看监听接口
 iwconfig wlan0mon
 
-<span class="pl-c"><span class="pl-c">#</span> 关闭监听模式</span>
+# 关闭监听模式
 sudo airmon-ng stop wlan0mon
 
-<span class="pl-c"><span class="pl-c">#</span> 修改 MAC 地址</span>
-sudo macchanger -r wlan0</pre></div>
+# 修改 MAC 地址
+sudo macchanger -r wlan0
+</code></pre>
 <h3>9.3 无线安全评估流程（授权测试）</h3>
 <pre class="notranslate"><code class="notranslate">1. 侦察（Reconnaissance）
    - 识别目标 AP（SSID、BSSID、信道、加密方式）
@@ -1477,147 +1512,154 @@ sudo macchanger -r wlan0</pre></div>
 └── 移动设备取证：手机数据提取与分析
 </code></pre>
 <h3>10.2 磁盘取证</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 创建磁盘镜像（取证级）</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 创建磁盘镜像（取证级）
 sudo dc3dd if=/dev/sdb of=/evidence/disk.img hash=sha256 log=/evidence/log.txt
 
-<span class="pl-c"><span class="pl-c">#</span> 或使用 dd</span>
+# 或使用 dd
 sudo dd if=/dev/sdb of=/evidence/disk.img bs=4M status=progress
 
-<span class="pl-c"><span class="pl-c">#</span> 验证镜像完整性</span>
+# 验证镜像完整性
 sha256sum /evidence/disk.img
 
-<span class="pl-c"><span class="pl-c">#</span> 挂载镜像（只读）</span>
+# 挂载镜像（只读）
 sudo mount -o ro,loop /evidence/disk.img /mnt/evidence
 
-<span class="pl-c"><span class="pl-c">#</span> 文件系统分析（Sleuth Kit）</span>
-fls /evidence/disk.img              <span class="pl-c"><span class="pl-c">#</span> 列出文件</span>
-icat /evidence/disk.img 48          <span class="pl-c"><span class="pl-c">#</span> 提取文件（按 inode）</span>
-mmls /evidence/disk.img             <span class="pl-c"><span class="pl-c">#</span> 查看分区表</span>
-fsstat /evidence/disk.img           <span class="pl-c"><span class="pl-c">#</span> 文件系统信息</span>
-mactime -d /evidence/timeline.body  <span class="pl-c"><span class="pl-c">#</span> 时间线分析</span>
+# 文件系统分析（Sleuth Kit）
+fls /evidence/disk.img              # 列出文件
+icat /evidence/disk.img 48          # 提取文件（按 inode）
+mmls /evidence/disk.img             # 查看分区表
+fsstat /evidence/disk.img           # 文件系统信息
+mactime -d /evidence/timeline.body  # 时间线分析
 
-<span class="pl-c"><span class="pl-c">#</span> 文件恢复</span>
+# 文件恢复
 foremost -i /evidence/disk.img -o /evidence/recovered/
 photorec /evidence/disk.img
 
-<span class="pl-c"><span class="pl-c">#</span> Autopsy（图形化取证平台）</span>
+# Autopsy（图形化取证平台）
 sudo autopsy
-<span class="pl-c"><span class="pl-c">#</span> 浏览器访问 http://localhost:9999/autopsy</span></pre></div>
+# 浏览器访问 http://localhost:9999/autopsy
+</code></pre>
 <h3>10.3 内存取证</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 获取内存转储（Windows - WinPmem）</span>
-<span class="pl-c"><span class="pl-c">#</span> Linux - LiME 或 /proc/kcore</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 获取内存转储（Windows - WinPmem）
+# Linux - LiME 或 /proc/kcore
 
-<span class="pl-c"><span class="pl-c">#</span> Volatility 内存分析</span>
-volatility -f memory.dump imageinfo                    <span class="pl-c"><span class="pl-c">#</span> 识别系统信息</span>
-volatility -f memory.dump --profile=Win10x64 pslist     <span class="pl-c"><span class="pl-c">#</span> 进程列表</span>
-volatility -f memory.dump --profile=Win10x64 netscan   <span class="pl-c"><span class="pl-c">#</span> 网络连接</span>
-volatility -f memory.dump --profile=Win10x64 filescan  <span class="pl-c"><span class="pl-c">#</span> 文件扫描</span>
-volatility -f memory.dump --profile=Win10x64 hashdump  <span class="pl-c"><span class="pl-c">#</span> 密码哈希</span>
-volatility -f memory.dump --profile=Win10x64 malfind   <span class="pl-c"><span class="pl-c">#</span> 可疑代码</span></pre></div>
+# Volatility 内存分析
+volatility -f memory.dump imageinfo                    # 识别系统信息
+volatility -f memory.dump --profile=Win10x64 pslist     # 进程列表
+volatility -f memory.dump --profile=Win10x64 netscan   # 网络连接
+volatility -f memory.dump --profile=Win10x64 filescan  # 文件扫描
+volatility -f memory.dump --profile=Win10x64 hashdump  # 密码哈希
+volatility -f memory.dump --profile=Win10x64 malfind   # 可疑代码
+</code></pre>
 <h3>10.4 逆向工程基础</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 文件分析</span>
-file binary                     <span class="pl-c"><span class="pl-c">#</span> 识别文件类型</span>
-strings binary <span class="pl-k">|</span> grep -i flag   <span class="pl-c"><span class="pl-c">#</span> 提取字符串</span>
-binwalk binary                  <span class="pl-c"><span class="pl-c">#</span> 分析嵌入文件</span>
-checksec binary                 <span class="pl-c"><span class="pl-c">#</span> 检查安全机制</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 文件分析
+file binary                     # 识别文件类型
+strings binary | grep -i flag   # 提取字符串
+binwalk binary                  # 分析嵌入文件
+checksec binary                 # 检查安全机制
 
-<span class="pl-c"><span class="pl-c">#</span> 静态分析</span>
-radare2 binary                  <span class="pl-c"><span class="pl-c">#</span> Radare2 分析</span>
-<span class="pl-c"><span class="pl-c">#</span> r2 常用命令：aaa（分析）、pdf（反汇编）、iz（字符串）</span>
+# 静态分析
+radare2 binary                  # Radare2 分析
+# r2 常用命令：aaa（分析）、pdf（反汇编）、iz（字符串）
 
-<span class="pl-c"><span class="pl-c">#</span> Ghidra（图形化逆向）</span>
+# Ghidra（图形化逆向）
 ghidraRun
 
-<span class="pl-c"><span class="pl-c">#</span> 动态分析</span>
-gdb binary                      <span class="pl-c"><span class="pl-c">#</span> 调试</span>
-strace ./binary                 <span class="pl-c"><span class="pl-c">#</span> 系统调用追踪</span>
-ltrace ./binary                 <span class="pl-c"><span class="pl-c">#</span> 库函数追踪</span>
+# 动态分析
+gdb binary                      # 调试
+strace ./binary                 # 系统调用追踪
+ltrace ./binary                 # 库函数追踪
 
-<span class="pl-c"><span class="pl-c">#</span> Python 逆向辅助（pwntools）</span>
-python3 -c <span class="pl-s"><span class="pl-pds">"</span>from pwn import *; print(hex(ELF('./binary').entry))<span class="pl-pds">"</span></span></pre></div>
+# Python 逆向辅助（pwntools）
+python3 -c "from pwn import *; print(hex(ELF('./binary').entry))"
+</code></pre>
 <hr>
 <h2>十一、脚本与自动化</h2>
 <h3>11.1 Bash 脚本</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
-<span class="pl-c"><span class="pl-c">#</span> 批量端口扫描脚本示例</span>
+<pre lang="bash" class="notranslate"><code class="notranslate">#!/bin/bash
+# 批量端口扫描脚本示例
 
-TARGETS_FILE=<span class="pl-s"><span class="pl-pds">"</span>targets.txt<span class="pl-pds">"</span></span>
-OUTPUT_DIR=<span class="pl-s"><span class="pl-pds">"</span>scan_results<span class="pl-pds">"</span></span>
-mkdir -p <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$OUTPUT_DIR</span><span class="pl-pds">"</span></span>
+TARGETS_FILE="targets.txt"
+OUTPUT_DIR="scan_results"
+mkdir -p "$OUTPUT_DIR"
 
-<span class="pl-k">while</span> IFS= <span class="pl-c1">read</span> -r target<span class="pl-k">;</span> <span class="pl-k">do</span>
-    <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[*] Scanning <span class="pl-smi">$target</span>...<span class="pl-pds">"</span></span>
-    nmap -sV -O -oA <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$OUTPUT_DIR</span>/<span class="pl-smi">$target</span><span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$target</span><span class="pl-pds">"</span></span>
-    <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[+] Done: <span class="pl-smi">$target</span><span class="pl-pds">"</span></span>
-<span class="pl-k">done</span> <span class="pl-k">&lt;</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$TARGETS_FILE</span><span class="pl-pds">"</span></span>
+while IFS= read -r target; do
+    echo "[*] Scanning $target..."
+    nmap -sV -O -oA "$OUTPUT_DIR/$target" "$target"
+    echo "[+] Done: $target"
+done &lt; "$TARGETS_FILE"
 
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[*] All scans complete. Results in <span class="pl-smi">$OUTPUT_DIR</span>/<span class="pl-pds">"</span></span></pre></div>
+echo "[*] All scans complete. Results in $OUTPUT_DIR/"
+</code></pre>
 <h3>11.2 Python 脚本</h3>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-c">#!/usr/bin/env python3</span>
-<span class="pl-s">"""批量端口扫描示例"""</span>
+<pre lang="python" class="notranslate"><code class="notranslate">#!/usr/bin/env python3
+"""批量端口扫描示例"""
 
-<span class="pl-k">import</span> <span class="pl-s1">socket</span>
-<span class="pl-k">import</span> <span class="pl-s1">sys</span>
-<span class="pl-k">from</span> <span class="pl-s1">concurrent</span>.<span class="pl-s1">futures</span> <span class="pl-k">import</span> <span class="pl-v">ThreadPoolExecutor</span>
+import socket
+import sys
+from concurrent.futures import ThreadPoolExecutor
 
-<span class="pl-k">def</span> <span class="pl-en">scan_port</span>(<span class="pl-s1">host</span>, <span class="pl-s1">port</span>):
-    <span class="pl-k">try</span>:
-        <span class="pl-k">with</span> <span class="pl-s1">socket</span>.<span class="pl-c1">socket</span>(<span class="pl-s1">socket</span>.<span class="pl-c1">AF_INET</span>, <span class="pl-s1">socket</span>.<span class="pl-c1">SOCK_STREAM</span>) <span class="pl-k">as</span> <span class="pl-s1">s</span>:
-            <span class="pl-s1">s</span>.<span class="pl-c1">settimeout</span>(<span class="pl-c1">1</span>)
-            <span class="pl-s1">result</span> <span class="pl-c1">=</span> <span class="pl-s1">s</span>.<span class="pl-c1">connect_ex</span>((<span class="pl-s1">host</span>, <span class="pl-s1">port</span>))
-            <span class="pl-k">return</span> <span class="pl-s1">port</span> <span class="pl-k">if</span> <span class="pl-s1">result</span> <span class="pl-c1">==</span> <span class="pl-c1">0</span> <span class="pl-k">else</span> <span class="pl-c1">None</span>
-    <span class="pl-k">except</span> <span class="pl-v">Exception</span>:
-        <span class="pl-k">return</span> <span class="pl-c1">None</span>
+def scan_port(host, port):
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.settimeout(1)
+            result = s.connect_ex((host, port))
+            return port if result == 0 else None
+    except Exception:
+        return None
 
-<span class="pl-k">def</span> <span class="pl-en">scan_host</span>(<span class="pl-s1">host</span>, <span class="pl-s1">ports</span>):
-    <span class="pl-s1">open_ports</span> <span class="pl-c1">=</span> []
-    <span class="pl-k">with</span> <span class="pl-en">ThreadPoolExecutor</span>(<span class="pl-s1">max_workers</span><span class="pl-c1">=</span><span class="pl-c1">100</span>) <span class="pl-k">as</span> <span class="pl-s1">executor</span>:
-        <span class="pl-s1">futures</span> <span class="pl-c1">=</span> {<span class="pl-s1">executor</span>.<span class="pl-c1">submit</span>(<span class="pl-s1">scan_port</span>, <span class="pl-s1">host</span>, <span class="pl-s1">p</span>): <span class="pl-s1">p</span> <span class="pl-k">for</span> <span class="pl-s1">p</span> <span class="pl-c1">in</span> <span class="pl-s1">ports</span>}
-        <span class="pl-k">for</span> <span class="pl-s1">future</span> <span class="pl-c1">in</span> <span class="pl-s1">futures</span>:
-            <span class="pl-s1">result</span> <span class="pl-c1">=</span> <span class="pl-s1">future</span>.<span class="pl-c1">result</span>()
-            <span class="pl-k">if</span> <span class="pl-s1">result</span>:
-                <span class="pl-s1">open_ports</span>.<span class="pl-c1">append</span>(<span class="pl-s1">result</span>)
-    <span class="pl-k">return</span> <span class="pl-en">sorted</span>(<span class="pl-s1">open_ports</span>)
+def scan_host(host, ports):
+    open_ports = []
+    with ThreadPoolExecutor(max_workers=100) as executor:
+        futures = {executor.submit(scan_port, host, p): p for p in ports}
+        for future in futures:
+            result = future.result()
+            if result:
+                open_ports.append(result)
+    return sorted(open_ports)
 
-<span class="pl-k">if</span> <span class="pl-s1">__name__</span> <span class="pl-c1">==</span> <span class="pl-s">"__main__"</span>:
-    <span class="pl-s1">host</span> <span class="pl-c1">=</span> <span class="pl-s1">sys</span>.<span class="pl-c1">argv</span>[<span class="pl-c1">1</span>] <span class="pl-k">if</span> <span class="pl-en">len</span>(<span class="pl-s1">sys</span>.<span class="pl-c1">argv</span>) <span class="pl-c1">&gt;</span> <span class="pl-c1">1</span> <span class="pl-k">else</span> <span class="pl-s">"127.0.0.1"</span>
-    <span class="pl-s1">ports</span> <span class="pl-c1">=</span> <span class="pl-en">range</span>(<span class="pl-c1">1</span>, <span class="pl-c1">1025</span>)
-    <span class="pl-s1">open_ports</span> <span class="pl-c1">=</span> <span class="pl-en">scan_host</span>(<span class="pl-s1">host</span>, <span class="pl-s1">ports</span>)
-    <span class="pl-en">print</span>(<span class="pl-s">f"Open ports on <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">host</span><span class="pl-kos">}</span></span>: <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">open_ports</span><span class="pl-kos">}</span></span>"</span>)</pre></div>
+if __name__ == "__main__":
+    host = sys.argv[1] if len(sys.argv) &gt; 1 else "127.0.0.1"
+    ports = range(1, 1025)
+    open_ports = scan_host(host, ports)
+    print(f"Open ports on {host}: {open_ports}")
+</code></pre>
 <h3>11.3 Nmap 脚本引擎（NSE）</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 查看脚本</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 查看脚本
 ls /usr/share/nmap/scripts/
 nmap --script-help all
 
-<span class="pl-c"><span class="pl-c">#</span> 使用脚本</span>
+# 使用脚本
 nmap --script=http-title -p 80 target_ip
 nmap --script=vuln target_ip
 nmap --script=ssl-enum-ciphers -p 443 target_ip
 
-<span class="pl-c"><span class="pl-c">#</span> 自定义脚本（Lua）</span>
-<span class="pl-c"><span class="pl-c">#</span> 放在 /usr/share/nmap/scripts/ 目录</span>
-<span class="pl-c"><span class="pl-c">#</span> nmap --script=my-script target_ip</span></pre></div>
+# 自定义脚本（Lua）
+# 放在 /usr/share/nmap/scripts/ 目录
+# nmap --script=my-script target_ip
+</code></pre>
 <h3>11.4 自动化测试报告</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 批量扫描并生成报告</span>
-<span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
-TARGET=<span class="pl-smi">$1</span>
-DATE=<span class="pl-s"><span class="pl-pds">$(</span>date +%Y%m%d_%H%M%S<span class="pl-pds">)</span></span>
-REPORT_DIR=<span class="pl-s"><span class="pl-pds">"</span>reports/<span class="pl-smi">${TARGET}</span>_<span class="pl-smi">${DATE}</span><span class="pl-pds">"</span></span>
-mkdir -p <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$REPORT_DIR</span><span class="pl-pds">"</span></span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 批量扫描并生成报告
+#!/bin/bash
+TARGET=$1
+DATE=$(date +%Y%m%d_%H%M%S)
+REPORT_DIR="reports/${TARGET}_${DATE}"
+mkdir -p "$REPORT_DIR"
 
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[*] Starting assessment for <span class="pl-smi">$TARGET</span><span class="pl-pds">"</span></span>
+echo "[*] Starting assessment for $TARGET"
 
-<span class="pl-c"><span class="pl-c">#</span> 端口扫描</span>
-nmap -sV -sC -oA <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$REPORT_DIR</span>/nmap<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$TARGET</span><span class="pl-pds">"</span></span>
+# 端口扫描
+nmap -sV -sC -oA "$REPORT_DIR/nmap" "$TARGET"
 
-<span class="pl-c"><span class="pl-c">#</span> Web 扫描</span>
-nikto -h <span class="pl-s"><span class="pl-pds">"</span>http://<span class="pl-smi">$TARGET</span><span class="pl-pds">"</span></span> -output <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$REPORT_DIR</span>/nikto.txt<span class="pl-pds">"</span></span>
+# Web 扫描
+nikto -h "http://$TARGET" -output "$REPORT_DIR/nikto.txt"
 
-<span class="pl-c"><span class="pl-c">#</span> 目录枚举</span>
-gobuster dir -u <span class="pl-s"><span class="pl-pds">"</span>http://<span class="pl-smi">$TARGET</span><span class="pl-pds">"</span></span> -w /usr/share/wordlists/dirb/common.txt \
-    -o <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$REPORT_DIR</span>/gobuster.txt<span class="pl-pds">"</span></span>
+# 目录枚举
+gobuster dir -u "http://$TARGET" -w /usr/share/wordlists/dirb/common.txt \
+    -o "$REPORT_DIR/gobuster.txt"
 
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[*] Assessment complete. Report in <span class="pl-smi">$REPORT_DIR</span>/<span class="pl-pds">"</span></span></pre></div>
+echo "[*] Assessment complete. Report in $REPORT_DIR/"
+</code></pre>
 <hr>
 <h2>十二、虚拟化与实验室搭建</h2>
 <h3>12.1 搭建靶场环境</h3>
@@ -1663,23 +1705,24 @@ gobuster dir -u <span class="pl-s"><span class="pl-pds">"</span>http://<span cla
     - CTF 竞赛练习
 </code></pre>
 <h3>12.2 Docker 靶场管理</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 启动 DVWA</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 启动 DVWA
 git clone https://github.com/digininja/DVWA.git
-<span class="pl-c1">cd</span> DVWA
+cd DVWA
 docker-compose up -d
 
-<span class="pl-c"><span class="pl-c">#</span> 启动 Juice Shop</span>
+# 启动 Juice Shop
 docker run -d --name juice-shop -p 3000:3000 bkimminich/juice-shop
 
-<span class="pl-c"><span class="pl-c">#</span> 启动 Vulhub 环境</span>
+# 启动 Vulhub 环境
 git clone https://github.com/vulhub/vulhub.git
-<span class="pl-c1">cd</span> vulhub/some-vulnerability/
+cd vulhub/some-vulnerability/
 docker-compose up -d
 
-<span class="pl-c"><span class="pl-c">#</span> 管理</span>
-docker ps                          <span class="pl-c"><span class="pl-c">#</span> 查看运行中的靶场</span>
-docker-compose down                <span class="pl-c"><span class="pl-c">#</span> 停止</span>
-docker-compose logs                <span class="pl-c"><span class="pl-c">#</span> 查看日志</span></pre></div>
+# 管理
+docker ps                          # 查看运行中的靶场
+docker-compose down                # 停止
+docker-compose logs                # 查看日志
+</code></pre>
 <h3>12.3 多虚拟机实验室拓扑</h3>
 <pre class="notranslate"><code class="notranslate">推荐实验拓扑：
 
@@ -1694,7 +1737,7 @@ VMware/VirtualBox 网络配置：
 - 靶机: Host-Only（仅内部网络）
 </code></pre>
 <h3>12.4 CTF 学习环境</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> CTF 常用工具</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># CTF 常用工具
 sudo apt install -y \
     steghide \
     binwalk \
@@ -1709,8 +1752,9 @@ sudo apt install -y \
     one_gadget \
     volatility3
 
-<span class="pl-c"><span class="pl-c">#</span> Python CTF 库</span>
-pip3 install pwntools pycryptodome requests beautifulsoup4 z3-solver</pre></div>
+# Python CTF 库
+pip3 install pwntools pycryptodome requests beautifulsoup4 z3-solver
+</code></pre>
 <hr>
 <h2>十三、学习路径与认证</h2>
 <h3>13.1 入门阶段（0-3 个月）</h3>
@@ -1944,89 +1988,93 @@ pip3 install pwntools pycryptodome requests beautifulsoup4 z3-solver</pre></div>
 <hr>
 <h2>十五、常见问题排查</h2>
 <h3>15.1 安装问题</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 问题：安装后无法联网</span>
-<span class="pl-c"><span class="pl-c">#</span> 解决：检查网络配置</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 问题：安装后无法联网
+# 解决：检查网络配置
 ip addr show
 sudo dhclient eth0
 sudo systemctl restart networking
 
-<span class="pl-c"><span class="pl-c">#</span> 问题：安装后无法进入图形界面</span>
-<span class="pl-c"><span class="pl-c">#</span> 解决：重装桌面环境</span>
+# 问题：安装后无法进入图形界面
+# 解决：重装桌面环境
 sudo apt install -y kali-desktop-xfce
 sudo systemctl restart lightdm
 
-<span class="pl-c"><span class="pl-c">#</span> 问题：分辨率不对（虚拟机）</span>
-<span class="pl-c"><span class="pl-c">#</span> 解决：安装虚拟机增强工具</span>
-<span class="pl-c"><span class="pl-c">#</span> VMware: 安装 open-vm-tools</span>
+# 问题：分辨率不对（虚拟机）
+# 解决：安装虚拟机增强工具
+# VMware: 安装 open-vm-tools
 sudo apt install -y open-vm-tools open-vm-tools-desktop
 sudo reboot
 
-<span class="pl-c"><span class="pl-c">#</span> VirtualBox: 安装 Guest Additions</span>
+# VirtualBox: 安装 Guest Additions
 sudo apt install -y virtualbox-guest-x11
 sudo reboot
 
-<span class="pl-c"><span class="pl-c">#</span> 问题：GRUB 引导丢失（双系统）</span>
-<span class="pl-c"><span class="pl-c">#</span> 解决：用 Live USB 修复</span>
+# 问题：GRUB 引导丢失（双系统）
+# 解决：用 Live USB 修复
 sudo mount /dev/sdaX /mnt
 sudo grub-install --root-directory=/mnt /dev/sda
-sudo update-grub</pre></div>
+sudo update-grub
+</code></pre>
 <h3>15.2 网络问题</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 问题：无线网卡不识别</span>
-lsusb                              <span class="pl-c"><span class="pl-c">#</span> 检查 USB 设备</span>
-lsmod <span class="pl-k">|</span> grep ath                   <span class="pl-c"><span class="pl-c">#</span> 检查驱动</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 问题：无线网卡不识别
+lsusb                              # 检查 USB 设备
+lsmod | grep ath                   # 检查驱动
 sudo apt install -y firmware-atheros
 sudo modprobe ath9k_htc
 
-<span class="pl-c"><span class="pl-c">#</span> 问题：VMware NAT 网络不通</span>
+# 问题：VMware NAT 网络不通
 sudo systemctl restart NetworkManager
 sudo dhclient -v eth0
 
-<span class="pl-c"><span class="pl-c">#</span> 问题：DNS 解析失败</span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>nameserver 8.8.8.8<span class="pl-pds">"</span></span> <span class="pl-k">|</span> sudo tee /etc/resolv.conf
+# 问题：DNS 解析失败
+echo "nameserver 8.8.8.8" | sudo tee /etc/resolv.conf
 sudo systemctl restart systemd-resolved
 
-<span class="pl-c"><span class="pl-c">#</span> 问题：代理配置后无法上网</span>
-<span class="pl-c1">unset</span> http_proxy https_proxy</pre></div>
+# 问题：代理配置后无法上网
+unset http_proxy https_proxy
+</code></pre>
 <h3>15.3 软件问题</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 问题：apt update 报 GPG 错误</span>
-sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys <span class="pl-k">&lt;</span>KEY_ID<span class="pl-k">&gt;</span>
-<span class="pl-c"><span class="pl-c">#</span> 或</span>
-curl -fsSL https://archive.kali.org/archive-key.asc <span class="pl-k">|</span> sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/kali-archive-key.gpg
+<pre lang="bash" class="notranslate"><code class="notranslate"># 问题：apt update 报 GPG 错误
+sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys &lt;KEY_ID&gt;
+# 或
+curl -fsSL https://archive.kali.org/archive-key.asc | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/kali-archive-key.gpg
 
-<span class="pl-c"><span class="pl-c">#</span> 问题：apt 依赖损坏</span>
+# 问题：apt 依赖损坏
 sudo apt --fix-broken install
 sudo dpkg --configure -a
 
-<span class="pl-c"><span class="pl-c">#</span> 问题：找不到命令</span>
+# 问题：找不到命令
 which command_name
 apt search command_name
 sudo apt install package_name
 
-<span class="pl-c"><span class="pl-c">#</span> 问题：Python pip 安装报错</span>
+# 问题：Python pip 安装报错
 pip3 install --break-system-packages package_name
-<span class="pl-c"><span class="pl-c">#</span> 或使用虚拟环境</span>
+# 或使用虚拟环境
 python3 -m venv venv
-<span class="pl-c1">source</span> venv/bin/activate
-pip install package_name</pre></div>
+source venv/bin/activate
+pip install package_name
+</code></pre>
 <h3>15.4 性能问题</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 问题：虚拟机运行卡顿</span>
-<span class="pl-c"><span class="pl-c">#</span> 增加内存（≥ 4GB）和 CPU（≥ 2 核）</span>
-<span class="pl-c"><span class="pl-c">#</span> 启用 3D 加速</span>
-<span class="pl-c"><span class="pl-c">#</span> 关闭不需要的服务</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 问题：虚拟机运行卡顿
+# 增加内存（≥ 4GB）和 CPU（≥ 2 核）
+# 启用 3D 加速
+# 关闭不需要的服务
 sudo systemctl disable bluetooth
 sudo systemctl disable cups
 
-<span class="pl-c"><span class="pl-c">#</span> 问题：磁盘空间不足</span>
-df -h                              <span class="pl-c"><span class="pl-c">#</span> 查看磁盘使用</span>
-du -sh /var/log/<span class="pl-k">*</span>                  <span class="pl-c"><span class="pl-c">#</span> 查看日志占用</span>
-sudo journalctl --vacuum-size=100M <span class="pl-c"><span class="pl-c">#</span> 清理日志</span>
-sudo apt autoremove                <span class="pl-c"><span class="pl-c">#</span> 清理软件包</span>
-docker system prune -a             <span class="pl-c"><span class="pl-c">#</span> 清理 Docker</span>
+# 问题：磁盘空间不足
+df -h                              # 查看磁盘使用
+du -sh /var/log/*                  # 查看日志占用
+sudo journalctl --vacuum-size=100M # 清理日志
+sudo apt autoremove                # 清理软件包
+docker system prune -a             # 清理 Docker
 
-<span class="pl-c"><span class="pl-c">#</span> 问题：开机慢</span>
-systemd-analyze                    <span class="pl-c"><span class="pl-c">#</span> 分析启动时间</span>
-systemd-analyze blame              <span class="pl-c"><span class="pl-c">#</span> 查看慢的服务</span>
-sudo systemctl disable 不需要的服务</pre></div>
+# 问题：开机慢
+systemd-analyze                    # 分析启动时间
+systemd-analyze blame              # 查看慢的服务
+sudo systemctl disable 不需要的服务
+</code></pre>
 <hr>
 <h2>附录 A：Kali 快捷键速查</h2>
 <markdown-accessiblity-table><table role="table">
