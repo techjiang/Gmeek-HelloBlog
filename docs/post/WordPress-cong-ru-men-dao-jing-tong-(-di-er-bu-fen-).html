@@ -3953,7 +3953,7 @@ add_action('init', 'my_register_meta');
 <meta property="og:url" content="https://helloblog.eik.cc/post/WordPress-cong-ru-men-dao-jing-tong-%28-di-er-bu-fen-%29.html">
 <meta property="og:image" content="https://docs.asoe.cn/img/Hello-Logo.svg">
 <title>WordPress从入门到精通(第二部分)</title>
-<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+
 
 
 </head>
@@ -4043,595 +4043,609 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
     └── my-plugin.pot
 </code></pre>
 <h3>9.2 插件主文件</h3>
-<div class="highlight highlight-text-html-php"><pre class="notranslate"><span class="pl-ent">&lt;?php</span>
-<span class="pl-c">/**</span>
-<span class="pl-c"> * Plugin Name:       My Custom Plugin</span>
-<span class="pl-c"> * Plugin URI:        https://example.com/my-plugin</span>
-<span class="pl-c"> * Description:       A custom WordPress plugin for demonstration.</span>
-<span class="pl-c"> * Version:           1.0.0</span>
-<span class="pl-c"> * Requires at least: 6.0</span>
-<span class="pl-c"> * Requires PHP:      7.4</span>
-<span class="pl-c"> * Author:            Your Name</span>
-<span class="pl-c"> * Author URI:        https://example.com</span>
-<span class="pl-c"> * License:           GPL v2 or later</span>
-<span class="pl-c"> * License URI:       https://www.gnu.org/licenses/gpl-2.0.html</span>
-<span class="pl-c"> * Text Domain:       my-plugin</span>
-<span class="pl-c"> * Domain Path:       /languages</span>
-<span class="pl-c"> */</span>
+<pre lang="php" class="notranslate"><code class="notranslate">&lt;?php
+/**
+ * Plugin Name:       My Custom Plugin
+ * Plugin URI:        https://example.com/my-plugin
+ * Description:       A custom WordPress plugin for demonstration.
+ * Version:           1.0.0
+ * Requires at least: 6.0
+ * Requires PHP:      7.4
+ * Author:            Your Name
+ * Author URI:        https://example.com
+ * License:           GPL v2 or later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       my-plugin
+ * Domain Path:       /languages
+ */
 
-<span class="pl-c">// 防止直接访问</span>
-<span class="pl-k">if</span> (!<span class="pl-en">defined</span>(<span class="pl-s">'<span class="pl-s">ABSPATH</span>'</span>)) {
-    <span class="pl-k">exit</span>;
+// 防止直接访问
+if (!defined('ABSPATH')) {
+    exit;
 }
 
-<span class="pl-c">// 常量定义</span>
-<span class="pl-en">define</span>(<span class="pl-s">'<span class="pl-s">MY_PLUGIN_VERSION</span>'</span>, <span class="pl-s">'<span class="pl-s">1.0.0</span>'</span>);
-<span class="pl-en">define</span>(<span class="pl-s">'<span class="pl-s">MY_PLUGIN_DIR</span>'</span>, <span class="pl-en">plugin_dir_path</span>(<span class="pl-c1">__FILE__</span>));
-<span class="pl-en">define</span>(<span class="pl-s">'<span class="pl-s">MY_PLUGIN_URL</span>'</span>, <span class="pl-en">plugin_dir_url</span>(<span class="pl-c1">__FILE__</span>));
+// 常量定义
+define('MY_PLUGIN_VERSION', '1.0.0');
+define('MY_PLUGIN_DIR', plugin_dir_path(__FILE__));
+define('MY_PLUGIN_URL', plugin_dir_url(__FILE__));
 
-<span class="pl-c">// 激活钩子</span>
-<span class="pl-en">register_activation_hook</span>(<span class="pl-c1">__FILE__</span>, <span class="pl-s">'<span class="pl-s">my_plugin_activate</span>'</span>);
-<span class="pl-k">function</span> <span class="pl-en">my_plugin_activate</span>() {
-    <span class="pl-c">// 创建数据库表</span>
-    <span class="pl-k">global</span> <span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>;
-    <span class="pl-s1"><span class="pl-c1">$</span>table_name</span> = <span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>-&gt;<span class="pl-c1">prefix</span> . <span class="pl-s">'<span class="pl-s">my_plugin_data</span>'</span>;
-    <span class="pl-s1"><span class="pl-c1">$</span>charset_collate</span> = <span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>-&gt;<span class="pl-en">get_charset_collate</span>();
+// 激活钩子
+register_activation_hook(__FILE__, 'my_plugin_activate');
+function my_plugin_activate() {
+    // 创建数据库表
+    global $wpdb;
+    $table_name = $wpdb-&gt;prefix . 'my_plugin_data';
+    $charset_collate = $wpdb-&gt;get_charset_collate();
 
-    <span class="pl-s1"><span class="pl-c1">$</span>sql</span> = <span class="pl-s">"<span class="pl-s">CREATE TABLE </span><span class="pl-s1"><span class="pl-c1">$</span>table_name</span><span class="pl-s"> (</span></span>
-<span class="pl-s"><span class="pl-s">        id mediumint(9) NOT NULL AUTO_INCREMENT,</span></span>
-<span class="pl-s"><span class="pl-s">        name varchar(100) NOT NULL,</span></span>
-<span class="pl-s"><span class="pl-s">        value text,</span></span>
-<span class="pl-s"><span class="pl-s">        created_at datetime DEFAULT CURRENT_TIMESTAMP,</span></span>
-<span class="pl-s"><span class="pl-s">        PRIMARY KEY (id)</span></span>
-<span class="pl-s"><span class="pl-s">    ) </span><span class="pl-s1"><span class="pl-c1">$</span>charset_collate</span><span class="pl-s">;</span>"</span>;
+    $sql = "CREATE TABLE $table_name (
+        id mediumint(9) NOT NULL AUTO_INCREMENT,
+        name varchar(100) NOT NULL,
+        value text,
+        created_at datetime DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (id)
+    ) $charset_collate;";
 
-    <span class="pl-k">require_once</span>(<span class="pl-c1">ABSPATH</span> . <span class="pl-s">'<span class="pl-s">wp-admin/includes/upgrade.php</span>'</span>);
-    <span class="pl-en">dbDelta</span>(<span class="pl-s1"><span class="pl-c1">$</span>sql</span>);
+    require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
+    dbDelta($sql);
 
-    <span class="pl-c">// 设置默认选项</span>
-    <span class="pl-en">add_option</span>(<span class="pl-s">'<span class="pl-s">my_plugin_settings</span>'</span>, <span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">enabled</span>'</span>      =&gt; <span class="pl-c1">true</span>,
-        <span class="pl-s">'<span class="pl-s">title</span>'</span>        =&gt; <span class="pl-s">'<span class="pl-s">My Plugin</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">items_per_page</span>'</span> =&gt; <span class="pl-c1">10</span>,
+    // 设置默认选项
+    add_option('my_plugin_settings', array(
+        'enabled'      =&gt; true,
+        'title'        =&gt; 'My Plugin',
+        'items_per_page' =&gt; 10,
     ));
 
-    <span class="pl-c">// 设置默认选项</span>
-    <span class="pl-en">flush_rewrite_rules</span>();
+    // 设置默认选项
+    flush_rewrite_rules();
 }
 
-<span class="pl-c">// 停用钩子</span>
-<span class="pl-en">register_deactivation_hook</span>(<span class="pl-c1">__FILE__</span>, <span class="pl-s">'<span class="pl-s">my_plugin_deactivate</span>'</span>);
-<span class="pl-k">function</span> <span class="pl-en">my_plugin_deactivate</span>() {
-    <span class="pl-en">flush_rewrite_rules</span>();
+// 停用钩子
+register_deactivation_hook(__FILE__, 'my_plugin_deactivate');
+function my_plugin_deactivate() {
+    flush_rewrite_rules();
 }
 
-<span class="pl-c">// 加载国际化</span>
-<span class="pl-k">function</span> <span class="pl-en">my_plugin_load_textdomain</span>() {
-    <span class="pl-en">load_plugin_textdomain</span>(<span class="pl-s">'<span class="pl-s">my-plugin</span>'</span>, <span class="pl-c1">false</span>, <span class="pl-en">dirname</span>(<span class="pl-en">plugin_basename</span>(<span class="pl-c1">__FILE__</span>)) . <span class="pl-s">'<span class="pl-s">/languages</span>'</span>);
+// 加载国际化
+function my_plugin_load_textdomain() {
+    load_plugin_textdomain('my-plugin', false, dirname(plugin_basename(__FILE__)) . '/languages');
 }
-<span class="pl-en">add_action</span>(<span class="pl-s">'<span class="pl-s">init</span>'</span>, <span class="pl-s">'<span class="pl-s">my_plugin_load_textdomain</span>'</span>);
+add_action('init', 'my_plugin_load_textdomain');
 
-<span class="pl-c">// 加载后台脚本</span>
-<span class="pl-k">function</span> <span class="pl-en">my_plugin_admin_scripts</span>(<span class="pl-s1"><span class="pl-c1">$</span>hook</span>) {
-    <span class="pl-k">if</span> (<span class="pl-en">strpos</span>(<span class="pl-s1"><span class="pl-c1">$</span>hook</span>, <span class="pl-s">'<span class="pl-s">my-plugin</span>'</span>) === <span class="pl-c1">false</span>) {
-        <span class="pl-k">return</span>;
+// 加载后台脚本
+function my_plugin_admin_scripts($hook) {
+    if (strpos($hook, 'my-plugin') === false) {
+        return;
     }
 
-    <span class="pl-en">wp_enqueue_style</span>(<span class="pl-s">'<span class="pl-s">my-plugin-admin</span>'</span>, <span class="pl-c1">MY_PLUGIN_URL</span> . <span class="pl-s">'<span class="pl-s">admin/css/admin.css</span>'</span>, <span class="pl-en">array</span>(), <span class="pl-c1">MY_PLUGIN_VERSION</span>);
-    <span class="pl-en">wp_enqueue_script</span>(<span class="pl-s">'<span class="pl-s">my-plugin-admin</span>'</span>, <span class="pl-c1">MY_PLUGIN_URL</span> . <span class="pl-s">'<span class="pl-s">admin/js/admin.js</span>'</span>, <span class="pl-en">array</span>(<span class="pl-s">'<span class="pl-s">jquery</span>'</span>), <span class="pl-c1">MY_PLUGIN_VERSION</span>, <span class="pl-c1">true</span>);
+    wp_enqueue_style('my-plugin-admin', MY_PLUGIN_URL . 'admin/css/admin.css', array(), MY_PLUGIN_VERSION);
+    wp_enqueue_script('my-plugin-admin', MY_PLUGIN_URL . 'admin/js/admin.js', array('jquery'), MY_PLUGIN_VERSION, true);
 
-    <span class="pl-en">wp_localize_script</span>(<span class="pl-s">'<span class="pl-s">my-plugin-admin</span>'</span>, <span class="pl-s">'<span class="pl-s">myPluginAdmin</span>'</span>, <span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">ajaxUrl</span>'</span> =&gt; <span class="pl-en">admin_url</span>(<span class="pl-s">'<span class="pl-s">admin-ajax.php</span>'</span>),
-        <span class="pl-s">'<span class="pl-s">nonce</span>'</span>   =&gt; <span class="pl-en">wp_create_nonce</span>(<span class="pl-s">'<span class="pl-s">my_plugin_nonce</span>'</span>),
+    wp_localize_script('my-plugin-admin', 'myPluginAdmin', array(
+        'ajaxUrl' =&gt; admin_url('admin-ajax.php'),
+        'nonce'   =&gt; wp_create_nonce('my_plugin_nonce'),
     ));
 }
-<span class="pl-en">add_action</span>(<span class="pl-s">'<span class="pl-s">admin_enqueue_scripts</span>'</span>, <span class="pl-s">'<span class="pl-s">my_plugin_admin_scripts</span>'</span>);
+add_action('admin_enqueue_scripts', 'my_plugin_admin_scripts');
 
-<span class="pl-c">// 加载前台脚本</span>
-<span class="pl-k">function</span> <span class="pl-en">my_plugin_frontend_scripts</span>() {
-    <span class="pl-en">wp_enqueue_style</span>(<span class="pl-s">'<span class="pl-s">my-plugin-frontend</span>'</span>, <span class="pl-c1">MY_PLUGIN_URL</span> . <span class="pl-s">'<span class="pl-s">public/css/frontend.css</span>'</span>, <span class="pl-en">array</span>(), <span class="pl-c1">MY_PLUGIN_VERSION</span>);
-    <span class="pl-en">wp_enqueue_script</span>(<span class="pl-s">'<span class="pl-s">my-plugin-frontend</span>'</span>, <span class="pl-c1">MY_PLUGIN_URL</span> . <span class="pl-s">'<span class="pl-s">public/js/frontend.js</span>'</span>, <span class="pl-en">array</span>(), <span class="pl-c1">MY_PLUGIN_VERSION</span>, <span class="pl-c1">true</span>);
+// 加载前台脚本
+function my_plugin_frontend_scripts() {
+    wp_enqueue_style('my-plugin-frontend', MY_PLUGIN_URL . 'public/css/frontend.css', array(), MY_PLUGIN_VERSION);
+    wp_enqueue_script('my-plugin-frontend', MY_PLUGIN_URL . 'public/js/frontend.js', array(), MY_PLUGIN_VERSION, true);
 }
-<span class="pl-en">add_action</span>(<span class="pl-s">'<span class="pl-s">wp_enqueue_scripts</span>'</span>, <span class="pl-s">'<span class="pl-s">my_plugin_frontend_scripts</span>'</span>);</pre></div>
+add_action('wp_enqueue_scripts', 'my_plugin_frontend_scripts');
+</code></pre>
 <h3>9.3 添加后台菜单页面</h3>
-<div class="highlight highlight-text-html-php"><pre class="notranslate"><span class="pl-ent">&lt;?php</span>
-<span class="pl-c">// 添加顶级菜单</span>
-<span class="pl-k">function</span> <span class="pl-en">my_plugin_menu</span>() {
-    <span class="pl-en">add_menu_page</span>(
-        <span class="pl-s">'<span class="pl-s">My Plugin</span>'</span>,                 <span class="pl-c">// 页面标题</span>
-        <span class="pl-s">'<span class="pl-s">My Plugin</span>'</span>,                 <span class="pl-c">// 菜单标题</span>
-        <span class="pl-s">'<span class="pl-s">manage_options</span>'</span>,            <span class="pl-c">// 权限</span>
-        <span class="pl-s">'<span class="pl-s">my-plugin</span>'</span>,                 <span class="pl-c">// Slug</span>
-        <span class="pl-s">'<span class="pl-s">my_plugin_settings_page</span>'</span>,   <span class="pl-c">// 回调函数</span>
-        <span class="pl-s">'<span class="pl-s">dashicons-admin-plugins</span>'</span>,   <span class="pl-c">// 图标</span>
-        <span class="pl-c1">80</span>                           <span class="pl-c">// 位置</span>
+<pre lang="php" class="notranslate"><code class="notranslate">&lt;?php
+// 添加顶级菜单
+function my_plugin_menu() {
+    add_menu_page(
+        'My Plugin',                 // 页面标题
+        'My Plugin',                 // 菜单标题
+        'manage_options',            // 权限
+        'my-plugin',                 // Slug
+        'my_plugin_settings_page',   // 回调函数
+        'dashicons-admin-plugins',   // 图标
+        80                           // 位置
     );
 
-    <span class="pl-c">// 添加子菜单</span>
-    <span class="pl-en">add_submenu_page</span>(
-        <span class="pl-s">'<span class="pl-s">my-plugin</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">Settings</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">Settings</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">manage_options</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">my-plugin-settings</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">my_plugin_settings_page</span>'</span>
+    // 添加子菜单
+    add_submenu_page(
+        'my-plugin',
+        'Settings',
+        'Settings',
+        'manage_options',
+        'my-plugin-settings',
+        'my_plugin_settings_page'
     );
 
-    <span class="pl-en">add_submenu_page</span>(
-        <span class="pl-s">'<span class="pl-s">my-plugin</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">Data</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">Data</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">manage_options</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">my-plugin-data</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">my_plugin_data_page</span>'</span>
+    add_submenu_page(
+        'my-plugin',
+        'Data',
+        'Data',
+        'manage_options',
+        'my-plugin-data',
+        'my_plugin_data_page'
     );
 
-    <span class="pl-c">// 隐藏重复的子菜单（第一个子菜单 = 顶级菜单）</span>
-    <span class="pl-k">global</span> <span class="pl-s1"><span class="pl-c1">$</span>submenu</span>;
-    unset(<span class="pl-s1"><span class="pl-c1">$</span>submenu</span>[<span class="pl-s">'<span class="pl-s">my-plugin</span>'</span>][<span class="pl-c1">0</span>]);
+    // 隐藏重复的子菜单（第一个子菜单 = 顶级菜单）
+    global $submenu;
+    unset($submenu['my-plugin'][0]);
 }
-<span class="pl-en">add_action</span>(<span class="pl-s">'<span class="pl-s">admin_menu</span>'</span>, <span class="pl-s">'<span class="pl-s">my_plugin_menu</span>'</span>);
+add_action('admin_menu', 'my_plugin_menu');
 
-<span class="pl-c">// 设置页面内容</span>
-<span class="pl-k">function</span> <span class="pl-en">my_plugin_settings_page</span>() {
-    <span class="pl-ent">?&gt;</span>
+// 设置页面内容
+function my_plugin_settings_page() {
+    ?&gt;
     &lt;div class="wrap"&gt;
         &lt;h1&gt;My Plugin Settings&lt;/h1&gt;
         &lt;form method="post" action="options.php"&gt;
-            <span class="pl-ent">&lt;?php</span>
-            <span class="pl-en">settings_fields</span>(<span class="pl-s">'<span class="pl-s">my_plugin_settings_group</span>'</span>);
-            <span class="pl-en">do_settings_sections</span>(<span class="pl-s">'<span class="pl-s">my-plugin-settings</span>'</span>);
-            <span class="pl-en">submit_button</span>();
-            <span class="pl-ent">?&gt;</span>
+            &lt;?php
+            settings_fields('my_plugin_settings_group');
+            do_settings_sections('my-plugin-settings');
+            submit_button();
+            ?&gt;
         &lt;/form&gt;
     &lt;/div&gt;
-    <span class="pl-ent">&lt;?php</span>
+    &lt;?php
 }
 
-<span class="pl-c">// 注册设置</span>
-<span class="pl-k">function</span> <span class="pl-en">my_plugin_register_settings</span>() {
-    <span class="pl-en">register_setting</span>(<span class="pl-s">'<span class="pl-s">my_plugin_settings_group</span>'</span>, <span class="pl-s">'<span class="pl-s">my_plugin_settings</span>'</span>, <span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">sanitize_callback</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">my_plugin_sanitize_settings</span>'</span>,
+// 注册设置
+function my_plugin_register_settings() {
+    register_setting('my_plugin_settings_group', 'my_plugin_settings', array(
+        'sanitize_callback' =&gt; 'my_plugin_sanitize_settings',
     ));
 
-    <span class="pl-en">add_settings_section</span>(
-        <span class="pl-s">'<span class="pl-s">my_plugin_general_section</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">General Settings</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">my_plugin_section_callback</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">my-plugin-settings</span>'</span>
+    add_settings_section(
+        'my_plugin_general_section',
+        'General Settings',
+        'my_plugin_section_callback',
+        'my-plugin-settings'
     );
 
-    <span class="pl-en">add_settings_field</span>(
-        <span class="pl-s">'<span class="pl-s">my_plugin_enabled</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">Enable Plugin</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">my_plugin_enabled_callback</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">my-plugin-settings</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">my_plugin_general_section</span>'</span>
+    add_settings_field(
+        'my_plugin_enabled',
+        'Enable Plugin',
+        'my_plugin_enabled_callback',
+        'my-plugin-settings',
+        'my_plugin_general_section'
     );
 
-    <span class="pl-en">add_settings_field</span>(
-        <span class="pl-s">'<span class="pl-s">my_plugin_title</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">Plugin Title</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">my_plugin_title_callback</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">my-plugin-settings</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">my_plugin_general_section</span>'</span>
+    add_settings_field(
+        'my_plugin_title',
+        'Plugin Title',
+        'my_plugin_title_callback',
+        'my-plugin-settings',
+        'my_plugin_general_section'
     );
 }
-<span class="pl-en">add_action</span>(<span class="pl-s">'<span class="pl-s">admin_init</span>'</span>, <span class="pl-s">'<span class="pl-s">my_plugin_register_settings</span>'</span>);
+add_action('admin_init', 'my_plugin_register_settings');
 
-<span class="pl-c">// 字段回调</span>
-<span class="pl-k">function</span> <span class="pl-en">my_plugin_enabled_callback</span>() {
-    <span class="pl-s1"><span class="pl-c1">$</span>options</span> = <span class="pl-en">get_option</span>(<span class="pl-s">'<span class="pl-s">my_plugin_settings</span>'</span>);
-    <span class="pl-ent">?&gt;</span>
-    &lt;input type="checkbox" name="my_plugin_settings[enabled]" value="1" <span class="pl-ent">&lt;?php</span> <span class="pl-en">checked</span>(<span class="pl-c1">1</span>, <span class="pl-s1"><span class="pl-c1">$</span>options</span>[<span class="pl-s">'<span class="pl-s">enabled</span>'</span>] ?? <span class="pl-c1">0</span>); <span class="pl-ent">?&gt;</span>&gt;
-    <span class="pl-ent">&lt;?php</span>
+// 字段回调
+function my_plugin_enabled_callback() {
+    $options = get_option('my_plugin_settings');
+    ?&gt;
+    &lt;input type="checkbox" name="my_plugin_settings[enabled]" value="1" &lt;?php checked(1, $options['enabled'] ?? 0); ?&gt;&gt;
+    &lt;?php
 }
 
-<span class="pl-k">function</span> <span class="pl-en">my_plugin_title_callback</span>() {
-    <span class="pl-s1"><span class="pl-c1">$</span>options</span> = <span class="pl-en">get_option</span>(<span class="pl-s">'<span class="pl-s">my_plugin_settings</span>'</span>);
-    <span class="pl-ent">?&gt;</span>
-    &lt;input type="text" name="my_plugin_settings[title]" value="<span class="pl-ent">&lt;?php</span> <span class="pl-k">echo</span> <span class="pl-en">esc_attr</span>(<span class="pl-s1"><span class="pl-c1">$</span>options</span>[<span class="pl-s">'<span class="pl-s">title</span>'</span>] ?? <span class="pl-s">''</span>); <span class="pl-ent">?&gt;</span>" class="regular-text"&gt;
-    <span class="pl-ent">&lt;?php</span>
+function my_plugin_title_callback() {
+    $options = get_option('my_plugin_settings');
+    ?&gt;
+    &lt;input type="text" name="my_plugin_settings[title]" value="&lt;?php echo esc_attr($options['title'] ?? ''); ?&gt;" class="regular-text"&gt;
+    &lt;?php
 }
 
-<span class="pl-c">// 清理回调</span>
-<span class="pl-k">function</span> <span class="pl-en">my_plugin_sanitize_settings</span>(<span class="pl-s1"><span class="pl-c1">$</span>input</span>) {
-    <span class="pl-s1"><span class="pl-c1">$</span>sanitized</span> = <span class="pl-en">array</span>();
-    <span class="pl-s1"><span class="pl-c1">$</span>sanitized</span>[<span class="pl-s">'<span class="pl-s">enabled</span>'</span>] = !<span class="pl-en">empty</span>(<span class="pl-s1"><span class="pl-c1">$</span>input</span>[<span class="pl-s">'<span class="pl-s">enabled</span>'</span>]) ? <span class="pl-c1">1</span> : <span class="pl-c1">0</span>;
-    <span class="pl-s1"><span class="pl-c1">$</span>sanitized</span>[<span class="pl-s">'<span class="pl-s">title</span>'</span>] = <span class="pl-en">sanitize_text_field</span>(<span class="pl-s1"><span class="pl-c1">$</span>input</span>[<span class="pl-s">'<span class="pl-s">title</span>'</span>] ?? <span class="pl-s">''</span>);
-    <span class="pl-k">return</span> <span class="pl-s1"><span class="pl-c1">$</span>sanitized</span>;
-}</pre></div>
+// 清理回调
+function my_plugin_sanitize_settings($input) {
+    $sanitized = array();
+    $sanitized['enabled'] = !empty($input['enabled']) ? 1 : 0;
+    $sanitized['title'] = sanitize_text_field($input['title'] ?? '');
+    return $sanitized;
+}
+</code></pre>
 <h3>9.4 AJAX 处理</h3>
-<div class="highlight highlight-text-html-php"><pre class="notranslate"><span class="pl-ent">&lt;?php</span>
-<span class="pl-c">// AJAX 处理（登录用户）</span>
-<span class="pl-k">function</span> <span class="pl-en">my_plugin_ajax_handler</span>() {
-    <span class="pl-c">// 验证 nonce</span>
-    <span class="pl-k">if</span> (!<span class="pl-en">wp_verify_nonce</span>(<span class="pl-s1"><span class="pl-c1">$</span><span class="pl-c1">_POST</span></span>[<span class="pl-s">'<span class="pl-s">nonce</span>'</span>] ?? <span class="pl-s">''</span>, <span class="pl-s">'<span class="pl-s">my_plugin_nonce</span>'</span>)) {
-        <span class="pl-en">wp_send_json_error</span>(<span class="pl-s">'<span class="pl-s">Security check failed</span>'</span>);
+<pre lang="php" class="notranslate"><code class="notranslate">&lt;?php
+// AJAX 处理（登录用户）
+function my_plugin_ajax_handler() {
+    // 验证 nonce
+    if (!wp_verify_nonce($_POST['nonce'] ?? '', 'my_plugin_nonce')) {
+        wp_send_json_error('Security check failed');
     }
 
-    <span class="pl-c">// 验证权限</span>
-    <span class="pl-k">if</span> (!<span class="pl-en">current_user_can</span>(<span class="pl-s">'<span class="pl-s">manage_options</span>'</span>)) {
-        <span class="pl-en">wp_send_json_error</span>(<span class="pl-s">'<span class="pl-s">Permission denied</span>'</span>);
+    // 验证权限
+    if (!current_user_can('manage_options')) {
+        wp_send_json_error('Permission denied');
     }
 
-    <span class="pl-s1"><span class="pl-c1">$</span>action_type</span> = <span class="pl-en">sanitize_text_field</span>(<span class="pl-s1"><span class="pl-c1">$</span><span class="pl-c1">_POST</span></span>[<span class="pl-s">'<span class="pl-s">action_type</span>'</span>] ?? <span class="pl-s">''</span>);
+    $action_type = sanitize_text_field($_POST['action_type'] ?? '');
 
-    <span class="pl-k">switch</span> (<span class="pl-s1"><span class="pl-c1">$</span>action_type</span>) {
-        <span class="pl-k">case</span> <span class="pl-s">'<span class="pl-s">save_data</span>'</span>:
-            <span class="pl-s1"><span class="pl-c1">$</span>name</span> = <span class="pl-en">sanitize_text_field</span>(<span class="pl-s1"><span class="pl-c1">$</span><span class="pl-c1">_POST</span></span>[<span class="pl-s">'<span class="pl-s">name</span>'</span>] ?? <span class="pl-s">''</span>);
-            <span class="pl-s1"><span class="pl-c1">$</span>value</span> = <span class="pl-en">sanitize_textarea_field</span>(<span class="pl-s1"><span class="pl-c1">$</span><span class="pl-c1">_POST</span></span>[<span class="pl-s">'<span class="pl-s">value</span>'</span>] ?? <span class="pl-s">''</span>);
+    switch ($action_type) {
+        case 'save_data':
+            $name = sanitize_text_field($_POST['name'] ?? '');
+            $value = sanitize_textarea_field($_POST['value'] ?? '');
 
-            <span class="pl-k">global</span> <span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>;
-            <span class="pl-s1"><span class="pl-c1">$</span>result</span> = <span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>-&gt;<span class="pl-en">insert</span>(<span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>-&gt;<span class="pl-c1">prefix</span> . <span class="pl-s">'<span class="pl-s">my_plugin_data</span>'</span>, <span class="pl-en">array</span>(
-                <span class="pl-s">'<span class="pl-s">name</span>'</span>  =&gt; <span class="pl-s1"><span class="pl-c1">$</span>name</span>,
-                <span class="pl-s">'<span class="pl-s">value</span>'</span> =&gt; <span class="pl-s1"><span class="pl-c1">$</span>value</span>,
+            global $wpdb;
+            $result = $wpdb-&gt;insert($wpdb-&gt;prefix . 'my_plugin_data', array(
+                'name'  =&gt; $name,
+                'value' =&gt; $value,
             ));
 
-            <span class="pl-k">if</span> (<span class="pl-s1"><span class="pl-c1">$</span>result</span>) {
-                <span class="pl-en">wp_send_json_success</span>(<span class="pl-en">array</span>(<span class="pl-s">'<span class="pl-s">message</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">Data saved successfully</span>'</span>));
-            } <span class="pl-k">else</span> {
-                <span class="pl-en">wp_send_json_error</span>(<span class="pl-s">'<span class="pl-s">Failed to save data</span>'</span>);
+            if ($result) {
+                wp_send_json_success(array('message' =&gt; 'Data saved successfully'));
+            } else {
+                wp_send_json_error('Failed to save data');
             }
-            <span class="pl-k">break</span>;
+            break;
 
-        <span class="pl-k">case</span> <span class="pl-s">'<span class="pl-s">get_data</span>'</span>:
-            <span class="pl-k">global</span> <span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>;
-            <span class="pl-s1"><span class="pl-c1">$</span>data</span> = <span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>-&gt;<span class="pl-en">get_results</span>(<span class="pl-s">"<span class="pl-s">SELECT * FROM </span>{<span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>-&gt;<span class="pl-c1">prefix</span>}<span class="pl-s">my_plugin_data ORDER BY created_at DESC LIMIT 10</span>"</span>);
-            <span class="pl-en">wp_send_json_success</span>(<span class="pl-s1"><span class="pl-c1">$</span>data</span>);
-            <span class="pl-k">break</span>;
+        case 'get_data':
+            global $wpdb;
+            $data = $wpdb-&gt;get_results("SELECT * FROM {$wpdb-&gt;prefix}my_plugin_data ORDER BY created_at DESC LIMIT 10");
+            wp_send_json_success($data);
+            break;
 
-        <span class="pl-k">default</span>:
-            <span class="pl-en">wp_send_json_error</span>(<span class="pl-s">'<span class="pl-s">Unknown action</span>'</span>);
+        default:
+            wp_send_json_error('Unknown action');
     }
 }
-<span class="pl-en">add_action</span>(<span class="pl-s">'<span class="pl-s">wp_ajax_my_plugin_action</span>'</span>, <span class="pl-s">'<span class="pl-s">my_plugin_ajax_handler</span>'</span>);
+add_action('wp_ajax_my_plugin_action', 'my_plugin_ajax_handler');
 
-<span class="pl-c">// AJAX 处理（未登录用户）</span>
-<span class="pl-c">// add_action('wp_ajax_nopriv_my_plugin_action', 'my_plugin_ajax_handler');</span></pre></div>
+// AJAX 处理（未登录用户）
+// add_action('wp_ajax_nopriv_my_plugin_action', 'my_plugin_ajax_handler');
+</code></pre>
 <p><strong>前端 AJAX 调用（JavaScript）：</strong></p>
-<div class="highlight highlight-source-js"><pre class="notranslate"><span class="pl-en">jQuery</span><span class="pl-kos">(</span><span class="pl-smi">document</span><span class="pl-kos">)</span><span class="pl-kos">.</span><span class="pl-en">ready</span><span class="pl-kos">(</span><span class="pl-k">function</span><span class="pl-kos">(</span><span class="pl-s1">$</span><span class="pl-kos">)</span> <span class="pl-kos">{</span>
-    <span class="pl-c">// 保存数据</span>
-    <span class="pl-s1">$</span><span class="pl-kos">.</span><span class="pl-en">ajax</span><span class="pl-kos">(</span><span class="pl-kos">{</span>
-        <span class="pl-c1">url</span>: <span class="pl-s1">myPluginAdmin</span><span class="pl-kos">.</span><span class="pl-c1">ajaxUrl</span><span class="pl-kos">,</span>
-        <span class="pl-c1">type</span>: <span class="pl-s">'POST'</span><span class="pl-kos">,</span>
-        <span class="pl-c1">data</span>: <span class="pl-kos">{</span>
-            <span class="pl-c1">action</span>: <span class="pl-s">'my_plugin_action'</span><span class="pl-kos">,</span>
-            <span class="pl-c1">nonce</span>: <span class="pl-s1">myPluginAdmin</span><span class="pl-kos">.</span><span class="pl-c1">nonce</span><span class="pl-kos">,</span>
-            <span class="pl-c1">action_type</span>: <span class="pl-s">'save_data'</span><span class="pl-kos">,</span>
-            <span class="pl-c1">name</span>: <span class="pl-s">'test'</span><span class="pl-kos">,</span>
-            <span class="pl-c1">value</span>: <span class="pl-s">'test value'</span>
-        <span class="pl-kos">}</span><span class="pl-kos">,</span>
-        <span class="pl-en">success</span>: <span class="pl-k">function</span><span class="pl-kos">(</span><span class="pl-s1">response</span><span class="pl-kos">)</span> <span class="pl-kos">{</span>
-            <span class="pl-k">if</span> <span class="pl-kos">(</span><span class="pl-s1">response</span><span class="pl-kos">.</span><span class="pl-c1">success</span><span class="pl-kos">)</span> <span class="pl-kos">{</span>
-                <span class="pl-smi">console</span><span class="pl-kos">.</span><span class="pl-en">log</span><span class="pl-kos">(</span><span class="pl-s1">response</span><span class="pl-kos">.</span><span class="pl-c1">data</span><span class="pl-kos">.</span><span class="pl-c1">message</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
-            <span class="pl-kos">}</span>
-        <span class="pl-kos">}</span>
-    <span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
-<span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<pre lang="javascript" class="notranslate"><code class="notranslate">jQuery(document).ready(function($) {
+    // 保存数据
+    $.ajax({
+        url: myPluginAdmin.ajaxUrl,
+        type: 'POST',
+        data: {
+            action: 'my_plugin_action',
+            nonce: myPluginAdmin.nonce,
+            action_type: 'save_data',
+            name: 'test',
+            value: 'test value'
+        },
+        success: function(response) {
+            if (response.success) {
+                console.log(response.data.message);
+            }
+        }
+    });
+});
+</code></pre>
 <hr>
 <h2>十、WordPress 钩子系统</h2>
 <h3>10.1 Action（动作钩子）</h3>
-<div class="highlight highlight-text-html-php"><pre class="notranslate"><span class="pl-c">// 添加动作</span>
-<span class="pl-en">add_action</span>(<span class="pl-s">'<span class="pl-s">hook_name</span>'</span>, <span class="pl-s">'<span class="pl-s">callback_function</span>'</span>, <span class="pl-s1"><span class="pl-c1">$</span>priority</span>, <span class="pl-s1"><span class="pl-c1">$</span>accepted_args</span>);
+<pre lang="php" class="notranslate"><code class="notranslate">// 添加动作
+add_action('hook_name', 'callback_function', $priority, $accepted_args);
 
-<span class="pl-c">// 示例：在页面底部添加内容</span>
-<span class="pl-k">function</span> <span class="pl-en">my_custom_footer_content</span>() {
-    <span class="pl-k">echo</span> <span class="pl-s">'<span class="pl-s">&lt;p&gt;Powered by My Theme&lt;/p&gt;</span>'</span>;
+// 示例：在页面底部添加内容
+function my_custom_footer_content() {
+    echo '&lt;p&gt;Powered by My Theme&lt;/p&gt;';
 }
-<span class="pl-en">add_action</span>(<span class="pl-s">'<span class="pl-s">wp_footer</span>'</span>, <span class="pl-s">'<span class="pl-s">my_custom_footer_content</span>'</span>);
+add_action('wp_footer', 'my_custom_footer_content');
 
-<span class="pl-c">// 常用 Action 钩子</span>
-<span class="pl-c">// init                  WordPress 初始化后（加载主题/插件后）</span>
-<span class="pl-c">// wp_loaded             所有内容加载完成后</span>
-<span class="pl-c">// template_redirect     模板加载前</span>
-<span class="pl-c">// wp_head               &lt;head&gt; 标签内</span>
-<span class="pl-c">// wp_footer             &lt;/body&gt; 标签前</span>
-<span class="pl-c">// wp_body_open          &lt;body&gt; 标签打开后</span>
-<span class="pl-c">// after_setup_theme     主题设置后</span>
-<span class="pl-c">// wp_enqueue_scripts    前台脚本加载</span>
-<span class="pl-c">// admin_enqueue_scripts 后台脚本加载</span>
-<span class="pl-c">// save_post             保存文章后</span>
-<span class="pl-c">// publish_post          发布文章后</span>
-<span class="pl-c">// delete_post           删除文章后</span>
-<span class="pl-c">// user_register         用户注册后</span>
-<span class="pl-c">// wp_login              用户登录后</span>
-<span class="pl-c">// wp_logout             用户登出后</span>
-<span class="pl-c">// comment_post          发表评论后</span>
-<span class="pl-c">// switch_theme          切换主题后</span>
-<span class="pl-c">// admin_menu            添加后台菜单</span>
-<span class="pl-c">// widgets_init          注册小工具</span></pre></div>
+// 常用 Action 钩子
+// init                  WordPress 初始化后（加载主题/插件后）
+// wp_loaded             所有内容加载完成后
+// template_redirect     模板加载前
+// wp_head               &lt;head&gt; 标签内
+// wp_footer             &lt;/body&gt; 标签前
+// wp_body_open          &lt;body&gt; 标签打开后
+// after_setup_theme     主题设置后
+// wp_enqueue_scripts    前台脚本加载
+// admin_enqueue_scripts 后台脚本加载
+// save_post             保存文章后
+// publish_post          发布文章后
+// delete_post           删除文章后
+// user_register         用户注册后
+// wp_login              用户登录后
+// wp_logout             用户登出后
+// comment_post          发表评论后
+// switch_theme          切换主题后
+// admin_menu            添加后台菜单
+// widgets_init          注册小工具
+</code></pre>
 <h3>10.2 Filter（过滤器钩子）</h3>
-<div class="highlight highlight-text-html-php"><pre class="notranslate"><span class="pl-c">// 添加过滤器</span>
-<span class="pl-en">add_filter</span>(<span class="pl-s">'<span class="pl-s">hook_name</span>'</span>, <span class="pl-s">'<span class="pl-s">callback_function</span>'</span>, <span class="pl-s1"><span class="pl-c1">$</span>priority</span>, <span class="pl-s1"><span class="pl-c1">$</span>accepted_args</span>);
+<pre lang="php" class="notranslate"><code class="notranslate">// 添加过滤器
+add_filter('hook_name', 'callback_function', $priority, $accepted_args);
 
-<span class="pl-c">// 示例：修改文章标题</span>
-<span class="pl-k">function</span> <span class="pl-en">my_custom_title</span>(<span class="pl-s1"><span class="pl-c1">$</span>title</span>) {
-    <span class="pl-k">if</span> (<span class="pl-en">is_single</span>()) {
-        <span class="pl-s1"><span class="pl-c1">$</span>title</span> = <span class="pl-s1"><span class="pl-c1">$</span>title</span> . <span class="pl-s">'<span class="pl-s"> - My Blog</span>'</span>;
+// 示例：修改文章标题
+function my_custom_title($title) {
+    if (is_single()) {
+        $title = $title . ' - My Blog';
     }
-    <span class="pl-k">return</span> <span class="pl-s1"><span class="pl-c1">$</span>title</span>;
+    return $title;
 }
-<span class="pl-en">add_filter</span>(<span class="pl-s">'<span class="pl-s">the_title</span>'</span>, <span class="pl-s">'<span class="pl-s">my_custom_title</span>'</span>);
+add_filter('the_title', 'my_custom_title');
 
-<span class="pl-c">// 示例：修改摘要长度</span>
-<span class="pl-k">function</span> <span class="pl-en">my_excerpt_length</span>(<span class="pl-s1"><span class="pl-c1">$</span>length</span>) {
-    <span class="pl-k">return</span> <span class="pl-c1">50</span>;
+// 示例：修改摘要长度
+function my_excerpt_length($length) {
+    return 50;
 }
-<span class="pl-en">add_filter</span>(<span class="pl-s">'<span class="pl-s">excerpt_length</span>'</span>, <span class="pl-s">'<span class="pl-s">my_excerpt_length</span>'</span>, <span class="pl-c1">999</span>);
+add_filter('excerpt_length', 'my_excerpt_length', 999);
 
-<span class="pl-c">// 常用 Filter 钩子</span>
-<span class="pl-c">// the_title             文章标题</span>
-<span class="pl-c">// the_content           文章内容</span>
-<span class="pl-c">// the_excerpt           文章摘要</span>
-<span class="pl-c">// excerpt_length        摘要长度</span>
-<span class="pl-c">// excerpt_more          摘要后缀</span>
-<span class="pl-c">// wp_title              页面标题</span>
-<span class="pl-c">// body_class            body 类名</span>
-<span class="pl-c">// post_class            文章类名</span>
-<span class="pl-c">// upload_mimes          允许上传的文件类型</span>
-<span class="pl-c">// login_redirect        登录后跳转</span>
-<span class="pl-c">// wp_mail_from          邮件发送者</span>
-<span class="pl-c">// wp_mail_from_name     邮件发送者名称</span>
-<span class="pl-c">// comment_text          评论内容</span>
-<span class="pl-c">// wp_nav_menu_items     菜单项 HTML</span>
-<span class="pl-c">// widget_display_callback 小工具显示</span>
-<span class="pl-c">// the_editor            编辑器内容</span>
-<span class="pl-c">// query_vars            查询变量</span>
-<span class="pl-c">// cron_schedules        自定义 cron 间隔</span></pre></div>
+// 常用 Filter 钩子
+// the_title             文章标题
+// the_content           文章内容
+// the_excerpt           文章摘要
+// excerpt_length        摘要长度
+// excerpt_more          摘要后缀
+// wp_title              页面标题
+// body_class            body 类名
+// post_class            文章类名
+// upload_mimes          允许上传的文件类型
+// login_redirect        登录后跳转
+// wp_mail_from          邮件发送者
+// wp_mail_from_name     邮件发送者名称
+// comment_text          评论内容
+// wp_nav_menu_items     菜单项 HTML
+// widget_display_callback 小工具显示
+// the_editor            编辑器内容
+// query_vars            查询变量
+// cron_schedules        自定义 cron 间隔
+</code></pre>
 <h3>10.3 自定义钩子</h3>
-<div class="highlight highlight-text-html-php"><pre class="notranslate"><span class="pl-c">// 自定义 Action</span>
-<span class="pl-en">do_action</span>(<span class="pl-s">'<span class="pl-s">my_custom_action</span>'</span>, <span class="pl-s1"><span class="pl-c1">$</span>arg1</span>, <span class="pl-s1"><span class="pl-c1">$</span>arg2</span>);
+<pre lang="php" class="notranslate"><code class="notranslate">// 自定义 Action
+do_action('my_custom_action', $arg1, $arg2);
 
-<span class="pl-c">// 其他代码中使用</span>
-<span class="pl-en">add_action</span>(<span class="pl-s">'<span class="pl-s">my_custom_action</span>'</span>, <span class="pl-s">'<span class="pl-s">my_callback_function</span>'</span>, <span class="pl-c1">10</span>, <span class="pl-c1">2</span>);
-<span class="pl-k">function</span> <span class="pl-en">my_callback_function</span>(<span class="pl-s1"><span class="pl-c1">$</span>arg1</span>, <span class="pl-s1"><span class="pl-c1">$</span>arg2</span>) {
-    <span class="pl-c">// 处理逻辑</span>
+// 其他代码中使用
+add_action('my_custom_action', 'my_callback_function', 10, 2);
+function my_callback_function($arg1, $arg2) {
+    // 处理逻辑
 }
 
-<span class="pl-c">// 自定义 Filter</span>
-<span class="pl-s1"><span class="pl-c1">$</span>value</span> = <span class="pl-en">apply_filters</span>(<span class="pl-s">'<span class="pl-s">my_custom_filter</span>'</span>, <span class="pl-s1"><span class="pl-c1">$</span>original_value</span>, <span class="pl-s1"><span class="pl-c1">$</span>arg1</span>);
+// 自定义 Filter
+$value = apply_filters('my_custom_filter', $original_value, $arg1);
 
-<span class="pl-c">// 其他代码中使用</span>
-<span class="pl-en">add_filter</span>(<span class="pl-s">'<span class="pl-s">my_custom_filter</span>'</span>, <span class="pl-s">'<span class="pl-s">my_filter_function</span>'</span>, <span class="pl-c1">10</span>, <span class="pl-c1">2</span>);
-<span class="pl-k">function</span> <span class="pl-en">my_filter_function</span>(<span class="pl-s1"><span class="pl-c1">$</span>value</span>, <span class="pl-s1"><span class="pl-c1">$</span>arg1</span>) {
-    <span class="pl-k">return</span> <span class="pl-s1"><span class="pl-c1">$</span>value</span> . <span class="pl-s">'<span class="pl-s"> modified</span>'</span>;
-}</pre></div>
+// 其他代码中使用
+add_filter('my_custom_filter', 'my_filter_function', 10, 2);
+function my_filter_function($value, $arg1) {
+    return $value . ' modified';
+}
+</code></pre>
 <hr>
 <h2>十一、REST API 二次开发</h2>
 <h3>11.1 WordPress 内置 REST API</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 基础端点</span>
-GET /wp-json/                         <span class="pl-c"><span class="pl-c">#</span> API 信息</span>
-GET /wp-json/wp/v2/posts              <span class="pl-c"><span class="pl-c">#</span> 获取文章列表</span>
-GET /wp-json/wp/v2/posts/{id}         <span class="pl-c"><span class="pl-c">#</span> 获取单篇文章</span>
-GET /wp-json/wp/v2/pages              <span class="pl-c"><span class="pl-c">#</span> 获取页面</span>
-GET /wp-json/wp/v2/categories         <span class="pl-c"><span class="pl-c">#</span> 获取分类</span>
-GET /wp-json/wp/v2/tags               <span class="pl-c"><span class="pl-c">#</span> 获取标签</span>
-GET /wp-json/wp/v2/users              <span class="pl-c"><span class="pl-c">#</span> 获取用户（需权限）</span>
-GET /wp-json/wp/v2/media              <span class="pl-c"><span class="pl-c">#</span> 获取媒体</span>
-GET /wp-json/wp/v2/comments           <span class="pl-c"><span class="pl-c">#</span> 获取评论</span>
-GET /wp-json/wp/v2/settings           <span class="pl-c"><span class="pl-c">#</span> 获取设置（需权限）</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 基础端点
+GET /wp-json/                         # API 信息
+GET /wp-json/wp/v2/posts              # 获取文章列表
+GET /wp-json/wp/v2/posts/{id}         # 获取单篇文章
+GET /wp-json/wp/v2/pages              # 获取页面
+GET /wp-json/wp/v2/categories         # 获取分类
+GET /wp-json/wp/v2/tags               # 获取标签
+GET /wp-json/wp/v2/users              # 获取用户（需权限）
+GET /wp-json/wp/v2/media              # 获取媒体
+GET /wp-json/wp/v2/comments           # 获取评论
+GET /wp-json/wp/v2/settings           # 获取设置（需权限）
 
-<span class="pl-c"><span class="pl-c">#</span> 带参数查询</span>
-GET /wp-json/wp/v2/posts<span class="pl-k">?</span>per_page=5<span class="pl-k">&amp;</span>page=1
-GET /wp-json/wp/v2/posts<span class="pl-k">?</span>search=keyword
-GET /wp-json/wp/v2/posts<span class="pl-k">?</span>categories=1,2
-GET /wp-json/wp/v2/posts<span class="pl-k">?</span>orderby=date<span class="pl-k">&amp;</span>order=desc
-GET /wp-json/wp/v2/posts<span class="pl-k">?</span>author=1
+# 带参数查询
+GET /wp-json/wp/v2/posts?per_page=5&amp;page=1
+GET /wp-json/wp/v2/posts?search=keyword
+GET /wp-json/wp/v2/posts?categories=1,2
+GET /wp-json/wp/v2/posts?orderby=date&amp;order=desc
+GET /wp-json/wp/v2/posts?author=1
 
-<span class="pl-c"><span class="pl-c">#</span> 使用 curl 测试</span>
+# 使用 curl 测试
 curl https://example.com/wp-json/wp/v2/posts
-curl https://example.com/wp-json/wp/v2/posts<span class="pl-k">?</span>per_page=3</pre></div>
+curl https://example.com/wp-json/wp/v2/posts?per_page=3
+</code></pre>
 <h3>11.2 注册自定义 REST API 端点</h3>
-<div class="highlight highlight-text-html-php"><pre class="notranslate"><span class="pl-ent">&lt;?php</span>
-<span class="pl-c">// 注册自定义端点</span>
-<span class="pl-k">function</span> <span class="pl-en">my_plugin_register_rest_routes</span>() {
-    <span class="pl-en">register_rest_route</span>(<span class="pl-s">'<span class="pl-s">my-plugin/v1</span>'</span>, <span class="pl-s">'<span class="pl-s">/data</span>'</span>, <span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">methods</span>'</span>             =&gt; <span class="pl-s">'<span class="pl-s">GET</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">callback</span>'</span>            =&gt; <span class="pl-s">'<span class="pl-s">my_plugin_get_data</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">permission_callback</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">my_plugin_check_permission</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">args</span>'</span>                =&gt; <span class="pl-en">array</span>(
-            <span class="pl-s">'<span class="pl-s">per_page</span>'</span> =&gt; <span class="pl-en">array</span>(
-                <span class="pl-s">'<span class="pl-s">default</span>'</span>           =&gt; <span class="pl-c1">10</span>,
-                <span class="pl-s">'<span class="pl-s">sanitize_callback</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">absint</span>'</span>,
+<pre lang="php" class="notranslate"><code class="notranslate">&lt;?php
+// 注册自定义端点
+function my_plugin_register_rest_routes() {
+    register_rest_route('my-plugin/v1', '/data', array(
+        'methods'             =&gt; 'GET',
+        'callback'            =&gt; 'my_plugin_get_data',
+        'permission_callback' =&gt; 'my_plugin_check_permission',
+        'args'                =&gt; array(
+            'per_page' =&gt; array(
+                'default'           =&gt; 10,
+                'sanitize_callback' =&gt; 'absint',
             ),
-            <span class="pl-s">'<span class="pl-s">page</span>'</span> =&gt; <span class="pl-en">array</span>(
-                <span class="pl-s">'<span class="pl-s">default</span>'</span>           =&gt; <span class="pl-c1">1</span>,
-                <span class="pl-s">'<span class="pl-s">sanitize_callback</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">absint</span>'</span>,
+            'page' =&gt; array(
+                'default'           =&gt; 1,
+                'sanitize_callback' =&gt; 'absint',
             ),
         ),
     ));
 
-    <span class="pl-en">register_rest_route</span>(<span class="pl-s">'<span class="pl-s">my-plugin/v1</span>'</span>, <span class="pl-s">'<span class="pl-s">/data</span>'</span>, <span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">methods</span>'</span>             =&gt; <span class="pl-s">'<span class="pl-s">POST</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">callback</span>'</span>            =&gt; <span class="pl-s">'<span class="pl-s">my_plugin_create_data</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">permission_callback</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">my_plugin_check_permission</span>'</span>,
+    register_rest_route('my-plugin/v1', '/data', array(
+        'methods'             =&gt; 'POST',
+        'callback'            =&gt; 'my_plugin_create_data',
+        'permission_callback' =&gt; 'my_plugin_check_permission',
     ));
 
-    <span class="pl-en">register_rest_route</span>(<span class="pl-s">'<span class="pl-s">my-plugin/v1</span>'</span>, <span class="pl-s">'<span class="pl-s">/data/(?P&lt;id&gt;\d+)</span>'</span>, <span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">methods</span>'</span>             =&gt; <span class="pl-s">'<span class="pl-s">PUT</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">callback</span>'</span>            =&gt; <span class="pl-s">'<span class="pl-s">my_plugin_update_data</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">permission_callback</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">my_plugin_check_permission</span>'</span>,
+    register_rest_route('my-plugin/v1', '/data/(?P&lt;id&gt;\d+)', array(
+        'methods'             =&gt; 'PUT',
+        'callback'            =&gt; 'my_plugin_update_data',
+        'permission_callback' =&gt; 'my_plugin_check_permission',
     ));
 
-    <span class="pl-en">register_rest_route</span>(<span class="pl-s">'<span class="pl-s">my-plugin/v1</span>'</span>, <span class="pl-s">'<span class="pl-s">/data/(?P&lt;id&gt;\d+)</span>'</span>, <span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">methods</span>'</span>             =&gt; <span class="pl-s">'<span class="pl-s">DELETE</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">callback</span>'</span>            =&gt; <span class="pl-s">'<span class="pl-s">my_plugin_delete_data</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">permission_callback</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">my_plugin_check_permission</span>'</span>,
+    register_rest_route('my-plugin/v1', '/data/(?P&lt;id&gt;\d+)', array(
+        'methods'             =&gt; 'DELETE',
+        'callback'            =&gt; 'my_plugin_delete_data',
+        'permission_callback' =&gt; 'my_plugin_check_permission',
     ));
 }
-<span class="pl-en">add_action</span>(<span class="pl-s">'<span class="pl-s">rest_api_init</span>'</span>, <span class="pl-s">'<span class="pl-s">my_plugin_register_rest_routes</span>'</span>);
+add_action('rest_api_init', 'my_plugin_register_rest_routes');
 
-<span class="pl-c">// 权限检查</span>
-<span class="pl-k">function</span> <span class="pl-en">my_plugin_check_permission</span>(<span class="pl-s1"><span class="pl-c1">$</span>request</span>) {
-    <span class="pl-k">return</span> <span class="pl-en">current_user_can</span>(<span class="pl-s">'<span class="pl-s">edit_posts</span>'</span>);
+// 权限检查
+function my_plugin_check_permission($request) {
+    return current_user_can('edit_posts');
 }
 
-<span class="pl-c">// GET - 获取数据</span>
-<span class="pl-k">function</span> <span class="pl-en">my_plugin_get_data</span>(<span class="pl-s1"><span class="pl-c1">$</span>request</span>) {
-    <span class="pl-k">global</span> <span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>;
-    <span class="pl-s1"><span class="pl-c1">$</span>per_page</span> = <span class="pl-s1"><span class="pl-c1">$</span>request</span>-&gt;<span class="pl-en">get_param</span>(<span class="pl-s">'<span class="pl-s">per_page</span>'</span>);
-    <span class="pl-s1"><span class="pl-c1">$</span>page</span> = <span class="pl-s1"><span class="pl-c1">$</span>request</span>-&gt;<span class="pl-en">get_param</span>(<span class="pl-s">'<span class="pl-s">page</span>'</span>);
-    <span class="pl-s1"><span class="pl-c1">$</span>offset</span> = (<span class="pl-s1"><span class="pl-c1">$</span>page</span> - <span class="pl-c1">1</span>) * <span class="pl-s1"><span class="pl-c1">$</span>per_page</span>;
+// GET - 获取数据
+function my_plugin_get_data($request) {
+    global $wpdb;
+    $per_page = $request-&gt;get_param('per_page');
+    $page = $request-&gt;get_param('page');
+    $offset = ($page - 1) * $per_page;
 
-    <span class="pl-s1"><span class="pl-c1">$</span>data</span> = <span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>-&gt;<span class="pl-en">get_results</span>(<span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>-&gt;<span class="pl-en">prepare</span>(
-        <span class="pl-s">"<span class="pl-s">SELECT * FROM </span>{<span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>-&gt;<span class="pl-c1">prefix</span>}<span class="pl-s">my_plugin_data LIMIT %d OFFSET %d</span>"</span>,
-        <span class="pl-s1"><span class="pl-c1">$</span>per_page</span>, <span class="pl-s1"><span class="pl-c1">$</span>offset</span>
+    $data = $wpdb-&gt;get_results($wpdb-&gt;prepare(
+        "SELECT * FROM {$wpdb-&gt;prefix}my_plugin_data LIMIT %d OFFSET %d",
+        $per_page, $offset
     ));
 
-    <span class="pl-s1"><span class="pl-c1">$</span>total</span> = <span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>-&gt;<span class="pl-en">get_var</span>(<span class="pl-s">"<span class="pl-s">SELECT COUNT(*) FROM </span>{<span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>-&gt;<span class="pl-c1">prefix</span>}<span class="pl-s">my_plugin_data</span>"</span>);
+    $total = $wpdb-&gt;get_var("SELECT COUNT(*) FROM {$wpdb-&gt;prefix}my_plugin_data");
 
-    <span class="pl-k">return</span> <span class="pl-k">new</span> <span class="pl-v">WP_REST_Response</span>(<span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">data</span>'</span>       =&gt; <span class="pl-s1"><span class="pl-c1">$</span>data</span>,
-        <span class="pl-s">'<span class="pl-s">total</span>'</span>      =&gt; (<span class="pl-smi">int</span>) <span class="pl-s1"><span class="pl-c1">$</span>total</span>,
-        <span class="pl-s">'<span class="pl-s">page</span>'</span>       =&gt; (<span class="pl-smi">int</span>) <span class="pl-s1"><span class="pl-c1">$</span>page</span>,
-        <span class="pl-s">'<span class="pl-s">per_page</span>'</span>   =&gt; (<span class="pl-smi">int</span>) <span class="pl-s1"><span class="pl-c1">$</span>per_page</span>,
-        <span class="pl-s">'<span class="pl-s">total_pages</span>'</span> =&gt; <span class="pl-en">ceil</span>(<span class="pl-s1"><span class="pl-c1">$</span>total</span> / <span class="pl-s1"><span class="pl-c1">$</span>per_page</span>),
-    ), <span class="pl-c1">200</span>);
+    return new WP_REST_Response(array(
+        'data'       =&gt; $data,
+        'total'      =&gt; (int) $total,
+        'page'       =&gt; (int) $page,
+        'per_page'   =&gt; (int) $per_page,
+        'total_pages' =&gt; ceil($total / $per_page),
+    ), 200);
 }
 
-<span class="pl-c">// POST - 创建数据</span>
-<span class="pl-k">function</span> <span class="pl-en">my_plugin_create_data</span>(<span class="pl-s1"><span class="pl-c1">$</span>request</span>) {
-    <span class="pl-k">global</span> <span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>;
+// POST - 创建数据
+function my_plugin_create_data($request) {
+    global $wpdb;
 
-    <span class="pl-s1"><span class="pl-c1">$</span>name</span> = <span class="pl-en">sanitize_text_field</span>(<span class="pl-s1"><span class="pl-c1">$</span>request</span>-&gt;<span class="pl-en">get_param</span>(<span class="pl-s">'<span class="pl-s">name</span>'</span>));
-    <span class="pl-s1"><span class="pl-c1">$</span>value</span> = <span class="pl-en">sanitize_textarea_field</span>(<span class="pl-s1"><span class="pl-c1">$</span>request</span>-&gt;<span class="pl-en">get_param</span>(<span class="pl-s">'<span class="pl-s">value</span>'</span>));
+    $name = sanitize_text_field($request-&gt;get_param('name'));
+    $value = sanitize_textarea_field($request-&gt;get_param('value'));
 
-    <span class="pl-s1"><span class="pl-c1">$</span>result</span> = <span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>-&gt;<span class="pl-en">insert</span>(<span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>-&gt;<span class="pl-c1">prefix</span> . <span class="pl-s">'<span class="pl-s">my_plugin_data</span>'</span>, <span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">name</span>'</span>  =&gt; <span class="pl-s1"><span class="pl-c1">$</span>name</span>,
-        <span class="pl-s">'<span class="pl-s">value</span>'</span> =&gt; <span class="pl-s1"><span class="pl-c1">$</span>value</span>,
+    $result = $wpdb-&gt;insert($wpdb-&gt;prefix . 'my_plugin_data', array(
+        'name'  =&gt; $name,
+        'value' =&gt; $value,
     ));
 
-    <span class="pl-k">if</span> (<span class="pl-s1"><span class="pl-c1">$</span>result</span>) {
-        <span class="pl-k">return</span> <span class="pl-k">new</span> <span class="pl-v">WP_REST_Response</span>(<span class="pl-en">array</span>(
-            <span class="pl-s">'<span class="pl-s">id</span>'</span>      =&gt; <span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>-&gt;<span class="pl-c1">insert_id</span>,
-            <span class="pl-s">'<span class="pl-s">message</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">Created successfully</span>'</span>,
-        ), <span class="pl-c1">201</span>);
+    if ($result) {
+        return new WP_REST_Response(array(
+            'id'      =&gt; $wpdb-&gt;insert_id,
+            'message' =&gt; 'Created successfully',
+        ), 201);
     }
 
-    <span class="pl-k">return</span> <span class="pl-k">new</span> <span class="pl-v">WP_REST_Response</span>(<span class="pl-en">array</span>(<span class="pl-s">'<span class="pl-s">message</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">Failed to create</span>'</span>), <span class="pl-c1">500</span>);
+    return new WP_REST_Response(array('message' =&gt; 'Failed to create'), 500);
 }
 
-<span class="pl-c">// PUT - 更新数据</span>
-<span class="pl-k">function</span> <span class="pl-en">my_plugin_update_data</span>(<span class="pl-s1"><span class="pl-c1">$</span>request</span>) {
-    <span class="pl-k">global</span> <span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>;
-    <span class="pl-s1"><span class="pl-c1">$</span>id</span> = <span class="pl-s1"><span class="pl-c1">$</span>request</span>-&gt;<span class="pl-en">get_param</span>(<span class="pl-s">'<span class="pl-s">id</span>'</span>);
+// PUT - 更新数据
+function my_plugin_update_data($request) {
+    global $wpdb;
+    $id = $request-&gt;get_param('id');
 
-    <span class="pl-s1"><span class="pl-c1">$</span>result</span> = <span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>-&gt;<span class="pl-en">update</span>(
-        <span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>-&gt;<span class="pl-c1">prefix</span> . <span class="pl-s">'<span class="pl-s">my_plugin_data</span>'</span>,
-        <span class="pl-en">array</span>(
-            <span class="pl-s">'<span class="pl-s">name</span>'</span>  =&gt; <span class="pl-en">sanitize_text_field</span>(<span class="pl-s1"><span class="pl-c1">$</span>request</span>-&gt;<span class="pl-en">get_param</span>(<span class="pl-s">'<span class="pl-s">name</span>'</span>)),
-            <span class="pl-s">'<span class="pl-s">value</span>'</span> =&gt; <span class="pl-en">sanitize_textarea_field</span>(<span class="pl-s1"><span class="pl-c1">$</span>request</span>-&gt;<span class="pl-en">get_param</span>(<span class="pl-s">'<span class="pl-s">value</span>'</span>)),
+    $result = $wpdb-&gt;update(
+        $wpdb-&gt;prefix . 'my_plugin_data',
+        array(
+            'name'  =&gt; sanitize_text_field($request-&gt;get_param('name')),
+            'value' =&gt; sanitize_textarea_field($request-&gt;get_param('value')),
         ),
-        <span class="pl-en">array</span>(<span class="pl-s">'<span class="pl-s">id</span>'</span> =&gt; <span class="pl-s1"><span class="pl-c1">$</span>id</span>)
+        array('id' =&gt; $id)
     );
 
-    <span class="pl-k">return</span> <span class="pl-k">new</span> <span class="pl-v">WP_REST_Response</span>(<span class="pl-en">array</span>(<span class="pl-s">'<span class="pl-s">message</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">Updated successfully</span>'</span>), <span class="pl-c1">200</span>);
+    return new WP_REST_Response(array('message' =&gt; 'Updated successfully'), 200);
 }
 
-<span class="pl-c">// DELETE - 删除数据</span>
-<span class="pl-k">function</span> <span class="pl-en">my_plugin_delete_data</span>(<span class="pl-s1"><span class="pl-c1">$</span>request</span>) {
-    <span class="pl-k">global</span> <span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>;
-    <span class="pl-s1"><span class="pl-c1">$</span>id</span> = <span class="pl-s1"><span class="pl-c1">$</span>request</span>-&gt;<span class="pl-en">get_param</span>(<span class="pl-s">'<span class="pl-s">id</span>'</span>);
+// DELETE - 删除数据
+function my_plugin_delete_data($request) {
+    global $wpdb;
+    $id = $request-&gt;get_param('id');
 
-    <span class="pl-s1"><span class="pl-c1">$</span>result</span> = <span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>-&gt;<span class="pl-en">delete</span>(<span class="pl-s1"><span class="pl-c1">$</span>wpdb</span>-&gt;<span class="pl-c1">prefix</span> . <span class="pl-s">'<span class="pl-s">my_plugin_data</span>'</span>, <span class="pl-en">array</span>(<span class="pl-s">'<span class="pl-s">id</span>'</span> =&gt; <span class="pl-s1"><span class="pl-c1">$</span>id</span>));
+    $result = $wpdb-&gt;delete($wpdb-&gt;prefix . 'my_plugin_data', array('id' =&gt; $id));
 
-    <span class="pl-k">return</span> <span class="pl-k">new</span> <span class="pl-v">WP_REST_Response</span>(<span class="pl-en">array</span>(<span class="pl-s">'<span class="pl-s">message</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">Deleted successfully</span>'</span>), <span class="pl-c1">200</span>);
-}</pre></div>
+    return new WP_REST_Response(array('message' =&gt; 'Deleted successfully'), 200);
+}
+</code></pre>
 <h3>11.3 修改现有 REST API</h3>
-<div class="highlight highlight-text-html-php"><pre class="notranslate"><span class="pl-ent">&lt;?php</span>
-<span class="pl-c">// 修改文章 API 返回的字段</span>
-<span class="pl-k">function</span> <span class="pl-en">my_plugin_modify_post_response</span>(<span class="pl-s1"><span class="pl-c1">$</span>response</span>, <span class="pl-s1"><span class="pl-c1">$</span>post</span>) {
-    <span class="pl-s1"><span class="pl-c1">$</span>data</span> = <span class="pl-s1"><span class="pl-c1">$</span>response</span>-&gt;<span class="pl-en">get_data</span>();
-    <span class="pl-s1"><span class="pl-c1">$</span>data</span>[<span class="pl-s">'<span class="pl-s">custom_field</span>'</span>] = <span class="pl-en">get_post_meta</span>(<span class="pl-s1"><span class="pl-c1">$</span>post</span>-&gt;<span class="pl-c1">ID</span>, <span class="pl-s">'<span class="pl-s">custom_field</span>'</span>, <span class="pl-c1">true</span>);
-    <span class="pl-s1"><span class="pl-c1">$</span>data</span>[<span class="pl-s">'<span class="pl-s">reading_time</span>'</span>] = <span class="pl-en">ceil</span>(<span class="pl-en">str_word_count</span>(<span class="pl-en">strip_tags</span>(<span class="pl-s1"><span class="pl-c1">$</span>post</span>-&gt;<span class="pl-c1">post_content</span>)) / <span class="pl-c1">200</span>) . <span class="pl-s">'<span class="pl-s"> min</span>'</span>;
-    <span class="pl-s1"><span class="pl-c1">$</span>response</span>-&gt;<span class="pl-en">set_data</span>(<span class="pl-s1"><span class="pl-c1">$</span>data</span>);
-    <span class="pl-k">return</span> <span class="pl-s1"><span class="pl-c1">$</span>response</span>;
+<pre lang="php" class="notranslate"><code class="notranslate">&lt;?php
+// 修改文章 API 返回的字段
+function my_plugin_modify_post_response($response, $post) {
+    $data = $response-&gt;get_data();
+    $data['custom_field'] = get_post_meta($post-&gt;ID, 'custom_field', true);
+    $data['reading_time'] = ceil(str_word_count(strip_tags($post-&gt;post_content)) / 200) . ' min';
+    $response-&gt;set_data($data);
+    return $response;
 }
-<span class="pl-en">add_filter</span>(<span class="pl-s">'<span class="pl-s">rest_prepare_post</span>'</span>, <span class="pl-s">'<span class="pl-s">my_plugin_modify_post_response</span>'</span>, <span class="pl-c1">10</span>, <span class="pl-c1">2</span>);
+add_filter('rest_prepare_post', 'my_plugin_modify_post_response', 10, 2);
 
-<span class="pl-c">// 注册自定义文章字段</span>
-<span class="pl-k">function</span> <span class="pl-en">my_plugin_register_post_meta</span>() {
-    <span class="pl-en">register_post_meta</span>(<span class="pl-s">'<span class="pl-s">post</span>'</span>, <span class="pl-s">'<span class="pl-s">custom_field</span>'</span>, <span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">show_in_rest</span>'</span>  =&gt; <span class="pl-c1">true</span>,
-        <span class="pl-s">'<span class="pl-s">single</span>'</span>        =&gt; <span class="pl-c1">true</span>,
-        <span class="pl-s">'<span class="pl-s">type</span>'</span>          =&gt; <span class="pl-s">'<span class="pl-s">string</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">auth_callback</span>'</span> =&gt; <span class="pl-k">function</span>() {
-            <span class="pl-k">return</span> <span class="pl-en">current_user_can</span>(<span class="pl-s">'<span class="pl-s">edit_posts</span>'</span>);
+// 注册自定义文章字段
+function my_plugin_register_post_meta() {
+    register_post_meta('post', 'custom_field', array(
+        'show_in_rest'  =&gt; true,
+        'single'        =&gt; true,
+        'type'          =&gt; 'string',
+        'auth_callback' =&gt; function() {
+            return current_user_can('edit_posts');
         },
     ));
 }
-<span class="pl-en">add_action</span>(<span class="pl-s">'<span class="pl-s">init</span>'</span>, <span class="pl-s">'<span class="pl-s">my_plugin_register_post_meta</span>'</span>);</pre></div>
+add_action('init', 'my_plugin_register_post_meta');
+</code></pre>
 <hr>
 <h2>十二、性能优化</h2>
 <h3>12.1 缓存策略</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 1. 页面缓存（WP Rocket / W3 Total Cache / LiteSpeed Cache）</span>
-<span class="pl-c"><span class="pl-c">#</span> 2. 浏览器缓存（Nginx/Apache 配置）</span>
-<span class="pl-c"><span class="pl-c">#</span> 3. 对象缓存（Redis / Memcached）</span>
-<span class="pl-c"><span class="pl-c">#</span> 4. CDN（Cloudflare / 阿里云 CDN / 腾讯云 CDN）</span></pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 1. 页面缓存（WP Rocket / W3 Total Cache / LiteSpeed Cache）
+# 2. 浏览器缓存（Nginx/Apache 配置）
+# 3. 对象缓存（Redis / Memcached）
+# 4. CDN（Cloudflare / 阿里云 CDN / 腾讯云 CDN）
+</code></pre>
 <p><strong>Nginx 浏览器缓存配置：</strong></p>
-<div class="highlight highlight-source-nginx"><pre class="notranslate"><span class="pl-c1">location</span> <span class="pl-sr">~</span>* <span class="pl-sr">\.(jpg|jpeg|png|gif|ico|css|js|woff2|svg|webp)$ </span><span class="pl-c1">{</span>
-    <span class="pl-c1">expires</span> <span class="pl-c1">30d</span><span class="pl-c1">;</span>
-    <span class="pl-c1">add_header</span> Cache-Control <span class="pl-s">"public, immutable"</span><span class="pl-c1">;</span>
-    <span class="pl-c1">access_log</span> off<span class="pl-c1">;</span>
-<span class="pl-c1">}</span></pre></div>
+<pre lang="nginx" class="notranslate"><code class="notranslate">location ~* \.(jpg|jpeg|png|gif|ico|css|js|woff2|svg|webp)$ {
+    expires 30d;
+    add_header Cache-Control "public, immutable";
+    access_log off;
+}
+</code></pre>
 <p><strong>Redis 对象缓存：</strong></p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 安装 Redis</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 安装 Redis
 sudo apt install -y redis-server php-redis
 
-<span class="pl-c"><span class="pl-c">#</span> WordPress 安装 Redis Object Cache 插件</span>
-<span class="pl-c"><span class="pl-c">#</span> 或手动配置 drop-in 文件</span>
+# WordPress 安装 Redis Object Cache 插件
+# 或手动配置 drop-in 文件
 
-<span class="pl-c"><span class="pl-c">#</span> wp-content/object-cache.php（Redis Object Cache 插件会自动创建）</span></pre></div>
+# wp-content/object-cache.php（Redis Object Cache 插件会自动创建）
+</code></pre>
 <h3>12.2 数据库优化</h3>
-<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-c"><span class="pl-c">--</span> 查看数据库大小</span>
-<span class="pl-k">SELECT</span>
+<pre lang="sql" class="notranslate"><code class="notranslate">-- 查看数据库大小
+SELECT
     table_name,
-    ROUND(((data_length <span class="pl-k">+</span> index_length) <span class="pl-k">/</span> <span class="pl-c1">1024</span> <span class="pl-k">/</span> <span class="pl-c1">1024</span>), <span class="pl-c1">2</span>) <span class="pl-k">AS</span> size_mb
-<span class="pl-k">FROM</span> <span class="pl-c1">information_schema</span>.<span class="pl-c1">tables</span>
-<span class="pl-k">WHERE</span> table_schema <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>wordpress<span class="pl-pds">'</span></span>
-<span class="pl-k">ORDER BY</span> (data_length <span class="pl-k">+</span> index_length) <span class="pl-k">DESC</span>;
+    ROUND(((data_length + index_length) / 1024 / 1024), 2) AS size_mb
+FROM information_schema.tables
+WHERE table_schema = 'wordpress'
+ORDER BY (data_length + index_length) DESC;
 
-<span class="pl-c"><span class="pl-c">--</span> 清理文章修订版本</span>
-<span class="pl-k">DELETE</span> <span class="pl-k">FROM</span> wp_posts <span class="pl-k">WHERE</span> post_type <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>revision<span class="pl-pds">'</span></span>;
+-- 清理文章修订版本
+DELETE FROM wp_posts WHERE post_type = 'revision';
 
-<span class="pl-c"><span class="pl-c">--</span> 清理自动草稿</span>
-<span class="pl-k">DELETE</span> <span class="pl-k">FROM</span> wp_posts <span class="pl-k">WHERE</span> post_status <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>auto-draft<span class="pl-pds">'</span></span>;
+-- 清理自动草稿
+DELETE FROM wp_posts WHERE post_status = 'auto-draft';
 
-<span class="pl-c"><span class="pl-c">--</span> 清理回收站文章</span>
-<span class="pl-k">DELETE</span> <span class="pl-k">FROM</span> wp_posts <span class="pl-k">WHERE</span> post_status <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>trash<span class="pl-pds">'</span></span>;
+-- 清理回收站文章
+DELETE FROM wp_posts WHERE post_status = 'trash';
 
-<span class="pl-c"><span class="pl-c">--</span> 清理垃圾评论</span>
-<span class="pl-k">DELETE</span> <span class="pl-k">FROM</span> wp_comments <span class="pl-k">WHERE</span> comment_approved <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>spam<span class="pl-pds">'</span></span>;
+-- 清理垃圾评论
+DELETE FROM wp_comments WHERE comment_approved = 'spam';
 
-<span class="pl-c"><span class="pl-c">--</span> 清理过期的临时数据</span>
-<span class="pl-k">DELETE</span> <span class="pl-k">FROM</span> wp_options <span class="pl-k">WHERE</span> option_name <span class="pl-k">LIKE</span> <span class="pl-s"><span class="pl-pds">'</span>_transient_%<span class="pl-pds">'</span></span> <span class="pl-k">AND</span> option_value <span class="pl-k">&lt;</span> UNIX_TIMESTAMP() <span class="pl-k">-</span> <span class="pl-c1">86400</span>;
+-- 清理过期的临时数据
+DELETE FROM wp_options WHERE option_name LIKE '_transient_%' AND option_value &lt; UNIX_TIMESTAMP() - 86400;
 
-<span class="pl-c"><span class="pl-c">--</span> 清理过期的临时数据（二）</span>
-<span class="pl-k">DELETE</span> <span class="pl-k">FROM</span> wp_options <span class="pl-k">WHERE</span> option_name <span class="pl-k">LIKE</span> <span class="pl-s"><span class="pl-pds">'</span>_site_transient_%<span class="pl-pds">'</span></span> <span class="pl-k">AND</span> option_value <span class="pl-k">&lt;</span> UNIX_TIMESTAMP() <span class="pl-k">-</span> <span class="pl-c1">86400</span>;
+-- 清理过期的临时数据（二）
+DELETE FROM wp_options WHERE option_name LIKE '_site_transient_%' AND option_value &lt; UNIX_TIMESTAMP() - 86400;
 
-<span class="pl-c"><span class="pl-c">--</span> 优化表</span>
+-- 优化表
 OPTIMIZE TABLE wp_posts;
 OPTIMIZE TABLE wp_postmeta;
 OPTIMIZE TABLE wp_options;
 OPTIMIZE TABLE wp_comments;
-OPTIMIZE TABLE wp_commentmeta;</pre></div>
+OPTIMIZE TABLE wp_commentmeta;
+</code></pre>
 <h3>12.3 PHP 优化</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> php.ini 优化</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># php.ini 优化
 sudo nano /etc/php/8.1/fpm/php.ini
 
-<span class="pl-c"><span class="pl-c">#</span> 内存</span>
+# 内存
 memory_limit = 256M
 
-<span class="pl-c"><span class="pl-c">#</span> 上传</span>
+# 上传
 upload_max_filesize = 64M
 post_max_size = 64M
 
-<span class="pl-c"><span class="pl-c">#</span> 执行时间</span>
+# 执行时间
 max_execution_time = 300
 max_input_time = 300
 
-<span class="pl-c"><span class="pl-c">#</span> OPcache（重要！生产环境必须开启）</span>
+# OPcache（重要！生产环境必须开启）
 opcache.enable = 1
 opcache.memory_consumption = 128
 opcache.interned_strings_buffer = 8
@@ -4639,8 +4653,9 @@ opcache.max_accelerated_files = 10000
 opcache.revalidate_freq = 60
 opcache.save_comments = 1
 
-<span class="pl-c"><span class="pl-c">#</span> 重启 PHP</span>
-sudo systemctl restart php8.1-fpm</pre></div>
+# 重启 PHP
+sudo systemctl restart php8.1-fpm
+</code></pre>
 <h3>12.4 图片优化</h3>
 <pre class="notranslate"><code class="notranslate">1. 上传前压缩
    - TinyPNG / Squoosh / ImageOptim
@@ -4661,146 +4676,152 @@ sudo systemctl restart php8.1-fpm</pre></div>
    - Cloudflare / 阿里云 OSS + CDN
 </code></pre>
 <h3>12.5 其他优化</h3>
-<div class="highlight highlight-text-html-php"><pre class="notranslate"><span class="pl-c">// functions.php 中添加优化代码</span>
+<pre lang="php" class="notranslate"><code class="notranslate">// functions.php 中添加优化代码
 
-<span class="pl-c">// 1. 禁用 Emoji 脚本（不需要时）</span>
-<span class="pl-k">function</span> <span class="pl-en">disable_emoji</span>() {
-    <span class="pl-en">remove_action</span>(<span class="pl-s">'<span class="pl-s">wp_head</span>'</span>, <span class="pl-s">'<span class="pl-s">print_emoji_detection_script</span>'</span>, <span class="pl-c1">7</span>);
-    <span class="pl-en">remove_action</span>(<span class="pl-s">'<span class="pl-s">wp_print_styles</span>'</span>, <span class="pl-s">'<span class="pl-s">print_emoji_styles</span>'</span>);
+// 1. 禁用 Emoji 脚本（不需要时）
+function disable_emoji() {
+    remove_action('wp_head', 'print_emoji_detection_script', 7);
+    remove_action('wp_print_styles', 'print_emoji_styles');
 }
-<span class="pl-en">add_action</span>(<span class="pl-s">'<span class="pl-s">init</span>'</span>, <span class="pl-s">'<span class="pl-s">disable_emoji</span>'</span>);
+add_action('init', 'disable_emoji');
 
-<span class="pl-c">// 2. 移除不必要的头部信息</span>
-<span class="pl-en">remove_action</span>(<span class="pl-s">'<span class="pl-s">wp_head</span>'</span>, <span class="pl-s">'<span class="pl-s">wp_generator</span>'</span>);           <span class="pl-c">// WordPress 版本号</span>
-<span class="pl-en">remove_action</span>(<span class="pl-s">'<span class="pl-s">wp_head</span>'</span>, <span class="pl-s">'<span class="pl-s">wlwmanifest_link</span>'</span>);       <span class="pl-c">// Windows Live Writer</span>
-<span class="pl-en">remove_action</span>(<span class="pl-s">'<span class="pl-s">wp_head</span>'</span>, <span class="pl-s">'<span class="pl-s">rsd_link</span>'</span>);               <span class="pl-c">// RSD</span>
-<span class="pl-en">remove_action</span>(<span class="pl-s">'<span class="pl-s">wp_head</span>'</span>, <span class="pl-s">'<span class="pl-s">wp_shortlink_wp_head</span>'</span>);   <span class="pl-c">// 短链接</span>
+// 2. 移除不必要的头部信息
+remove_action('wp_head', 'wp_generator');           // WordPress 版本号
+remove_action('wp_head', 'wlwmanifest_link');       // Windows Live Writer
+remove_action('wp_head', 'rsd_link');               // RSD
+remove_action('wp_head', 'wp_shortlink_wp_head');   // 短链接
 
-<span class="pl-c">// 3. 禁用 XML-RPC（减少攻击面）</span>
-<span class="pl-en">add_filter</span>(<span class="pl-s">'<span class="pl-s">xmlrpc_enabled</span>'</span>, <span class="pl-s">'<span class="pl-s">__return_false</span>'</span>);
+// 3. 禁用 XML-RPC（减少攻击面）
+add_filter('xmlrpc_enabled', '__return_false');
 
-<span class="pl-c">// 4. 移除查询字符串</span>
-<span class="pl-k">function</span> <span class="pl-en">remove_query_strings</span>(<span class="pl-s1"><span class="pl-c1">$</span>src</span>) {
-    <span class="pl-k">if</span> (<span class="pl-en">strpos</span>(<span class="pl-s1"><span class="pl-c1">$</span>src</span>, <span class="pl-s">'<span class="pl-s">?ver=</span>'</span>)) {
-        <span class="pl-s1"><span class="pl-c1">$</span>src</span> = <span class="pl-en">remove_query_arg</span>(<span class="pl-s">'<span class="pl-s">ver</span>'</span>, <span class="pl-s1"><span class="pl-c1">$</span>src</span>);
+// 4. 移除查询字符串
+function remove_query_strings($src) {
+    if (strpos($src, '?ver=')) {
+        $src = remove_query_arg('ver', $src);
     }
-    <span class="pl-k">return</span> <span class="pl-s1"><span class="pl-c1">$</span>src</span>;
+    return $src;
 }
-<span class="pl-en">add_filter</span>(<span class="pl-s">'<span class="pl-s">style_loader_src</span>'</span>, <span class="pl-s">'<span class="pl-s">remove_query_strings</span>'</span>);
-<span class="pl-en">add_filter</span>(<span class="pl-s">'<span class="pl-s">script_loader_src</span>'</span>, <span class="pl-s">'<span class="pl-s">remove_query_strings</span>'</span>);
+add_filter('style_loader_src', 'remove_query_strings');
+add_filter('script_loader_src', 'remove_query_strings');
 
-<span class="pl-c">// 5. 限制修订版本数量</span>
-<span class="pl-en">define</span>(<span class="pl-s">'<span class="pl-s">WP_POST_REVISIONS</span>'</span>, <span class="pl-c1">3</span>);
+// 5. 限制修订版本数量
+define('WP_POST_REVISIONS', 3);
 
-<span class="pl-c">// 6. 禁用文章自动保存</span>
-<span class="pl-en">define</span>(<span class="pl-s">'<span class="pl-s">AUTOSAVE_INTERVAL</span>'</span>, <span class="pl-c1">300</span>);   <span class="pl-c">// 5 分钟</span>
+// 6. 禁用文章自动保存
+define('AUTOSAVE_INTERVAL', 300);   // 5 分钟
 
-<span class="pl-c">// 7. 禁用文章版本控制（极端情况）</span>
-<span class="pl-c">// define('WP_POST_REVISIONS', false);</span></pre></div>
+// 7. 禁用文章版本控制（极端情况）
+// define('WP_POST_REVISIONS', false);
+</code></pre>
 <hr>
 <h2>十三、安全加固</h2>
 <h3>13.1 基本安全措施</h3>
-<div class="highlight highlight-text-html-php"><pre class="notranslate"><span class="pl-c">// wp-config.php 安全配置</span>
+<pre lang="php" class="notranslate"><code class="notranslate">// wp-config.php 安全配置
 
-<span class="pl-c">// 禁用文件编辑器</span>
-<span class="pl-en">define</span>(<span class="pl-s">'<span class="pl-s">DISALLOW_FILE_EDIT</span>'</span>, <span class="pl-c1">true</span>);
+// 禁用文件编辑器
+define('DISALLOW_FILE_EDIT', true);
 
-<span class="pl-c">// 禁用插件和主题安装（生产环境）</span>
-<span class="pl-c">// define('DISALLOW_FILE_MODS', true);</span>
+// 禁用插件和主题安装（生产环境）
+// define('DISALLOW_FILE_MODS', true);
 
-<span class="pl-c">// 强制 SSL（后台）</span>
-<span class="pl-en">define</span>(<span class="pl-s">'<span class="pl-s">FORCE_SSL_ADMIN</span>'</span>, <span class="pl-c1">true</span>);
+// 强制 SSL（后台）
+define('FORCE_SSL_ADMIN', true);
 
-<span class="pl-c">// 自动更新</span>
-<span class="pl-en">define</span>(<span class="pl-s">'<span class="pl-s">WP_AUTO_UPDATE_CORE</span>'</span>, <span class="pl-s">'<span class="pl-s">minor</span>'</span>);   <span class="pl-c">// 仅小版本更新</span>
+// 自动更新
+define('WP_AUTO_UPDATE_CORE', 'minor');   // 仅小版本更新
 
-<span class="pl-c">// 文件系统</span>
-<span class="pl-en">define</span>(<span class="pl-s">'<span class="pl-s">FS_METHOD</span>'</span>, <span class="pl-s">'<span class="pl-s">direct</span>'</span>);</pre></div>
+// 文件系统
+define('FS_METHOD', 'direct');
+</code></pre>
 <h3>13.2 文件权限</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 正确的文件权限</span>
-<span class="pl-c"><span class="pl-c">#</span> 目录：755</span>
-<span class="pl-c"><span class="pl-c">#</span> 文件：644</span>
-<span class="pl-c"><span class="pl-c">#</span> wp-config.php：600（更安全）</span>
-<span class="pl-c"><span class="pl-c">#</span> .htaccess：644</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 正确的文件权限
+# 目录：755
+# 文件：644
+# wp-config.php：600（更安全）
+# .htaccess：644
 
-find /var/www/wordpress -type d -exec chmod 755 {} <span class="pl-cce">\;</span>
-find /var/www/wordpress -type f -exec chmod 644 {} <span class="pl-cce">\;</span>
+find /var/www/wordpress -type d -exec chmod 755 {} \;
+find /var/www/wordpress -type f -exec chmod 644 {} \;
 chmod 600 /var/www/wordpress/wp-config.php
 
-<span class="pl-c"><span class="pl-c">#</span> 文件所有者</span>
-chown -R www-data:www-data /var/www/wordpress   <span class="pl-c"><span class="pl-c">#</span> Debian/Ubuntu</span>
-<span class="pl-c"><span class="pl-c">#</span> chown -R nginx:nginx /var/www/wordpress       # CentOS/Nginx</span></pre></div>
+# 文件所有者
+chown -R www-data:www-data /var/www/wordpress   # Debian/Ubuntu
+# chown -R nginx:nginx /var/www/wordpress       # CentOS/Nginx
+</code></pre>
 <h3>13.3 敏感文件保护</h3>
 <p><strong>Nginx：</strong></p>
-<div class="highlight highlight-source-nginx"><pre class="notranslate"><span class="pl-c"># 禁止访问敏感文件</span>
-<span class="pl-c1">location</span> <span class="pl-sr">~</span>* /<span class="pl-sr">\.ht </span><span class="pl-c1">{</span>
-    <span class="pl-c1">deny</span> all<span class="pl-c1">;</span>
-<span class="pl-c1">}</span>
-<span class="pl-c1">location</span> = /wp-config.php <span class="pl-c1">{</span>
-    <span class="pl-c1">deny</span> all<span class="pl-c1">;</span>
-<span class="pl-c1">}</span>
-<span class="pl-c1">location</span> = /xmlrpc.php <span class="pl-c1">{</span>
-    <span class="pl-c1">deny</span> all<span class="pl-c1">;</span>
-<span class="pl-c1">}</span>
-<span class="pl-c1">location</span> <span class="pl-sr">~</span>* /wp-content/debug<span class="pl-sr">\.log </span><span class="pl-c1">{</span>
-    <span class="pl-c1">deny</span> all<span class="pl-c1">;</span>
-<span class="pl-c1">}</span>
-<span class="pl-c1">location</span> <span class="pl-sr">~</span>* /readme<span class="pl-sr">\.html </span><span class="pl-c1">{</span>
-    <span class="pl-c1">deny</span> all<span class="pl-c1">;</span>
-<span class="pl-c1">}</span>
-<span class="pl-c1">location</span> <span class="pl-sr">~</span>* /license<span class="pl-sr">\.txt </span><span class="pl-c1">{</span>
-    <span class="pl-c1">deny</span> all<span class="pl-c1">;</span>
-<span class="pl-c1">}</span></pre></div>
+<pre lang="nginx" class="notranslate"><code class="notranslate"># 禁止访问敏感文件
+location ~* /\.ht {
+    deny all;
+}
+location = /wp-config.php {
+    deny all;
+}
+location = /xmlrpc.php {
+    deny all;
+}
+location ~* /wp-content/debug\.log {
+    deny all;
+}
+location ~* /readme\.html {
+    deny all;
+}
+location ~* /license\.txt {
+    deny all;
+}
+</code></pre>
 <p><strong>Apache（.htaccess）：</strong></p>
-<div class="highlight highlight-source-apacheconf"><pre class="notranslate"><span class="pl-c"># 保护 wp-config.php</span>
-&lt;<span class="pl-e">Files</span> <span class="pl-s">wp-config.php</span>&gt;
-    <span class="pl-k">Order</span> <span class="pl-k">Allow</span>,<span class="pl-k">Deny</span>
-    <span class="pl-k">Deny</span> <span class="pl-e">from</span> all
-&lt;/<span class="pl-e">Files</span>&gt;
+<pre lang="apache" class="notranslate"><code class="notranslate"># 保护 wp-config.php
+&lt;Files wp-config.php&gt;
+    Order Allow,Deny
+    Deny from all
+&lt;/Files&gt;
 
-<span class="pl-c"># 禁止目录浏览</span>
-<span class="pl-k">Options</span> -Indexes
+# 禁止目录浏览
+Options -Indexes
 
-<span class="pl-c"># 保护 .htaccess</span>
-&lt;<span class="pl-e">Files</span> <span class="pl-s">.htaccess</span>&gt;
-    <span class="pl-k">Order</span> <span class="pl-k">Allow</span>,<span class="pl-k">Deny</span>
-    <span class="pl-k">Deny</span> <span class="pl-e">from</span> all
-&lt;/<span class="pl-e">Files</span>&gt;
+# 保护 .htaccess
+&lt;Files .htaccess&gt;
+    Order Allow,Deny
+    Deny from all
+&lt;/Files&gt;
 
-<span class="pl-c"># 禁止 XML-RPC</span>
-&lt;<span class="pl-e">Files</span> <span class="pl-s">xmlrpc.php</span>&gt;
-    <span class="pl-k">Order</span> <span class="pl-k">Allow</span>,<span class="pl-k">Deny</span>
-    <span class="pl-k">Deny</span> <span class="pl-e">from</span> all
-&lt;/<span class="pl-e">Files</span>&gt;</pre></div>
+# 禁止 XML-RPC
+&lt;Files xmlrpc.php&gt;
+    Order Allow,Deny
+    Deny from all
+&lt;/Files&gt;
+</code></pre>
 <h3>13.4 登录安全</h3>
-<div class="highlight highlight-text-html-php"><pre class="notranslate"><span class="pl-c">// 1. 修改登录 URL（插件：WPS Hide Login）</span>
-<span class="pl-c">// 默认：/wp-admin / wp-login.php</span>
-<span class="pl-c">// 修改后：/my-secret-login</span>
+<pre lang="php" class="notranslate"><code class="notranslate">// 1. 修改登录 URL（插件：WPS Hide Login）
+// 默认：/wp-admin / wp-login.php
+// 修改后：/my-secret-login
 
-<span class="pl-c">// 2. 限制登录尝试（插件：Limit Login Attempts Reloaded）</span>
-<span class="pl-c">// 或手动添加代码</span>
+// 2. 限制登录尝试（插件：Limit Login Attempts Reloaded）
+// 或手动添加代码
 
-<span class="pl-c">// 3. 双因素认证（插件：WP 2FA / Google Authenticator）</span>
+// 3. 双因素认证（插件：WP 2FA / Google Authenticator）
 
-<span class="pl-c">// 4. 添加登录验证码</span>
-<span class="pl-k">function</span> <span class="pl-en">my_login_captcha</span>() {
-    <span class="pl-ent">?&gt;</span>
+// 4. 添加登录验证码
+function my_login_captcha() {
+    ?&gt;
     &lt;p&gt;
         &lt;label for="captcha"&gt;What is 3 + 4?&lt;/label&gt;&lt;br&gt;
         &lt;input type="text" name="captcha" id="captcha" class="input" required&gt;
     &lt;/p&gt;
-    <span class="pl-ent">&lt;?php</span>
+    &lt;?php
 }
-<span class="pl-en">add_action</span>(<span class="pl-s">'<span class="pl-s">login_form</span>'</span>, <span class="pl-s">'<span class="pl-s">my_login_captcha</span>'</span>);
+add_action('login_form', 'my_login_captcha');
 
-<span class="pl-k">function</span> <span class="pl-en">my_verify_login_captcha</span>(<span class="pl-s1"><span class="pl-c1">$</span>user</span>, <span class="pl-s1"><span class="pl-c1">$</span>password</span>) {
-    <span class="pl-s1"><span class="pl-c1">$</span>answer</span> = <span class="pl-s1"><span class="pl-c1">$</span><span class="pl-c1">_POST</span></span>[<span class="pl-s">'<span class="pl-s">captcha</span>'</span>] ?? <span class="pl-s">''</span>;
-    <span class="pl-k">if</span> (<span class="pl-s1"><span class="pl-c1">$</span>answer</span> != <span class="pl-s">'<span class="pl-s">7</span>'</span>) {
-        <span class="pl-k">return</span> <span class="pl-k">new</span> <span class="pl-v">WP_Error</span>(<span class="pl-s">'<span class="pl-s">captcha_error</span>'</span>, <span class="pl-s">'<span class="pl-s">Incorrect captcha answer.</span>'</span>);
+function my_verify_login_captcha($user, $password) {
+    $answer = $_POST['captcha'] ?? '';
+    if ($answer != '7') {
+        return new WP_Error('captcha_error', 'Incorrect captcha answer.');
     }
-    <span class="pl-k">return</span> <span class="pl-s1"><span class="pl-c1">$</span>user</span>;
+    return $user;
 }
-<span class="pl-en">add_filter</span>(<span class="pl-s">'<span class="pl-s">authenticate</span>'</span>, <span class="pl-s">'<span class="pl-s">my_verify_login_captcha</span>'</span>, <span class="pl-c1">20</span>, <span class="pl-c1">3</span>);</pre></div>
+add_filter('authenticate', 'my_verify_login_captcha', 20, 3);
+</code></pre>
 <h3>13.5 安全插件</h3>
 <pre class="notranslate"><code class="notranslate">推荐安全插件组合：
 ├── Wordfence Security       防火墙 + 恶意软件扫描
@@ -4810,16 +4831,17 @@ chown -R www-data:www-data /var/www/wordpress   <span class="pl-c"><span class="
 └── WP Activity Log          活动日志
 </code></pre>
 <h3>13.6 日常安全检查</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 1. 保持 WordPress、主题、插件最新</span>
-<span class="pl-c"><span class="pl-c">#</span> 2. 删除不使用的主题和插件</span>
-<span class="pl-c"><span class="pl-c">#</span> 3. 定期备份数据库和文件</span>
-<span class="pl-c"><span class="pl-c">#</span> 4. 使用强密码（12+ 字符）</span>
-<span class="pl-c"><span class="pl-c">#</span> 5. 限制用户权限（最小权限原则）</span>
-<span class="pl-c"><span class="pl-c">#</span> 6. 启用 HTTPS</span>
-<span class="pl-c"><span class="pl-c">#</span> 7. 禁用文件编辑器</span>
-<span class="pl-c"><span class="pl-c">#</span> 8. 定期安全扫描</span>
-<span class="pl-c"><span class="pl-c">#</span> 9. 监控登录日志</span>
-<span class="pl-c"><span class="pl-c">#</span> 10. 使用 Web 应用防火墙（WAF）</span></pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 1. 保持 WordPress、主题、插件最新
+# 2. 删除不使用的主题和插件
+# 3. 定期备份数据库和文件
+# 4. 使用强密码（12+ 字符）
+# 5. 限制用户权限（最小权限原则）
+# 6. 启用 HTTPS
+# 7. 禁用文件编辑器
+# 8. 定期安全扫描
+# 9. 监控登录日志
+# 10. 使用 Web 应用防火墙（WAF）
+</code></pre>
 <hr>
 <h2>十四、SEO 优化</h2>
 <h3>14.1 基本 SEO 设置</h3>
@@ -4903,44 +4925,46 @@ chown -R www-data:www-data /var/www/wordpress   <span class="pl-c"><span class="
     文章、面包屑、FAQ、评论等
 </code></pre>
 <h3>14.4 技术 SEO</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 1. XML Sitemap</span>
-<span class="pl-c"><span class="pl-c">#</span> Yoast SEO 自动生成：https://example.com/sitemap_index.xml</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 1. XML Sitemap
+# Yoast SEO 自动生成：https://example.com/sitemap_index.xml
 
-<span class="pl-c"><span class="pl-c">#</span> 2. robots.txt</span>
-<span class="pl-c"><span class="pl-c">#</span> https://example.com/robots.txt</span>
-User-agent: <span class="pl-k">*</span>
+# 2. robots.txt
+# https://example.com/robots.txt
+User-agent: *
 Disallow: /wp-admin/
 Disallow: /wp-includes/
 Allow: /wp-admin/admin-ajax.php
 Sitemap: https://example.com/sitemap_index.xml
 
-<span class="pl-c"><span class="pl-c">#</span> 3. 301 重定向</span>
-<span class="pl-c"><span class="pl-c">#</span> 插件：Redirection</span>
-<span class="pl-c"><span class="pl-c">#</span> 或 Nginx：</span>
-<span class="pl-c"><span class="pl-c">#</span> location /old-url/ {</span>
-<span class="pl-c"><span class="pl-c">#</span>     return 301 /new-url/;</span>
-<span class="pl-c"><span class="pl-c">#</span> }</span>
+# 3. 301 重定向
+# 插件：Redirection
+# 或 Nginx：
+# location /old-url/ {
+#     return 301 /new-url/;
+# }
 
-<span class="pl-c"><span class="pl-c">#</span> 4. 面包屑导航</span>
-<span class="pl-c"><span class="pl-c">#</span> Yoast SEO 内置支持</span>
+# 4. 面包屑导航
+# Yoast SEO 内置支持
 
-<span class="pl-c"><span class="pl-c">#</span> 5. 页面速度</span>
-<span class="pl-c"><span class="pl-c">#</span> Google PageSpeed Insights: https://pagespeed.web.dev</span>
-<span class="pl-c"><span class="pl-c">#</span> 目标：移动端 ≥ 80，桌面端 ≥ 90</span>
+# 5. 页面速度
+# Google PageSpeed Insights: https://pagespeed.web.dev
+# 目标：移动端 ≥ 80，桌面端 ≥ 90
 
-<span class="pl-c"><span class="pl-c">#</span> 6. 移动端适配</span>
-<span class="pl-c"><span class="pl-c">#</span> 响应式设计</span>
-<span class="pl-c"><span class="pl-c">#</span> Google Mobile-Friendly Test</span>
+# 6. 移动端适配
+# 响应式设计
+# Google Mobile-Friendly Test
 
-<span class="pl-c"><span class="pl-c">#</span> 7. Core Web Vitals</span>
-<span class="pl-c"><span class="pl-c">#</span> LCP（最大内容绘制）&lt; 2.5s</span>
-<span class="pl-c"><span class="pl-c">#</span> FID（首次输入延迟）&lt; 100ms</span>
-<span class="pl-c"><span class="pl-c">#</span> CLS（累积布局偏移）&lt; 0.1</span></pre></div>
+# 7. Core Web Vitals
+# LCP（最大内容绘制）&lt; 2.5s
+# FID（首次输入延迟）&lt; 100ms
+# CLS（累积布局偏移）&lt; 0.1
+</code></pre>
 <hr>
 <h2>十五、多站点管理</h2>
 <h3>15.1 开启多站点</h3>
-<div class="highlight highlight-text-html-php"><pre class="notranslate"><span class="pl-c">// wp-config.php 中添加</span>
-<span class="pl-en">define</span>(<span class="pl-s">'<span class="pl-s">WP_ALLOW_MULTISITE</span>'</span>, <span class="pl-c1">true</span>);</pre></div>
+<pre lang="php" class="notranslate"><code class="notranslate">// wp-config.php 中添加
+define('WP_ALLOW_MULTISITE', true);
+</code></pre>
 <pre class="notranslate"><code class="notranslate">后台 → 工具 → 网络安装：
 1. 选择子域名或子目录
 2. 填写网络标题和管理员邮箱
@@ -4993,344 +5017,357 @@ wp_termmeta            分类自定义字段
 wp_links               链接（旧版功能）
 </code></pre>
 <h3>16.2 常用 SQL 操作</h3>
-<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-c"><span class="pl-c">--</span> 查看所有选项</span>
-<span class="pl-k">SELECT</span> option_name, option_value <span class="pl-k">FROM</span> wp_options <span class="pl-k">WHERE</span> autoload <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>yes<span class="pl-pds">'</span></span>;
+<pre lang="sql" class="notranslate"><code class="notranslate">-- 查看所有选项
+SELECT option_name, option_value FROM wp_options WHERE autoload = 'yes';
 
-<span class="pl-c"><span class="pl-c">--</span> 修改站点 URL</span>
-<span class="pl-k">UPDATE</span> wp_options <span class="pl-k">SET</span> option_value <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>https://new-domain.com<span class="pl-pds">'</span></span> <span class="pl-k">WHERE</span> option_name <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>siteurl<span class="pl-pds">'</span></span>;
-<span class="pl-k">UPDATE</span> wp_options <span class="pl-k">SET</span> option_value <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>https://new-domain.com<span class="pl-pds">'</span></span> <span class="pl-k">WHERE</span> option_name <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>home<span class="pl-pds">'</span></span>;
+-- 修改站点 URL
+UPDATE wp_options SET option_value = 'https://new-domain.com' WHERE option_name = 'siteurl';
+UPDATE wp_options SET option_value = 'https://new-domain.com' WHERE option_name = 'home';
 
-<span class="pl-c"><span class="pl-c">--</span> 修改管理员密码</span>
-<span class="pl-k">UPDATE</span> wp_users <span class="pl-k">SET</span> user_pass <span class="pl-k">=</span> MD5(<span class="pl-s"><span class="pl-pds">'</span>newpassword<span class="pl-pds">'</span></span>) <span class="pl-k">WHERE</span> user_login <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>admin<span class="pl-pds">'</span></span>;
-<span class="pl-c"><span class="pl-c">--</span> 注意：WordPress 使用 phpass，建议通过后台修改</span>
+-- 修改管理员密码
+UPDATE wp_users SET user_pass = MD5('newpassword') WHERE user_login = 'admin';
+-- 注意：WordPress 使用 phpass，建议通过后台修改
 
-<span class="pl-c"><span class="pl-c">--</span> 禁用所有插件</span>
-<span class="pl-k">UPDATE</span> wp_options <span class="pl-k">SET</span> option_value <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>a:0:{}<span class="pl-pds">'</span></span> <span class="pl-k">WHERE</span> option_name <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>active_plugins<span class="pl-pds">'</span></span>;
+-- 禁用所有插件
+UPDATE wp_options SET option_value = 'a:0:{}' WHERE option_name = 'active_plugins';
 
-<span class="pl-c"><span class="pl-c">--</span> 修改主题</span>
-<span class="pl-k">UPDATE</span> wp_options <span class="pl-k">SET</span> option_value <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>twentytwentyfour<span class="pl-pds">'</span></span> <span class="pl-k">WHERE</span> option_name <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>template<span class="pl-pds">'</span></span>;
-<span class="pl-k">UPDATE</span> wp_options <span class="pl-k">SET</span> option_value <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>twentytwentyfour<span class="pl-pds">'</span></span> <span class="pl-k">WHERE</span> option_name <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>stylesheet<span class="pl-pds">'</span></span>;
+-- 修改主题
+UPDATE wp_options SET option_value = 'twentytwentyfour' WHERE option_name = 'template';
+UPDATE wp_options SET option_value = 'twentytwentyfour' WHERE option_name = 'stylesheet';
 
-<span class="pl-c"><span class="pl-c">--</span> 修改固定链接（/post-name/）</span>
-<span class="pl-k">UPDATE</span> wp_options <span class="pl-k">SET</span> option_value <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>/%postname%/<span class="pl-pds">'</span></span> <span class="pl-k">WHERE</span> option_name <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>permalink_structure<span class="pl-pds">'</span></span>;
+-- 修改固定链接（/post-name/）
+UPDATE wp_options SET option_value = '/%postname%/' WHERE option_name = 'permalink_structure';
 
-<span class="pl-c"><span class="pl-c">--</span> 查看文章和自定义字段</span>
-<span class="pl-k">SELECT</span> <span class="pl-c1">p</span>.<span class="pl-c1">ID</span>, <span class="pl-c1">p</span>.<span class="pl-c1">post_title</span>, <span class="pl-c1">p</span>.<span class="pl-c1">post_status</span>, <span class="pl-c1">pm</span>.<span class="pl-c1">meta_key</span>, <span class="pl-c1">pm</span>.<span class="pl-c1">meta_value</span>
-<span class="pl-k">FROM</span> wp_posts p
-<span class="pl-k">LEFT JOIN</span> wp_postmeta pm <span class="pl-k">ON</span> <span class="pl-c1">p</span>.<span class="pl-c1">ID</span> <span class="pl-k">=</span> <span class="pl-c1">pm</span>.<span class="pl-c1">post_id</span>
-<span class="pl-k">WHERE</span> <span class="pl-c1">p</span>.<span class="pl-c1">post_type</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>post<span class="pl-pds">'</span></span> <span class="pl-k">AND</span> <span class="pl-c1">p</span>.<span class="pl-c1">post_status</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>publish<span class="pl-pds">'</span></span>
-<span class="pl-k">ORDER BY</span> <span class="pl-c1">p</span>.<span class="pl-c1">post_date</span> <span class="pl-k">DESC</span>;
+-- 查看文章和自定义字段
+SELECT p.ID, p.post_title, p.post_status, pm.meta_key, pm.meta_value
+FROM wp_posts p
+LEFT JOIN wp_postmeta pm ON p.ID = pm.post_id
+WHERE p.post_type = 'post' AND p.post_status = 'publish'
+ORDER BY p.post_date DESC;
 
-<span class="pl-c"><span class="pl-c">--</span> 批量替换 URL（域名迁移）</span>
-<span class="pl-k">UPDATE</span> wp_options <span class="pl-k">SET</span> option_value <span class="pl-k">=</span> REPLACE(option_value, <span class="pl-s"><span class="pl-pds">'</span>http://old.com<span class="pl-pds">'</span></span>, <span class="pl-s"><span class="pl-pds">'</span>https://new.com<span class="pl-pds">'</span></span>) <span class="pl-k">WHERE</span> option_name <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>siteurl<span class="pl-pds">'</span></span> <span class="pl-k">OR</span> option_name <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>home<span class="pl-pds">'</span></span>;
-<span class="pl-k">UPDATE</span> wp_posts <span class="pl-k">SET</span> post_content <span class="pl-k">=</span> REPLACE(post_content, <span class="pl-s"><span class="pl-pds">'</span>http://old.com<span class="pl-pds">'</span></span>, <span class="pl-s"><span class="pl-pds">'</span>https://new.com<span class="pl-pds">'</span></span>);
-<span class="pl-k">UPDATE</span> wp_posts <span class="pl-k">SET</span> guid <span class="pl-k">=</span> REPLACE(guid, <span class="pl-s"><span class="pl-pds">'</span>http://old.com<span class="pl-pds">'</span></span>, <span class="pl-s"><span class="pl-pds">'</span>https://new.com<span class="pl-pds">'</span></span>);
-<span class="pl-k">UPDATE</span> wp_postmeta <span class="pl-k">SET</span> meta_value <span class="pl-k">=</span> REPLACE(meta_value, <span class="pl-s"><span class="pl-pds">'</span>http://old.com<span class="pl-pds">'</span></span>, <span class="pl-s"><span class="pl-pds">'</span>https://new.com<span class="pl-pds">'</span></span>);</pre></div>
+-- 批量替换 URL（域名迁移）
+UPDATE wp_options SET option_value = REPLACE(option_value, 'http://old.com', 'https://new.com') WHERE option_name = 'siteurl' OR option_name = 'home';
+UPDATE wp_posts SET post_content = REPLACE(post_content, 'http://old.com', 'https://new.com');
+UPDATE wp_posts SET guid = REPLACE(guid, 'http://old.com', 'https://new.com');
+UPDATE wp_postmeta SET meta_value = REPLACE(meta_value, 'http://old.com', 'https://new.com');
+</code></pre>
 <h3>16.3 数据库备份与恢复</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 备份</span>
-mysqldump -u root -p wordpress <span class="pl-k">&gt;</span> wordpress_backup.sql
-mysqldump -u root -p --all-databases <span class="pl-k">&gt;</span> all_backup.sql
+<pre lang="bash" class="notranslate"><code class="notranslate"># 备份
+mysqldump -u root -p wordpress &gt; wordpress_backup.sql
+mysqldump -u root -p --all-databases &gt; all_backup.sql
 
-<span class="pl-c"><span class="pl-c">#</span> 压缩备份</span>
-mysqldump -u root -p wordpress <span class="pl-k">|</span> gzip <span class="pl-k">&gt;</span> wordpress_backup.sql.gz
+# 压缩备份
+mysqldump -u root -p wordpress | gzip &gt; wordpress_backup.sql.gz
 
-<span class="pl-c"><span class="pl-c">#</span> 恢复</span>
-mysql -u root -p wordpress <span class="pl-k">&lt;</span> wordpress_backup.sql
-gunzip -c wordpress_backup.sql.gz <span class="pl-k">|</span> mysql -u root -p wordpress
+# 恢复
+mysql -u root -p wordpress &lt; wordpress_backup.sql
+gunzip -c wordpress_backup.sql.gz | mysql -u root -p wordpress
 
-<span class="pl-c"><span class="pl-c">#</span> 定时备份（crontab）</span>
-<span class="pl-c"><span class="pl-c">#</span> 0 2 * * * mysqldump -u root -p'password' wordpress | gzip &gt; /backup/wordpress_$(date +\%Y\%m\%d).sql.gz</span></pre></div>
+# 定时备份（crontab）
+# 0 2 * * * mysqldump -u root -p'password' wordpress | gzip &gt; /backup/wordpress_$(date +\%Y\%m\%d).sql.gz
+</code></pre>
 <hr>
 <h2>十七、Docker 部署</h2>
 <h3>17.1 Docker Compose 配置</h3>
-<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> docker-compose.yml</span>
-<span class="pl-ent">version</span>: <span class="pl-s"><span class="pl-pds">'</span>3.8<span class="pl-pds">'</span></span>
+<pre lang="yaml" class="notranslate"><code class="notranslate"># docker-compose.yml
+version: '3.8'
 
-<span class="pl-ent">services</span>:
-  <span class="pl-ent">wordpress</span>:
-    <span class="pl-ent">image</span>: <span class="pl-s">wordpress:latest</span>
-    <span class="pl-ent">container_name</span>: <span class="pl-s">wordpress</span>
-    <span class="pl-ent">restart</span>: <span class="pl-s">always</span>
-    <span class="pl-ent">ports</span>:
-      - <span class="pl-s"><span class="pl-pds">"</span>8080:80<span class="pl-pds">"</span></span>
-    <span class="pl-ent">environment</span>:
-      <span class="pl-ent">WORDPRESS_DB_HOST</span>: <span class="pl-s">db</span>
-      <span class="pl-ent">WORDPRESS_DB_USER</span>: <span class="pl-s">wpuser</span>
-      <span class="pl-ent">WORDPRESS_DB_PASSWORD</span>: <span class="pl-s">YourStrongPassword123!</span>
-      <span class="pl-ent">WORDPRESS_DB_NAME</span>: <span class="pl-s">wordpress</span>
-      <span class="pl-ent">WORDPRESS_TABLE_PREFIX</span>: <span class="pl-s">wp_</span>
-      <span class="pl-ent">WORDPRESS_DEBUG</span>: <span class="pl-s"><span class="pl-pds">"</span>false<span class="pl-pds">"</span></span>
-    <span class="pl-ent">volumes</span>:
-      - <span class="pl-s">wordpress_data:/var/www/html</span>
-      - <span class="pl-s">./uploads.ini:/usr/local/etc/php/conf.d/uploads.ini</span>
-    <span class="pl-ent">depends_on</span>:
-      - <span class="pl-s">db</span>
+services:
+  wordpress:
+    image: wordpress:latest
+    container_name: wordpress
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wpuser
+      WORDPRESS_DB_PASSWORD: YourStrongPassword123!
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_TABLE_PREFIX: wp_
+      WORDPRESS_DEBUG: "false"
+    volumes:
+      - wordpress_data:/var/www/html
+      - ./uploads.ini:/usr/local/etc/php/conf.d/uploads.ini
+    depends_on:
+      - db
 
-  <span class="pl-ent">db</span>:
-    <span class="pl-ent">image</span>: <span class="pl-s">mysql:8.0</span>
-    <span class="pl-ent">container_name</span>: <span class="pl-s">wordpress-db</span>
-    <span class="pl-ent">restart</span>: <span class="pl-s">always</span>
-    <span class="pl-ent">environment</span>:
-      <span class="pl-ent">MYSQL_DATABASE</span>: <span class="pl-s">wordpress</span>
-      <span class="pl-ent">MYSQL_USER</span>: <span class="pl-s">wpuser</span>
-      <span class="pl-ent">MYSQL_PASSWORD</span>: <span class="pl-s">YourStrongPassword123!</span>
-      <span class="pl-ent">MYSQL_ROOT_PASSWORD</span>: <span class="pl-s">RootPassword123!</span>
-    <span class="pl-ent">volumes</span>:
-      - <span class="pl-s">db_data:/var/lib/mysql</span>
-    <span class="pl-ent">command</span>: <span class="pl-s">--default-authentication-plugin=mysql_native_password</span>
+  db:
+    image: mysql:8.0
+    container_name: wordpress-db
+    restart: always
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wpuser
+      MYSQL_PASSWORD: YourStrongPassword123!
+      MYSQL_ROOT_PASSWORD: RootPassword123!
+    volumes:
+      - db_data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password
 
-  <span class="pl-ent">phpmyadmin</span>:
-    <span class="pl-ent">image</span>: <span class="pl-s">phpmyadmin/phpmyadmin</span>
-    <span class="pl-ent">container_name</span>: <span class="pl-s">phpmyadmin</span>
-    <span class="pl-ent">restart</span>: <span class="pl-s">always</span>
-    <span class="pl-ent">ports</span>:
-      - <span class="pl-s"><span class="pl-pds">"</span>8081:80<span class="pl-pds">"</span></span>
-    <span class="pl-ent">environment</span>:
-      <span class="pl-ent">PMA_HOST</span>: <span class="pl-s">db</span>
-      <span class="pl-ent">PMA_PORT</span>: <span class="pl-c1">3306</span>
-    <span class="pl-ent">depends_on</span>:
-      - <span class="pl-s">db</span>
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin
+    restart: always
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    depends_on:
+      - db
 
-  <span class="pl-ent">redis</span>:
-    <span class="pl-ent">image</span>: <span class="pl-s">redis:7-alpine</span>
-    <span class="pl-ent">container_name</span>: <span class="pl-s">wordpress-redis</span>
-    <span class="pl-ent">restart</span>: <span class="pl-s">always</span>
-    <span class="pl-ent">volumes</span>:
-      - <span class="pl-s">redis_data:/data</span>
+  redis:
+    image: redis:7-alpine
+    container_name: wordpress-redis
+    restart: always
+    volumes:
+      - redis_data:/data
 
-<span class="pl-ent">volumes</span>:
-  <span class="pl-ent">wordpress_data</span>:
-  <span class="pl-ent">db_data</span>:
-  <span class="pl-ent">redis_data</span>:</pre></div>
+volumes:
+  wordpress_data:
+  db_data:
+  redis_data:
+</code></pre>
 <p><strong>PHP 上传配置（uploads.ini）：</strong></p>
-<div class="highlight highlight-source-ini"><pre class="notranslate"><span class="pl-k">upload_max_filesize</span> = 64M
-<span class="pl-k">post_max_size</span> = 64M
-<span class="pl-k">memory_limit</span> = 256M
-<span class="pl-k">max_execution_time</span> = 300</pre></div>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 启动</span>
+<pre lang="ini" class="notranslate"><code class="notranslate">upload_max_filesize = 64M
+post_max_size = 64M
+memory_limit = 256M
+max_execution_time = 300
+</code></pre>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 启动
 docker compose up -d
 
-<span class="pl-c"><span class="pl-c">#</span> 查看状态</span>
+# 查看状态
 docker compose ps
 
-<span class="pl-c"><span class="pl-c">#</span> 查看日志</span>
+# 查看日志
 docker compose logs -f wordpress
 
-<span class="pl-c"><span class="pl-c">#</span> 进入容器</span>
-docker <span class="pl-c1">exec</span> -it wordpress bash
+# 进入容器
+docker exec -it wordpress bash
 
-<span class="pl-c"><span class="pl-c">#</span> 停止</span>
+# 停止
 docker compose down
 
-<span class="pl-c"><span class="pl-c">#</span> 停止并删除数据卷</span>
-docker compose down -v</pre></div>
+# 停止并删除数据卷
+docker compose down -v
+</code></pre>
 <h3>17.2 Nginx + Docker（反向代理）</h3>
-<div class="highlight highlight-source-nginx"><pre class="notranslate"><span class="pl-c1">server</span> <span class="pl-c1">{</span>
-    <span class="pl-c1">listen</span> <span class="pl-c1">80</span><span class="pl-c1">;</span>
-    <span class="pl-c1">server_name</span> example.com<span class="pl-c1">;</span>
+<pre lang="nginx" class="notranslate"><code class="notranslate">server {
+    listen 80;
+    server_name example.com;
 
-    <span class="pl-c1">location</span> / <span class="pl-c1">{</span>
-        <span class="pl-c1">proxy_pass</span> <span class="pl-c1">http</span>://<span class="pl-c1">127.0.0.1:8080</span><span class="pl-c1">;</span>
-        <span class="pl-c1">proxy_set_header</span> Host <span class="pl-v">$host</span><span class="pl-c1">;</span>
-        <span class="pl-c1">proxy_set_header</span> X-Real-IP <span class="pl-v">$remote_addr</span><span class="pl-c1">;</span>
-        <span class="pl-c1">proxy_set_header</span> X-Forwarded-For <span class="pl-v">$proxy_add_x_forwarded_for</span><span class="pl-c1">;</span>
-        <span class="pl-c1">proxy_set_header</span> X-Forwarded-Proto <span class="pl-v">$scheme</span><span class="pl-c1">;</span>
-        <span class="pl-c1">proxy_read_timeout</span> <span class="pl-c1">300</span><span class="pl-c1">;</span>
-    <span class="pl-c1">}</span>
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 300;
+    }
 
-    <span class="pl-c1">client_max_body_size</span> <span class="pl-c1">64M</span><span class="pl-c1">;</span>
-<span class="pl-c1">}</span></pre></div>
+    client_max_body_size 64M;
+}
+</code></pre>
 <hr>
 <h2>十八、常用 WP-CLI 命令</h2>
 <h3>18.1 安装 WP-CLI</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 下载</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 下载
 curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
 
-<span class="pl-c"><span class="pl-c">#</span> 移动到 PATH</span>
+# 移动到 PATH
 chmod +x wp-cli.phar
 sudo mv wp-cli.phar /usr/local/bin/wp
 
-<span class="pl-c"><span class="pl-c">#</span> 验证</span>
-wp --info</pre></div>
+# 验证
+wp --info
+</code></pre>
 <h3>18.2 核心命令</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> WordPress 核心</span>
-wp core download                          <span class="pl-c"><span class="pl-c">#</span> 下载 WordPress</span>
-wp core install                           <span class="pl-c"><span class="pl-c">#</span> 安装 WordPress</span>
-wp core update                            <span class="pl-c"><span class="pl-c">#</span> 更新 WordPress</span>
-wp core version                           <span class="pl-c"><span class="pl-c">#</span> 查看版本</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># WordPress 核心
+wp core download                          # 下载 WordPress
+wp core install                           # 安装 WordPress
+wp core update                            # 更新 WordPress
+wp core version                           # 查看版本
 
-<span class="pl-c"><span class="pl-c">#</span> 安装 WordPress</span>
-wp core install --url=<span class="pl-s"><span class="pl-pds">"</span>https://example.com<span class="pl-pds">"</span></span> \
-    --title=<span class="pl-s"><span class="pl-pds">"</span>My Site<span class="pl-pds">"</span></span> \
-    --admin_user=<span class="pl-s"><span class="pl-pds">"</span>admin<span class="pl-pds">"</span></span> \
-    --admin_password=<span class="pl-s"><span class="pl-pds">"</span>StrongPass123!<span class="pl-pds">"</span></span> \
-    --admin_email=<span class="pl-s"><span class="pl-pds">"</span>admin@example.com<span class="pl-pds">"</span></span> \
-    --locale=<span class="pl-s"><span class="pl-pds">"</span>zh_CN<span class="pl-pds">"</span></span> \
+# 安装 WordPress
+wp core install --url="https://example.com" \
+    --title="My Site" \
+    --admin_user="admin" \
+    --admin_password="StrongPass123!" \
+    --admin_email="admin@example.com" \
+    --locale="zh_CN" \
     --skip-email
 
-<span class="pl-c"><span class="pl-c">#</span> 数据库</span>
-wp db create                              <span class="pl-c"><span class="pl-c">#</span> 创建数据库</span>
-wp db <span class="pl-k">export</span> backup.sql                   <span class="pl-c"><span class="pl-c">#</span> 导出数据库</span>
-wp db import backup.sql                   <span class="pl-c"><span class="pl-c">#</span> 导入数据库</span>
-wp db optimize                            <span class="pl-c"><span class="pl-c">#</span> 优化数据库</span>
-wp db repair                              <span class="pl-c"><span class="pl-c">#</span> 修复数据库</span>
-wp search-replace <span class="pl-s"><span class="pl-pds">'</span>old.com<span class="pl-pds">'</span></span> <span class="pl-s"><span class="pl-pds">'</span>new.com<span class="pl-pds">'</span></span>     <span class="pl-c"><span class="pl-c">#</span> 批量替换</span>
+# 数据库
+wp db create                              # 创建数据库
+wp db export backup.sql                   # 导出数据库
+wp db import backup.sql                   # 导入数据库
+wp db optimize                            # 优化数据库
+wp db repair                              # 修复数据库
+wp search-replace 'old.com' 'new.com'     # 批量替换
 
-<span class="pl-c"><span class="pl-c">#</span> 文章</span>
-wp post list                              <span class="pl-c"><span class="pl-c">#</span> 列出文章</span>
-wp post create --post_title=<span class="pl-s"><span class="pl-pds">"</span>Hello<span class="pl-pds">"</span></span> --post_content=<span class="pl-s"><span class="pl-pds">"</span>World<span class="pl-pds">"</span></span> --post_status=publish
-wp post update 1 --post_title=<span class="pl-s"><span class="pl-pds">"</span>New Title<span class="pl-pds">"</span></span>
+# 文章
+wp post list                              # 列出文章
+wp post create --post_title="Hello" --post_content="World" --post_status=publish
+wp post update 1 --post_title="New Title"
 wp post delete 1 --force
-wp post generate --count=10               <span class="pl-c"><span class="pl-c">#</span> 生成测试文章</span>
+wp post generate --count=10               # 生成测试文章
 
-<span class="pl-c"><span class="pl-c">#</span> 页面</span>
+# 页面
 wp post list --post_type=page
 
-<span class="pl-c"><span class="pl-c">#</span> 用户</span>
-wp user list                              <span class="pl-c"><span class="pl-c">#</span> 列出用户</span>
-wp user create username email@example.com --role=author --user_pass=<span class="pl-s"><span class="pl-pds">"</span>password<span class="pl-pds">"</span></span>
-wp user update 1 --user_pass=<span class="pl-s"><span class="pl-pds">"</span>newpassword<span class="pl-pds">"</span></span>
+# 用户
+wp user list                              # 列出用户
+wp user create username email@example.com --role=author --user_pass="password"
+wp user update 1 --user_pass="newpassword"
 wp user delete 2 --reassign=1
-wp user generate --count=5                <span class="pl-c"><span class="pl-c">#</span> 生成测试用户</span>
+wp user generate --count=5                # 生成测试用户
 
-<span class="pl-c"><span class="pl-c">#</span> 主题</span>
-wp theme list                             <span class="pl-c"><span class="pl-c">#</span> 列出主题</span>
-wp theme install theme-name --activate    <span class="pl-c"><span class="pl-c">#</span> 安装并激活</span>
-wp theme activate theme-name              <span class="pl-c"><span class="pl-c">#</span> 激活</span>
-wp theme delete theme-name                <span class="pl-c"><span class="pl-c">#</span> 删除</span>
+# 主题
+wp theme list                             # 列出主题
+wp theme install theme-name --activate    # 安装并激活
+wp theme activate theme-name              # 激活
+wp theme delete theme-name                # 删除
 
-<span class="pl-c"><span class="pl-c">#</span> 插件</span>
-wp plugin list                            <span class="pl-c"><span class="pl-c">#</span> 列出插件</span>
-wp plugin install plugin-name --activate  <span class="pl-c"><span class="pl-c">#</span> 安装并激活</span>
-wp plugin activate plugin-name            <span class="pl-c"><span class="pl-c">#</span> 激活</span>
-wp plugin deactivate plugin-name          <span class="pl-c"><span class="pl-c">#</span> 停用</span>
-wp plugin deactivate --all                <span class="pl-c"><span class="pl-c">#</span> 停用所有</span>
-wp plugin delete plugin-name              <span class="pl-c"><span class="pl-c">#</span> 删除</span>
-wp plugin update --all                    <span class="pl-c"><span class="pl-c">#</span> 更新所有插件</span>
+# 插件
+wp plugin list                            # 列出插件
+wp plugin install plugin-name --activate  # 安装并激活
+wp plugin activate plugin-name            # 激活
+wp plugin deactivate plugin-name          # 停用
+wp plugin deactivate --all                # 停用所有
+wp plugin delete plugin-name              # 删除
+wp plugin update --all                    # 更新所有插件
 
-<span class="pl-c"><span class="pl-c">#</span> 选项（设置）</span>
-wp option get siteurl                     <span class="pl-c"><span class="pl-c">#</span> 获取站点 URL</span>
-wp option update blogname <span class="pl-s"><span class="pl-pds">"</span>New Title<span class="pl-pds">"</span></span>     <span class="pl-c"><span class="pl-c">#</span> 修改站点标题</span>
-wp option list                            <span class="pl-c"><span class="pl-c">#</span> 列出所有选项</span>
+# 选项（设置）
+wp option get siteurl                     # 获取站点 URL
+wp option update blogname "New Title"     # 修改站点标题
+wp option list                            # 列出所有选项
 
-<span class="pl-c"><span class="pl-c">#</span> 分类/标签</span>
-wp term list category                     <span class="pl-c"><span class="pl-c">#</span> 列出分类</span>
-wp term create category <span class="pl-s"><span class="pl-pds">"</span>News<span class="pl-pds">"</span></span>            <span class="pl-c"><span class="pl-c">#</span> 创建分类</span>
+# 分类/标签
+wp term list category                     # 列出分类
+wp term create category "News"            # 创建分类
 
-<span class="pl-c"><span class="pl-c">#</span> 媒体</span>
-wp media import image.jpg                 <span class="pl-c"><span class="pl-c">#</span> 导入图片</span>
+# 媒体
+wp media import image.jpg                 # 导入图片
 
-<span class="pl-c"><span class="pl-c">#</span> 转储缓存</span>
-wp cache flush                            <span class="pl-c"><span class="pl-c">#</span> 清除缓存</span>
-wp rewrite flush                          <span class="pl-c"><span class="pl-c">#</span> 刷新固定链接</span>
+# 转储缓存
+wp cache flush                            # 清除缓存
+wp rewrite flush                          # 刷新固定链接
 
-<span class="pl-c"><span class="pl-c">#</span> 评估</span>
-wp <span class="pl-c1">eval</span> <span class="pl-s"><span class="pl-pds">'</span>echo get_bloginfo("name");<span class="pl-pds">'</span></span>      <span class="pl-c"><span class="pl-c">#</span> 执行 PHP 代码</span>
-wp shell                                  <span class="pl-c"><span class="pl-c">#</span> 交互式 PHP Shell</span>
+# 评估
+wp eval 'echo get_bloginfo("name");'      # 执行 PHP 代码
+wp shell                                  # 交互式 PHP Shell
 
-<span class="pl-c"><span class="pl-c">#</span> 检查</span>
-wp doctor check                           <span class="pl-c"><span class="pl-c">#</span> 站点健康检查</span>
-wp healthcheck                            <span class="pl-c"><span class="pl-c">#</span> 健康检查</span></pre></div>
+# 检查
+wp doctor check                           # 站点健康检查
+wp healthcheck                            # 健康检查
+</code></pre>
 <hr>
 <h2>十九、故障排查</h2>
 <h3>19.1 白屏（White Screen of Death）</h3>
-<div class="highlight highlight-text-html-php"><pre class="notranslate"><span class="pl-c">// 1. 开启调试模式</span>
-<span class="pl-c">// wp-config.php</span>
-<span class="pl-en">define</span>(<span class="pl-s">'<span class="pl-s">WP_DEBUG</span>'</span>, <span class="pl-c1">true</span>);
-<span class="pl-en">define</span>(<span class="pl-s">'<span class="pl-s">WP_DEBUG_LOG</span>'</span>, <span class="pl-c1">true</span>);
-<span class="pl-en">define</span>(<span class="pl-s">'<span class="pl-s">WP_DEBUG_DISPLAY</span>'</span>, <span class="pl-c1">false</span>);
+<pre lang="php" class="notranslate"><code class="notranslate">// 1. 开启调试模式
+// wp-config.php
+define('WP_DEBUG', true);
+define('WP_DEBUG_LOG', true);
+define('WP_DEBUG_DISPLAY', false);
 
-<span class="pl-c">// 查看日志</span>
+// 查看日志
 tail -f /var/www/wordpress/wp-content/debug.log
 
-<span class="pl-c">// 2. 禁用所有插件（通过数据库）</span>
-mysql -u root -p wordpress -e <span class="pl-s">"<span class="pl-s">UPDATE wp_options SET option_value='a:0:{}' WHERE option_name='active_plugins';</span>"</span>
+// 2. 禁用所有插件（通过数据库）
+mysql -u root -p wordpress -e "UPDATE wp_options SET option_value='a:0:{}' WHERE option_name='active_plugins';"
 
-<span class="pl-c">// 3. 切换默认主题（通过数据库）</span>
-mysql -u root -p wordpress -e <span class="pl-s">"<span class="pl-s">UPDATE wp_options SET option_value='twentytwentyfour' WHERE option_name='template';</span>"</span>
-mysql -u root -p wordpress -e <span class="pl-s">"<span class="pl-s">UPDATE wp_options SET option_value='twentytwentyfour' WHERE option_name='stylesheet';</span>"</span>
+// 3. 切换默认主题（通过数据库）
+mysql -u root -p wordpress -e "UPDATE wp_options SET option_value='twentytwentyfour' WHERE option_name='template';"
+mysql -u root -p wordpress -e "UPDATE wp_options SET option_value='twentytwentyfour' WHERE option_name='stylesheet';"
 
-<span class="pl-c">// 4. 检查 PHP 内存限制</span>
-<span class="pl-c">// php.ini 或 wp-config.php</span>
-<span class="pl-en">define</span>(<span class="pl-s">'<span class="pl-s">WP_MEMORY_LIMIT</span>'</span>, <span class="pl-s">'<span class="pl-s">256M</span>'</span>);
+// 4. 检查 PHP 内存限制
+// php.ini 或 wp-config.php
+define('WP_MEMORY_LIMIT', '256M');
 
-<span class="pl-c">// 5. 重新上传 WordPress 核心文件</span>
-wp core download --force</pre></div>
+// 5. 重新上传 WordPress 核心文件
+wp core download --force
+</code></pre>
 <h3>19.2 500 Internal Server Error</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 1. 检查错误日志</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 1. 检查错误日志
 tail -f /var/log/nginx/error.log
 tail -f /var/log/apache2/error.log
 
-<span class="pl-c"><span class="pl-c">#</span> 2. 检查 .htaccess（Apache）</span>
-<span class="pl-c"><span class="pl-c">#</span> 备份后删除 .htaccess，看是否恢复</span>
+# 2. 检查 .htaccess（Apache）
+# 备份后删除 .htaccess，看是否恢复
 mv .htaccess .htaccess.bak
 
-<span class="pl-c"><span class="pl-c">#</span> 3. 检查 PHP 版本兼容性</span>
+# 3. 检查 PHP 版本兼容性
 php -v
 
-<span class="pl-c"><span class="pl-c">#</span> 4. 检查文件权限</span>
-find /var/www/wordpress -type d -exec chmod 755 {} <span class="pl-cce">\;</span>
-find /var/www/wordpress -type f -exec chmod 644 {} <span class="pl-cce">\;</span>
+# 4. 检查文件权限
+find /var/www/wordpress -type d -exec chmod 755 {} \;
+find /var/www/wordpress -type f -exec chmod 644 {} \;
 
-<span class="pl-c"><span class="pl-c">#</span> 5. 增加 PHP 内存和执行时间</span>
-<span class="pl-c"><span class="pl-c">#</span> php.ini:</span>
-<span class="pl-c"><span class="pl-c">#</span> memory_limit = 256M</span>
-<span class="pl-c"><span class="pl-c">#</span> max_execution_time = 300</span></pre></div>
+# 5. 增加 PHP 内存和执行时间
+# php.ini:
+# memory_limit = 256M
+# max_execution_time = 300
+</code></pre>
 <h3>19.3 数据库连接错误</h3>
-<div class="highlight highlight-text-html-php"><pre class="notranslate"><span class="pl-c">// "建立数据库连接时出错"</span>
+<pre lang="php" class="notranslate"><code class="notranslate">// "建立数据库连接时出错"
 
-<span class="pl-c">// 1. 检查 wp-config.php 中的数据库信息</span>
-<span class="pl-en">define</span>(<span class="pl-s">'<span class="pl-s">DB_NAME</span>'</span>, <span class="pl-s">'<span class="pl-s">wordpress</span>'</span>);
-<span class="pl-en">define</span>(<span class="pl-s">'<span class="pl-s">DB_USER</span>'</span>, <span class="pl-s">'<span class="pl-s">wpuser</span>'</span>);
-<span class="pl-en">define</span>(<span class="pl-s">'<span class="pl-s">DB_PASSWORD</span>'</span>, <span class="pl-s">'<span class="pl-s">password</span>'</span>);
-<span class="pl-en">define</span>(<span class="pl-s">'<span class="pl-s">DB_HOST</span>'</span>, <span class="pl-s">'<span class="pl-s">localhost</span>'</span>);
+// 1. 检查 wp-config.php 中的数据库信息
+define('DB_NAME', 'wordpress');
+define('DB_USER', 'wpuser');
+define('DB_PASSWORD', 'password');
+define('DB_HOST', 'localhost');
 
-<span class="pl-c">// 2. 检查 MySQL 服务</span>
+// 2. 检查 MySQL 服务
 sudo systemctl status mysql
 sudo systemctl restart mysql
 
-<span class="pl-c">// 3. 检查数据库用户权限</span>
-mysql -u root -p -e <span class="pl-s">"<span class="pl-s">SHOW GRANTS FOR 'wpuser'@'localhost';</span>"</span>
+// 3. 检查数据库用户权限
+mysql -u root -p -e "SHOW GRANTS FOR 'wpuser'@'localhost';"
 
-<span class="pl-c">// 4. 测试数据库连接</span>
-mysql -u wpuser -p'password' wordpress -e <span class="pl-s">"<span class="pl-s">SELECT 1;</span>"</span></pre></div>
+// 4. 测试数据库连接
+mysql -u wpuser -p'password' wordpress -e "SELECT 1;"
+</code></pre>
 <h3>19.4 固定链接不工作（404 错误）</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Apache</span>
-<span class="pl-c"><span class="pl-c">#</span> 确保 mod_rewrite 已启用</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># Apache
+# 确保 mod_rewrite 已启用
 sudo a2enmod rewrite
 sudo systemctl restart apache2
 
-<span class="pl-c"><span class="pl-c">#</span> 确保 AllowOverride All</span>
-<span class="pl-c"><span class="pl-c">#</span> &lt;Directory /var/www/wordpress&gt;</span>
-<span class="pl-c"><span class="pl-c">#</span>     AllowOverride All</span>
-<span class="pl-c"><span class="pl-c">#</span> &lt;/Directory&gt;</span>
+# 确保 AllowOverride All
+# &lt;Directory /var/www/wordpress&gt;
+#     AllowOverride All
+# &lt;/Directory&gt;
 
-<span class="pl-c"><span class="pl-c">#</span> Nginx</span>
-<span class="pl-c"><span class="pl-c">#</span> 确保配置中有：</span>
-<span class="pl-c"><span class="pl-c">#</span> location / {</span>
-<span class="pl-c"><span class="pl-c">#</span>     try_files $uri $uri/ /index.php?$args;</span>
-<span class="pl-c"><span class="pl-c">#</span> }</span>
+# Nginx
+# 确保配置中有：
+# location / {
+#     try_files $uri $uri/ /index.php?$args;
+# }
 
-<span class="pl-c"><span class="pl-c">#</span> 重新保存固定链接</span>
-<span class="pl-c"><span class="pl-c">#</span> 后台 → 设置 → 固定链接 → 直接点击"保存更改"</span>
+# 重新保存固定链接
+# 后台 → 设置 → 固定链接 → 直接点击"保存更改"
 
-<span class="pl-c"><span class="pl-c">#</span> WP-CLI</span>
-wp rewrite flush</pre></div>
+# WP-CLI
+wp rewrite flush
+</code></pre>
 <h3>19.5 上传文件失败</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 1. 检查 PHP 上传限制</span>
-<span class="pl-c"><span class="pl-c">#</span> php.ini:</span>
-<span class="pl-c"><span class="pl-c">#</span> upload_max_filesize = 64M</span>
-<span class="pl-c"><span class="pl-c">#</span> post_max_size = 64M</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 1. 检查 PHP 上传限制
+# php.ini:
+# upload_max_filesize = 64M
+# post_max_size = 64M
 
-<span class="pl-c"><span class="pl-c">#</span> 2. 检查目录权限</span>
+# 2. 检查目录权限
 chmod -R 755 /var/www/wordpress/wp-content/uploads
 chown -R www-data:www-data /var/www/wordpress/wp-content/uploads
 
-<span class="pl-c"><span class="pl-c">#</span> 3. 检查磁盘空间</span>
+# 3. 检查磁盘空间
 df -h
 
-<span class="pl-c"><span class="pl-c">#</span> 4. 检查 SELinux（CentOS）</span>
-sudo chcon -R -t httpd_sys_rw_content_t /var/www/wordpress/wp-content/uploads/</pre></div>
+# 4. 检查 SELinux（CentOS）
+sudo chcon -R -t httpd_sys_rw_content_t /var/www/wordpress/wp-content/uploads/
+</code></pre>
 <h3>19.6 网站速度慢</h3>
 <pre class="notranslate"><code class="notranslate">排查步骤：
 1. 测试页面速度（PageSpeed Insights / GTmetrix）
@@ -5404,358 +5441,361 @@ sudo chcon -R -t httpd_sys_rw_content_t /var/www/wordpress/wp-content/uploads/</
 <hr>
 <h2>二十、完整实战示例</h2>
 <h3>20.1 一键部署脚本</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
-<span class="pl-c"><span class="pl-c">#</span> deploy_wordpress.sh</span>
-<span class="pl-c1">set</span> -e
+<pre lang="bash" class="notranslate"><code class="notranslate">#!/bin/bash
+# deploy_wordpress.sh
+set -e
 
-DOMAIN=<span class="pl-s"><span class="pl-pds">"</span>example.com<span class="pl-pds">"</span></span>
-DB_NAME=<span class="pl-s"><span class="pl-pds">"</span>wordpress<span class="pl-pds">"</span></span>
-DB_USER=<span class="pl-s"><span class="pl-pds">"</span>wpuser<span class="pl-pds">"</span></span>
-DB_PASS=<span class="pl-s"><span class="pl-pds">$(</span>openssl rand -base64 24<span class="pl-pds">)</span></span>
-WP_DIR=<span class="pl-s"><span class="pl-pds">"</span>/var/www/wordpress<span class="pl-pds">"</span></span>
-ADMIN_USER=<span class="pl-s"><span class="pl-pds">"</span>admin<span class="pl-pds">"</span></span>
-ADMIN_PASS=<span class="pl-s"><span class="pl-pds">$(</span>openssl rand -base64 16<span class="pl-pds">)</span></span>
-ADMIN_EMAIL=<span class="pl-s"><span class="pl-pds">"</span>admin@example.com<span class="pl-pds">"</span></span>
+DOMAIN="example.com"
+DB_NAME="wordpress"
+DB_USER="wpuser"
+DB_PASS=$(openssl rand -base64 24)
+WP_DIR="/var/www/wordpress"
+ADMIN_USER="admin"
+ADMIN_PASS=$(openssl rand -base64 16)
+ADMIN_EMAIL="admin@example.com"
 
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>=== WordPress 一键部署 ===<span class="pl-pds">"</span></span>
+echo "=== WordPress 一键部署 ==="
 
-<span class="pl-c"><span class="pl-c">#</span> 1. 安装 LAMP/LNMP</span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[1/7] 安装环境...<span class="pl-pds">"</span></span>
-apt update <span class="pl-k">&amp;&amp;</span> apt install -y nginx php-fpm php-mysql php-curl php-gd php-mbstring php-xml php-zip php-intl mysql-server certbot python3-certbot-nginx
+# 1. 安装 LAMP/LNMP
+echo "[1/7] 安装环境..."
+apt update &amp;&amp; apt install -y nginx php-fpm php-mysql php-curl php-gd php-mbstring php-xml php-zip php-intl mysql-server certbot python3-certbot-nginx
 
-<span class="pl-c"><span class="pl-c">#</span> 2. 创建数据库</span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[2/7] 创建数据库...<span class="pl-pds">"</span></span>
-mysql -u root -p -e <span class="pl-s"><span class="pl-pds">"</span></span>
-<span class="pl-s">CREATE DATABASE IF NOT EXISTS <span class="pl-smi">$DB_NAME</span> DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;</span>
-<span class="pl-s">CREATE USER IF NOT EXISTS '<span class="pl-smi">$DB_USER</span>'@'localhost' IDENTIFIED BY '<span class="pl-smi">$DB_PASS</span>';</span>
-<span class="pl-s">GRANT ALL PRIVILEGES ON <span class="pl-smi">$DB_NAME</span>.* TO '<span class="pl-smi">$DB_USER</span>'@'localhost';</span>
-<span class="pl-s">FLUSH PRIVILEGES;</span>
-<span class="pl-s"><span class="pl-pds">"</span></span>
+# 2. 创建数据库
+echo "[2/7] 创建数据库..."
+mysql -u root -p -e "
+CREATE DATABASE IF NOT EXISTS $DB_NAME DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER IF NOT EXISTS '$DB_USER'@'localhost' IDENTIFIED BY '$DB_PASS';
+GRANT ALL PRIVILEGES ON $DB_NAME.* TO '$DB_USER'@'localhost';
+FLUSH PRIVILEGES;
+"
 
-<span class="pl-c"><span class="pl-c">#</span> 3. 下载 WordPress</span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[3/7] 下载 WordPress...<span class="pl-pds">"</span></span>
-<span class="pl-c1">cd</span> /var/www
+# 3. 下载 WordPress
+echo "[3/7] 下载 WordPress..."
+cd /var/www
 wget -q https://wordpress.org/latest.tar.gz
 tar -xzf latest.tar.gz
-chown -R www-data:www-data <span class="pl-smi">$WP_DIR</span>
+chown -R www-data:www-data $WP_DIR
 
-<span class="pl-c"><span class="pl-c">#</span> 4. 配置 wp-config.php</span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[4/7] 配置 WordPress...<span class="pl-pds">"</span></span>
-<span class="pl-c1">cd</span> <span class="pl-smi">$WP_DIR</span>
+# 4. 配置 wp-config.php
+echo "[4/7] 配置 WordPress..."
+cd $WP_DIR
 cp wp-config-sample.php wp-config.php
 
-<span class="pl-c"><span class="pl-c">#</span> 生成密钥</span>
-SALTS=<span class="pl-s"><span class="pl-pds">$(</span>curl -s https://api.wordpress.org/secret-key/1.1/salt/<span class="pl-pds">)</span></span>
+# 生成密钥
+SALTS=$(curl -s https://api.wordpress.org/secret-key/1.1/salt/)
 
-cat <span class="pl-k">&gt;</span> wp-config.php <span class="pl-s"><span class="pl-k">&lt;&lt;</span> <span class="pl-k">EOF</span></span>
-<span class="pl-s">&lt;?php</span>
-<span class="pl-s">define('DB_NAME', '<span class="pl-smi">$DB_NAME</span>');</span>
-<span class="pl-s">define('DB_USER', '<span class="pl-smi">$DB_USER</span>');</span>
-<span class="pl-s">define('DB_PASSWORD', '<span class="pl-smi">$DB_PASS</span>');</span>
-<span class="pl-s">define('DB_HOST', 'localhost');</span>
-<span class="pl-s">define('DB_CHARSET', 'utf8mb4');</span>
-<span class="pl-s">define('DB_COLLATE', 'utf8mb4_unicode_ci');</span>
-<span class="pl-s"></span>
-<span class="pl-s"><span class="pl-smi">$SALTS</span></span>
-<span class="pl-s"></span>
-<span class="pl-s"><span class="pl-cce">\$</span>table_prefix = 'wp_';</span>
-<span class="pl-s">define('WP_DEBUG', false);</span>
-<span class="pl-s">define('WP_MEMORY_LIMIT', '256M');</span>
-<span class="pl-s">define('DISALLOW_FILE_EDIT', true);</span>
-<span class="pl-s">define('WP_AUTO_UPDATE_CORE', 'minor');</span>
-<span class="pl-s">define('FS_METHOD', 'direct');</span>
-<span class="pl-s"></span>
-<span class="pl-s">if ( ! defined( 'ABSPATH' ) ) {</span>
-<span class="pl-s">    define( 'ABSPATH', __DIR__ . '/' );</span>
-<span class="pl-s">}</span>
-<span class="pl-s">require_once ABSPATH . 'wp-settings.php';</span>
-<span class="pl-s"><span class="pl-k">EOF</span></span>
+cat &gt; wp-config.php &lt;&lt; EOF
+&lt;?php
+define('DB_NAME', '$DB_NAME');
+define('DB_USER', '$DB_USER');
+define('DB_PASSWORD', '$DB_PASS');
+define('DB_HOST', 'localhost');
+define('DB_CHARSET', 'utf8mb4');
+define('DB_COLLATE', 'utf8mb4_unicode_ci');
 
-<span class="pl-c"><span class="pl-c">#</span> 5. 配置 Nginx</span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[5/7] 配置 Nginx...<span class="pl-pds">"</span></span>
-cat <span class="pl-k">&gt;</span> /etc/nginx/sites-available/wordpress <span class="pl-s"><span class="pl-k">&lt;&lt;</span> <span class="pl-k">EOF</span></span>
-<span class="pl-s">server {</span>
-<span class="pl-s">    listen 80;</span>
-<span class="pl-s">    server_name <span class="pl-smi">$DOMAIN</span> www.<span class="pl-smi">$DOMAIN</span>;</span>
-<span class="pl-s">    root <span class="pl-smi">$WP_DIR</span>;</span>
-<span class="pl-s">    index index.php;</span>
-<span class="pl-s"></span>
-<span class="pl-s">    client_max_body_size 64M;</span>
-<span class="pl-s"></span>
-<span class="pl-s">    location / {</span>
-<span class="pl-s">        try_files <span class="pl-cce">\$</span>uri <span class="pl-cce">\$</span>uri/ /index.php?<span class="pl-cce">\$</span>args;</span>
-<span class="pl-s">    }</span>
-<span class="pl-s"></span>
-<span class="pl-s">    location ~ \.php<span class="pl-cce">\$</span> {</span>
-<span class="pl-s">        fastcgi_pass unix:/run/php/php8.1-fpm.sock;</span>
-<span class="pl-s">        fastcgi_param SCRIPT_FILENAME <span class="pl-cce">\$</span>document_root<span class="pl-cce">\$</span>fastcgi_script_name;</span>
-<span class="pl-s">        include fastcgi_params;</span>
-<span class="pl-s">        fastcgi_read_timeout 300;</span>
-<span class="pl-s">    }</span>
-<span class="pl-s"></span>
-<span class="pl-s">    location ~* /\.ht { deny all; }</span>
-<span class="pl-s">    location = /wp-config.php { deny all; }</span>
-<span class="pl-s">    location = /xmlrpc.php { deny all; }</span>
-<span class="pl-s"></span>
-<span class="pl-s">    location ~* \.(jpg|jpeg|png|gif|ico|css|js|woff2|svg)<span class="pl-cce">\$</span> {</span>
-<span class="pl-s">        expires 30d;</span>
-<span class="pl-s">        access_log off;</span>
-<span class="pl-s">    }</span>
-<span class="pl-s">}</span>
-<span class="pl-s"><span class="pl-k">EOF</span></span>
+$SALTS
+
+\$table_prefix = 'wp_';
+define('WP_DEBUG', false);
+define('WP_MEMORY_LIMIT', '256M');
+define('DISALLOW_FILE_EDIT', true);
+define('WP_AUTO_UPDATE_CORE', 'minor');
+define('FS_METHOD', 'direct');
+
+if ( ! defined( 'ABSPATH' ) ) {
+    define( 'ABSPATH', __DIR__ . '/' );
+}
+require_once ABSPATH . 'wp-settings.php';
+EOF
+
+# 5. 配置 Nginx
+echo "[5/7] 配置 Nginx..."
+cat &gt; /etc/nginx/sites-available/wordpress &lt;&lt; EOF
+server {
+    listen 80;
+    server_name $DOMAIN www.$DOMAIN;
+    root $WP_DIR;
+    index index.php;
+
+    client_max_body_size 64M;
+
+    location / {
+        try_files \$uri \$uri/ /index.php?\$args;
+    }
+
+    location ~ \.php\$ {
+        fastcgi_pass unix:/run/php/php8.1-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME \$document_root\$fastcgi_script_name;
+        include fastcgi_params;
+        fastcgi_read_timeout 300;
+    }
+
+    location ~* /\.ht { deny all; }
+    location = /wp-config.php { deny all; }
+    location = /xmlrpc.php { deny all; }
+
+    location ~* \.(jpg|jpeg|png|gif|ico|css|js|woff2|svg)\$ {
+        expires 30d;
+        access_log off;
+    }
+}
+EOF
 
 ln -sf /etc/nginx/sites-available/wordpress /etc/nginx/sites-enabled/
-nginx -t <span class="pl-k">&amp;&amp;</span> systemctl reload nginx
+nginx -t &amp;&amp; systemctl reload nginx
 
-<span class="pl-c"><span class="pl-c">#</span> 6. 安装 WordPress</span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[6/7] 安装 WordPress...<span class="pl-pds">"</span></span>
-<span class="pl-c1">cd</span> <span class="pl-smi">$WP_DIR</span>
+# 6. 安装 WordPress
+echo "[6/7] 安装 WordPress..."
+cd $WP_DIR
 wp core install \
-    --url=<span class="pl-s"><span class="pl-pds">"</span>http://<span class="pl-smi">$DOMAIN</span><span class="pl-pds">"</span></span> \
-    --title=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$DOMAIN</span><span class="pl-pds">"</span></span> \
-    --admin_user=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$ADMIN_USER</span><span class="pl-pds">"</span></span> \
-    --admin_password=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$ADMIN_PASS</span><span class="pl-pds">"</span></span> \
-    --admin_email=<span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$ADMIN_EMAIL</span><span class="pl-pds">"</span></span> \
-    --locale=<span class="pl-s"><span class="pl-pds">"</span>zh_CN<span class="pl-pds">"</span></span> \
+    --url="http://$DOMAIN" \
+    --title="$DOMAIN" \
+    --admin_user="$ADMIN_USER" \
+    --admin_password="$ADMIN_PASS" \
+    --admin_email="$ADMIN_EMAIL" \
+    --locale="zh_CN" \
     --skip-email \
     --allow-root
 
-<span class="pl-c"><span class="pl-c">#</span> 7. 基本配置</span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>[7/7] 基本配置...<span class="pl-pds">"</span></span>
-wp option update permalink_structure <span class="pl-s"><span class="pl-pds">'</span>/%postname%/<span class="pl-pds">'</span></span> --allow-root
+# 7. 基本配置
+echo "[7/7] 基本配置..."
+wp option update permalink_structure '/%postname%/' --allow-root
 wp rewrite flush --allow-root
 wp plugin install akismet --activate --allow-root
 wp plugin install wordpress-seo --activate --allow-root
 wp theme install generatepress --activate --allow-root
 
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>=== 部署完成 ===<span class="pl-pds">"</span></span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>站点地址: http://<span class="pl-smi">$DOMAIN</span><span class="pl-pds">"</span></span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>后台地址: http://<span class="pl-smi">$DOMAIN</span>/wp-admin<span class="pl-pds">"</span></span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>管理员:   <span class="pl-smi">$ADMIN_USER</span><span class="pl-pds">"</span></span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>密码:     <span class="pl-smi">$ADMIN_PASS</span><span class="pl-pds">"</span></span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>数据库:   <span class="pl-smi">$DB_NAME</span><span class="pl-pds">"</span></span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>DB 用户:  <span class="pl-smi">$DB_USER</span><span class="pl-pds">"</span></span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>DB 密码:  <span class="pl-smi">$DB_PASS</span><span class="pl-pds">"</span></span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>请立即登录后台并修改密码！<span class="pl-pds">"</span></span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>下一步：配置 SSL（sudo certbot --nginx -d <span class="pl-smi">$DOMAIN</span>）<span class="pl-pds">"</span></span></pre></div>
+echo ""
+echo "=== 部署完成 ==="
+echo "站点地址: http://$DOMAIN"
+echo "后台地址: http://$DOMAIN/wp-admin"
+echo "管理员:   $ADMIN_USER"
+echo "密码:     $ADMIN_PASS"
+echo "数据库:   $DB_NAME"
+echo "DB 用户:  $DB_USER"
+echo "DB 密码:  $DB_PASS"
+echo ""
+echo "请立即登录后台并修改密码！"
+echo "下一步：配置 SSL（sudo certbot --nginx -d $DOMAIN）"
+</code></pre>
 <h3>20.2 自定义短代码插件</h3>
-<div class="highlight highlight-text-html-php"><pre class="notranslate"><span class="pl-ent">&lt;?php</span>
-<span class="pl-c">/**</span>
-<span class="pl-c"> * Plugin Name: My Shortcodes</span>
-<span class="pl-c"> * Description: 自定义短代码集合</span>
-<span class="pl-c"> * Version: 1.0.0</span>
-<span class="pl-c"> * Author: Your Name</span>
-<span class="pl-c"> * Text Domain: my-shortcodes</span>
-<span class="pl-c"> */</span>
+<pre lang="php" class="notranslate"><code class="notranslate">&lt;?php
+/**
+ * Plugin Name: My Shortcodes
+ * Description: 自定义短代码集合
+ * Version: 1.0.0
+ * Author: Your Name
+ * Text Domain: my-shortcodes
+ */
 
-<span class="pl-k">if</span> (!<span class="pl-en">defined</span>(<span class="pl-s">'<span class="pl-s">ABSPATH</span>'</span>)) <span class="pl-k">exit</span>;
+if (!defined('ABSPATH')) exit;
 
-<span class="pl-c">// 按钮短代码 [my_button url="#" text="点击这里" color="blue" size="large"]</span>
-<span class="pl-k">function</span> <span class="pl-en">my_button_shortcode</span>(<span class="pl-s1"><span class="pl-c1">$</span>atts</span>) {
-    <span class="pl-s1"><span class="pl-c1">$</span>atts</span> = <span class="pl-en">shortcode_atts</span>(<span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">url</span>'</span>   =&gt; <span class="pl-s">'<span class="pl-s">#</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">text</span>'</span>  =&gt; <span class="pl-s">'<span class="pl-s">Click Here</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">color</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">blue</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">size</span>'</span>  =&gt; <span class="pl-s">'<span class="pl-s">medium</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">target</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">_self</span>'</span>,
-    ), <span class="pl-s1"><span class="pl-c1">$</span>atts</span>, <span class="pl-s">'<span class="pl-s">my_button</span>'</span>);
+// 按钮短代码 [my_button url="#" text="点击这里" color="blue" size="large"]
+function my_button_shortcode($atts) {
+    $atts = shortcode_atts(array(
+        'url'   =&gt; '#',
+        'text'  =&gt; 'Click Here',
+        'color' =&gt; 'blue',
+        'size'  =&gt; 'medium',
+        'target' =&gt; '_self',
+    ), $atts, 'my_button');
 
-    <span class="pl-k">return</span> <span class="pl-en">sprintf</span>(
-        <span class="pl-s">'<span class="pl-s">&lt;a href="%s" class="my-btn my-btn-%s my-btn-%s" target="%s"&gt;%s&lt;/a&gt;</span>'</span>,
-        <span class="pl-en">esc_url</span>(<span class="pl-s1"><span class="pl-c1">$</span>atts</span>[<span class="pl-s">'<span class="pl-s">url</span>'</span>]),
-        <span class="pl-en">esc_attr</span>(<span class="pl-s1"><span class="pl-c1">$</span>atts</span>[<span class="pl-s">'<span class="pl-s">color</span>'</span>]),
-        <span class="pl-en">esc_attr</span>(<span class="pl-s1"><span class="pl-c1">$</span>atts</span>[<span class="pl-s">'<span class="pl-s">size</span>'</span>]),
-        <span class="pl-en">esc_attr</span>(<span class="pl-s1"><span class="pl-c1">$</span>atts</span>[<span class="pl-s">'<span class="pl-s">target</span>'</span>]),
-        <span class="pl-en">esc_html</span>(<span class="pl-s1"><span class="pl-c1">$</span>atts</span>[<span class="pl-s">'<span class="pl-s">text</span>'</span>])
+    return sprintf(
+        '&lt;a href="%s" class="my-btn my-btn-%s my-btn-%s" target="%s"&gt;%s&lt;/a&gt;',
+        esc_url($atts['url']),
+        esc_attr($atts['color']),
+        esc_attr($atts['size']),
+        esc_attr($atts['target']),
+        esc_html($atts['text'])
     );
 }
-<span class="pl-en">add_shortcode</span>(<span class="pl-s">'<span class="pl-s">my_button</span>'</span>, <span class="pl-s">'<span class="pl-s">my_button_shortcode</span>'</span>);
+add_shortcode('my_button', 'my_button_shortcode');
 
-<span class="pl-c">// 信息框短代码 [my_alert type="info" title="提示"]内容[/my_alert]</span>
-<span class="pl-k">function</span> <span class="pl-en">my_alert_shortcode</span>(<span class="pl-s1"><span class="pl-c1">$</span>atts</span>, <span class="pl-s1"><span class="pl-c1">$</span>content</span> = <span class="pl-c1">null</span>) {
-    <span class="pl-s1"><span class="pl-c1">$</span>atts</span> = <span class="pl-en">shortcode_atts</span>(<span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">type</span>'</span>  =&gt; <span class="pl-s">'<span class="pl-s">info</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">title</span>'</span> =&gt; <span class="pl-s">''</span>,
-    ), <span class="pl-s1"><span class="pl-c1">$</span>atts</span>, <span class="pl-s">'<span class="pl-s">my_alert</span>'</span>);
+// 信息框短代码 [my_alert type="info" title="提示"]内容[/my_alert]
+function my_alert_shortcode($atts, $content = null) {
+    $atts = shortcode_atts(array(
+        'type'  =&gt; 'info',
+        'title' =&gt; '',
+    ), $atts, 'my_alert');
 
-    <span class="pl-s1"><span class="pl-c1">$</span>types</span> = <span class="pl-en">array</span>(<span class="pl-s">'<span class="pl-s">info</span>'</span>, <span class="pl-s">'<span class="pl-s">success</span>'</span>, <span class="pl-s">'<span class="pl-s">warning</span>'</span>, <span class="pl-s">'<span class="pl-s">error</span>'</span>);
-    <span class="pl-s1"><span class="pl-c1">$</span>type</span> = <span class="pl-en">in_array</span>(<span class="pl-s1"><span class="pl-c1">$</span>atts</span>[<span class="pl-s">'<span class="pl-s">type</span>'</span>], <span class="pl-s1"><span class="pl-c1">$</span>types</span>) ? <span class="pl-s1"><span class="pl-c1">$</span>atts</span>[<span class="pl-s">'<span class="pl-s">type</span>'</span>] : <span class="pl-s">'<span class="pl-s">info</span>'</span>;
+    $types = array('info', 'success', 'warning', 'error');
+    $type = in_array($atts['type'], $types) ? $atts['type'] : 'info';
 
-    <span class="pl-s1"><span class="pl-c1">$</span>html</span> = <span class="pl-s">'<span class="pl-s">&lt;div class="my-alert my-alert-</span>'</span> . <span class="pl-en">esc_attr</span>(<span class="pl-s1"><span class="pl-c1">$</span>type</span>) . <span class="pl-s">'<span class="pl-s">"&gt;</span>'</span>;
-    <span class="pl-k">if</span> (!<span class="pl-en">empty</span>(<span class="pl-s1"><span class="pl-c1">$</span>atts</span>[<span class="pl-s">'<span class="pl-s">title</span>'</span>])) {
-        <span class="pl-s1"><span class="pl-c1">$</span>html</span> .= <span class="pl-s">'<span class="pl-s">&lt;strong&gt;</span>'</span> . <span class="pl-en">esc_html</span>(<span class="pl-s1"><span class="pl-c1">$</span>atts</span>[<span class="pl-s">'<span class="pl-s">title</span>'</span>]) . <span class="pl-s">'<span class="pl-s">&lt;/strong&gt;</span>'</span>;
+    $html = '&lt;div class="my-alert my-alert-' . esc_attr($type) . '"&gt;';
+    if (!empty($atts['title'])) {
+        $html .= '&lt;strong&gt;' . esc_html($atts['title']) . '&lt;/strong&gt;';
     }
-    <span class="pl-s1"><span class="pl-c1">$</span>html</span> .= <span class="pl-s">'<span class="pl-s">&lt;p&gt;</span>'</span> . <span class="pl-en">wp_kses_post</span>(<span class="pl-en">do_shortcode</span>(<span class="pl-s1"><span class="pl-c1">$</span>content</span>)) . <span class="pl-s">'<span class="pl-s">&lt;/p&gt;</span>'</span>;
-    <span class="pl-s1"><span class="pl-c1">$</span>html</span> .= <span class="pl-s">'<span class="pl-s">&lt;/div&gt;</span>'</span>;
+    $html .= '&lt;p&gt;' . wp_kses_post(do_shortcode($content)) . '&lt;/p&gt;';
+    $html .= '&lt;/div&gt;';
 
-    <span class="pl-k">return</span> <span class="pl-s1"><span class="pl-c1">$</span>html</span>;
+    return $html;
 }
-<span class="pl-en">add_shortcode</span>(<span class="pl-s">'<span class="pl-s">my_alert</span>'</span>, <span class="pl-s">'<span class="pl-s">my_alert_shortcode</span>'</span>);
+add_shortcode('my_alert', 'my_alert_shortcode');
 
-<span class="pl-c">// 文章列表短代码 [my_posts category="news" count="5" layout="grid"]</span>
-<span class="pl-k">function</span> <span class="pl-en">my_posts_shortcode</span>(<span class="pl-s1"><span class="pl-c1">$</span>atts</span>) {
-    <span class="pl-s1"><span class="pl-c1">$</span>atts</span> = <span class="pl-en">shortcode_atts</span>(<span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">category</span>'</span> =&gt; <span class="pl-s">''</span>,
-        <span class="pl-s">'<span class="pl-s">count</span>'</span>    =&gt; <span class="pl-c1">5</span>,
-        <span class="pl-s">'<span class="pl-s">layout</span>'</span>   =&gt; <span class="pl-s">'<span class="pl-s">list</span>'</span>,
-    ), <span class="pl-s1"><span class="pl-c1">$</span>atts</span>, <span class="pl-s">'<span class="pl-s">my_posts</span>'</span>);
+// 文章列表短代码 [my_posts category="news" count="5" layout="grid"]
+function my_posts_shortcode($atts) {
+    $atts = shortcode_atts(array(
+        'category' =&gt; '',
+        'count'    =&gt; 5,
+        'layout'   =&gt; 'list',
+    ), $atts, 'my_posts');
 
-    <span class="pl-s1"><span class="pl-c1">$</span>args</span> = <span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">post_type</span>'</span>      =&gt; <span class="pl-s">'<span class="pl-s">post</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">posts_per_page</span>'</span> =&gt; <span class="pl-en">intval</span>(<span class="pl-s1"><span class="pl-c1">$</span>atts</span>[<span class="pl-s">'<span class="pl-s">count</span>'</span>]),
-        <span class="pl-s">'<span class="pl-s">orderby</span>'</span>        =&gt; <span class="pl-s">'<span class="pl-s">date</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">order</span>'</span>          =&gt; <span class="pl-s">'<span class="pl-s">DESC</span>'</span>,
+    $args = array(
+        'post_type'      =&gt; 'post',
+        'posts_per_page' =&gt; intval($atts['count']),
+        'orderby'        =&gt; 'date',
+        'order'          =&gt; 'DESC',
     );
 
-    <span class="pl-k">if</span> (!<span class="pl-en">empty</span>(<span class="pl-s1"><span class="pl-c1">$</span>atts</span>[<span class="pl-s">'<span class="pl-s">category</span>'</span>])) {
-        <span class="pl-s1"><span class="pl-c1">$</span>args</span>[<span class="pl-s">'<span class="pl-s">category_name</span>'</span>] = <span class="pl-en">sanitize_text_field</span>(<span class="pl-s1"><span class="pl-c1">$</span>atts</span>[<span class="pl-s">'<span class="pl-s">category</span>'</span>]);
+    if (!empty($atts['category'])) {
+        $args['category_name'] = sanitize_text_field($atts['category']);
     }
 
-    <span class="pl-s1"><span class="pl-c1">$</span>query</span> = <span class="pl-k">new</span> <span class="pl-v">WP_Query</span>(<span class="pl-s1"><span class="pl-c1">$</span>args</span>);
-    <span class="pl-s1"><span class="pl-c1">$</span>html</span> = <span class="pl-s">'<span class="pl-s">&lt;div class="my-posts my-posts-</span>'</span> . <span class="pl-en">esc_attr</span>(<span class="pl-s1"><span class="pl-c1">$</span>atts</span>[<span class="pl-s">'<span class="pl-s">layout</span>'</span>]) . <span class="pl-s">'<span class="pl-s">"&gt;</span>'</span>;
+    $query = new WP_Query($args);
+    $html = '&lt;div class="my-posts my-posts-' . esc_attr($atts['layout']) . '"&gt;';
 
-    <span class="pl-k">if</span> (<span class="pl-s1"><span class="pl-c1">$</span>query</span>-&gt;<span class="pl-en">have_posts</span>()) {
-        <span class="pl-k">while</span> (<span class="pl-s1"><span class="pl-c1">$</span>query</span>-&gt;<span class="pl-en">have_posts</span>()) {
-            <span class="pl-s1"><span class="pl-c1">$</span>query</span>-&gt;<span class="pl-en">the_post</span>();
-            <span class="pl-s1"><span class="pl-c1">$</span>html</span> .= <span class="pl-s">'<span class="pl-s">&lt;div class="my-post-item"&gt;</span>'</span>;
-            <span class="pl-s1"><span class="pl-c1">$</span>html</span> .= <span class="pl-s">'<span class="pl-s">&lt;h3&gt;&lt;a href="</span>'</span> . <span class="pl-en">get_permalink</span>() . <span class="pl-s">'<span class="pl-s">"&gt;</span>'</span> . <span class="pl-en">get_the_title</span>() . <span class="pl-s">'<span class="pl-s">&lt;/a&gt;&lt;/h3&gt;</span>'</span>;
-            <span class="pl-s1"><span class="pl-c1">$</span>html</span> .= <span class="pl-s">'<span class="pl-s">&lt;p&gt;</span>'</span> . <span class="pl-en">get_the_excerpt</span>() . <span class="pl-s">'<span class="pl-s">&lt;/p&gt;</span>'</span>;
-            <span class="pl-s1"><span class="pl-c1">$</span>html</span> .= <span class="pl-s">'<span class="pl-s">&lt;span class="date"&gt;</span>'</span> . <span class="pl-en">get_the_date</span>() . <span class="pl-s">'<span class="pl-s">&lt;/span&gt;</span>'</span>;
-            <span class="pl-s1"><span class="pl-c1">$</span>html</span> .= <span class="pl-s">'<span class="pl-s">&lt;/div&gt;</span>'</span>;
+    if ($query-&gt;have_posts()) {
+        while ($query-&gt;have_posts()) {
+            $query-&gt;the_post();
+            $html .= '&lt;div class="my-post-item"&gt;';
+            $html .= '&lt;h3&gt;&lt;a href="' . get_permalink() . '"&gt;' . get_the_title() . '&lt;/a&gt;&lt;/h3&gt;';
+            $html .= '&lt;p&gt;' . get_the_excerpt() . '&lt;/p&gt;';
+            $html .= '&lt;span class="date"&gt;' . get_the_date() . '&lt;/span&gt;';
+            $html .= '&lt;/div&gt;';
         }
-    } <span class="pl-k">else</span> {
-        <span class="pl-s1"><span class="pl-c1">$</span>html</span> .= <span class="pl-s">'<span class="pl-s">&lt;p&gt;暂无文章&lt;/p&gt;</span>'</span>;
+    } else {
+        $html .= '&lt;p&gt;暂无文章&lt;/p&gt;';
     }
 
-    <span class="pl-s1"><span class="pl-c1">$</span>html</span> .= <span class="pl-s">'<span class="pl-s">&lt;/div&gt;</span>'</span>;
-    <span class="pl-en">wp_reset_postdata</span>();
+    $html .= '&lt;/div&gt;';
+    wp_reset_postdata();
 
-    <span class="pl-k">return</span> <span class="pl-s1"><span class="pl-c1">$</span>html</span>;
+    return $html;
 }
-<span class="pl-en">add_shortcode</span>(<span class="pl-s">'<span class="pl-s">my_posts</span>'</span>, <span class="pl-s">'<span class="pl-s">my_posts_shortcode</span>'</span>);
+add_shortcode('my_posts', 'my_posts_shortcode');
 
-<span class="pl-c">// 加载短代码样式</span>
-<span class="pl-k">function</span> <span class="pl-en">my_shortcodes_styles</span>() {
-    <span class="pl-en">wp_enqueue_style</span>(<span class="pl-s">'<span class="pl-s">my-shortcodes</span>'</span>, <span class="pl-en">plugin_dir_url</span>(<span class="pl-c1">__FILE__</span>) . <span class="pl-s">'<span class="pl-s">assets/css/shortcodes.css</span>'</span>, <span class="pl-en">array</span>(), <span class="pl-s">'<span class="pl-s">1.0.0</span>'</span>);
+// 加载短代码样式
+function my_shortcodes_styles() {
+    wp_enqueue_style('my-shortcodes', plugin_dir_url(__FILE__) . 'assets/css/shortcodes.css', array(), '1.0.0');
 }
-<span class="pl-en">add_action</span>(<span class="pl-s">'<span class="pl-s">wp_enqueue_scripts</span>'</span>, <span class="pl-s">'<span class="pl-s">my_shortcodes_styles</span>'</span>);</pre></div>
+add_action('wp_enqueue_scripts', 'my_shortcodes_styles');
+</code></pre>
 <h3>20.3 自定义文章类型插件</h3>
-<div class="highlight highlight-text-html-php"><pre class="notranslate"><span class="pl-ent">&lt;?php</span>
-<span class="pl-c">/**</span>
-<span class="pl-c"> * Plugin Name: My Custom Post Types</span>
-<span class="pl-c"> * Description: 注册自定义文章类型和分类法</span>
-<span class="pl-c"> * Version: 1.0.0</span>
-<span class="pl-c"> */</span>
+<pre lang="php" class="notranslate"><code class="notranslate">&lt;?php
+/**
+ * Plugin Name: My Custom Post Types
+ * Description: 注册自定义文章类型和分类法
+ * Version: 1.0.0
+ */
 
-<span class="pl-k">if</span> (!<span class="pl-en">defined</span>(<span class="pl-s">'<span class="pl-s">ABSPATH</span>'</span>)) <span class="pl-k">exit</span>;
+if (!defined('ABSPATH')) exit;
 
-<span class="pl-c">// 注册自定义文章类型</span>
-<span class="pl-k">function</span> <span class="pl-en">my_register_post_types</span>() {
+// 注册自定义文章类型
+function my_register_post_types() {
 
-    <span class="pl-c">// 作品集（Portfolio）</span>
-    <span class="pl-en">register_post_type</span>(<span class="pl-s">'<span class="pl-s">portfolio</span>'</span>, <span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">labels</span>'</span> =&gt; <span class="pl-en">array</span>(
-            <span class="pl-s">'<span class="pl-s">name</span>'</span>               =&gt; <span class="pl-s">'<span class="pl-s">作品集</span>'</span>,
-            <span class="pl-s">'<span class="pl-s">singular_name</span>'</span>      =&gt; <span class="pl-s">'<span class="pl-s">作品</span>'</span>,
-            <span class="pl-s">'<span class="pl-s">add_new</span>'</span>            =&gt; <span class="pl-s">'<span class="pl-s">添加作品</span>'</span>,
-            <span class="pl-s">'<span class="pl-s">add_new_item</span>'</span>       =&gt; <span class="pl-s">'<span class="pl-s">添加新作品</span>'</span>,
-            <span class="pl-s">'<span class="pl-s">edit_item</span>'</span>          =&gt; <span class="pl-s">'<span class="pl-s">编辑作品</span>'</span>,
-            <span class="pl-s">'<span class="pl-s">new_item</span>'</span>           =&gt; <span class="pl-s">'<span class="pl-s">新作品</span>'</span>,
-            <span class="pl-s">'<span class="pl-s">view_item</span>'</span>          =&gt; <span class="pl-s">'<span class="pl-s">查看作品</span>'</span>,
-            <span class="pl-s">'<span class="pl-s">search_items</span>'</span>       =&gt; <span class="pl-s">'<span class="pl-s">搜索作品</span>'</span>,
-            <span class="pl-s">'<span class="pl-s">not_found</span>'</span>          =&gt; <span class="pl-s">'<span class="pl-s">未找到作品</span>'</span>,
-            <span class="pl-s">'<span class="pl-s">not_found_in_trash</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">回收站中无作品</span>'</span>,
+    // 作品集（Portfolio）
+    register_post_type('portfolio', array(
+        'labels' =&gt; array(
+            'name'               =&gt; '作品集',
+            'singular_name'      =&gt; '作品',
+            'add_new'            =&gt; '添加作品',
+            'add_new_item'       =&gt; '添加新作品',
+            'edit_item'          =&gt; '编辑作品',
+            'new_item'           =&gt; '新作品',
+            'view_item'          =&gt; '查看作品',
+            'search_items'       =&gt; '搜索作品',
+            'not_found'          =&gt; '未找到作品',
+            'not_found_in_trash' =&gt; '回收站中无作品',
         ),
-        <span class="pl-s">'<span class="pl-s">public</span>'</span>          =&gt; <span class="pl-c1">true</span>,
-        <span class="pl-s">'<span class="pl-s">has_archive</span>'</span>     =&gt; <span class="pl-c1">true</span>,
-        <span class="pl-s">'<span class="pl-s">rewrite</span>'</span>         =&gt; <span class="pl-en">array</span>(<span class="pl-s">'<span class="pl-s">slug</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">portfolio</span>'</span>),
-        <span class="pl-s">'<span class="pl-s">menu_icon</span>'</span>       =&gt; <span class="pl-s">'<span class="pl-s">dashicons-portfolio</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">supports</span>'</span>        =&gt; <span class="pl-en">array</span>(<span class="pl-s">'<span class="pl-s">title</span>'</span>, <span class="pl-s">'<span class="pl-s">editor</span>'</span>, <span class="pl-s">'<span class="pl-s">thumbnail</span>'</span>, <span class="pl-s">'<span class="pl-s">excerpt</span>'</span>, <span class="pl-s">'<span class="pl-s">custom-fields</span>'</span>, <span class="pl-s">'<span class="pl-s">comments</span>'</span>),
-        <span class="pl-s">'<span class="pl-s">show_in_rest</span>'</span>    =&gt; <span class="pl-c1">true</span>,
-        <span class="pl-s">'<span class="pl-s">capability_type</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">post</span>'</span>,
+        'public'          =&gt; true,
+        'has_archive'     =&gt; true,
+        'rewrite'         =&gt; array('slug' =&gt; 'portfolio'),
+        'menu_icon'       =&gt; 'dashicons-portfolio',
+        'supports'        =&gt; array('title', 'editor', 'thumbnail', 'excerpt', 'custom-fields', 'comments'),
+        'show_in_rest'    =&gt; true,
+        'capability_type' =&gt; 'post',
     ));
 
-    <span class="pl-c">// 产品（Product）</span>
-    <span class="pl-en">register_post_type</span>(<span class="pl-s">'<span class="pl-s">product</span>'</span>, <span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">labels</span>'</span> =&gt; <span class="pl-en">array</span>(
-            <span class="pl-s">'<span class="pl-s">name</span>'</span>          =&gt; <span class="pl-s">'<span class="pl-s">产品</span>'</span>,
-            <span class="pl-s">'<span class="pl-s">singular_name</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">产品</span>'</span>,
-            <span class="pl-s">'<span class="pl-s">add_new</span>'</span>       =&gt; <span class="pl-s">'<span class="pl-s">添加产品</span>'</span>,
-            <span class="pl-s">'<span class="pl-s">edit_item</span>'</span>     =&gt; <span class="pl-s">'<span class="pl-s">编辑产品</span>'</span>,
+    // 产品（Product）
+    register_post_type('product', array(
+        'labels' =&gt; array(
+            'name'          =&gt; '产品',
+            'singular_name' =&gt; '产品',
+            'add_new'       =&gt; '添加产品',
+            'edit_item'     =&gt; '编辑产品',
         ),
-        <span class="pl-s">'<span class="pl-s">public</span>'</span>       =&gt; <span class="pl-c1">true</span>,
-        <span class="pl-s">'<span class="pl-s">has_archive</span>'</span>  =&gt; <span class="pl-c1">true</span>,
-        <span class="pl-s">'<span class="pl-s">rewrite</span>'</span>      =&gt; <span class="pl-en">array</span>(<span class="pl-s">'<span class="pl-s">slug</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">product</span>'</span>),
-        <span class="pl-s">'<span class="pl-s">menu_icon</span>'</span>    =&gt; <span class="pl-s">'<span class="pl-s">dashicons-cart</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">supports</span>'</span>     =&gt; <span class="pl-en">array</span>(<span class="pl-s">'<span class="pl-s">title</span>'</span>, <span class="pl-s">'<span class="pl-s">editor</span>'</span>, <span class="pl-s">'<span class="pl-s">thumbnail</span>'</span>, <span class="pl-s">'<span class="pl-s">excerpt</span>'</span>, <span class="pl-s">'<span class="pl-s">custom-fields</span>'</span>),
-        <span class="pl-s">'<span class="pl-s">show_in_rest</span>'</span> =&gt; <span class="pl-c1">true</span>,
+        'public'       =&gt; true,
+        'has_archive'  =&gt; true,
+        'rewrite'      =&gt; array('slug' =&gt; 'product'),
+        'menu_icon'    =&gt; 'dashicons-cart',
+        'supports'     =&gt; array('title', 'editor', 'thumbnail', 'excerpt', 'custom-fields'),
+        'show_in_rest' =&gt; true,
     ));
 }
-<span class="pl-en">add_action</span>(<span class="pl-s">'<span class="pl-s">init</span>'</span>, <span class="pl-s">'<span class="pl-s">my_register_post_types</span>'</span>);
+add_action('init', 'my_register_post_types');
 
-<span class="pl-c">// 注册自定义分类法</span>
-<span class="pl-k">function</span> <span class="pl-en">my_register_taxonomies</span>() {
+// 注册自定义分类法
+function my_register_taxonomies() {
 
-    <span class="pl-c">// 作品分类</span>
-    <span class="pl-en">register_taxonomy</span>(<span class="pl-s">'<span class="pl-s">portfolio_category</span>'</span>, <span class="pl-s">'<span class="pl-s">portfolio</span>'</span>, <span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">labels</span>'</span> =&gt; <span class="pl-en">array</span>(
-            <span class="pl-s">'<span class="pl-s">name</span>'</span>          =&gt; <span class="pl-s">'<span class="pl-s">作品分类</span>'</span>,
-            <span class="pl-s">'<span class="pl-s">singular_name</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">作品分类</span>'</span>,
-            <span class="pl-s">'<span class="pl-s">add_new_item</span>'</span>  =&gt; <span class="pl-s">'<span class="pl-s">添加作品分类</span>'</span>,
+    // 作品分类
+    register_taxonomy('portfolio_category', 'portfolio', array(
+        'labels' =&gt; array(
+            'name'          =&gt; '作品分类',
+            'singular_name' =&gt; '作品分类',
+            'add_new_item'  =&gt; '添加作品分类',
         ),
-        <span class="pl-s">'<span class="pl-s">hierarchical</span>'</span>      =&gt; <span class="pl-c1">true</span>,
-        <span class="pl-s">'<span class="pl-s">rewrite</span>'</span>           =&gt; <span class="pl-en">array</span>(<span class="pl-s">'<span class="pl-s">slug</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">portfolio-category</span>'</span>),
-        <span class="pl-s">'<span class="pl-s">show_admin_column</span>'</span> =&gt; <span class="pl-c1">true</span>,
-        <span class="pl-s">'<span class="pl-s">show_in_rest</span>'</span>      =&gt; <span class="pl-c1">true</span>,
+        'hierarchical'      =&gt; true,
+        'rewrite'           =&gt; array('slug' =&gt; 'portfolio-category'),
+        'show_admin_column' =&gt; true,
+        'show_in_rest'      =&gt; true,
     ));
 
-    <span class="pl-c">// 产品标签</span>
-    <span class="pl-en">register_taxonomy</span>(<span class="pl-s">'<span class="pl-s">product_tag</span>'</span>, <span class="pl-s">'<span class="pl-s">product</span>'</span>, <span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">labels</span>'</span> =&gt; <span class="pl-en">array</span>(
-            <span class="pl-s">'<span class="pl-s">name</span>'</span>          =&gt; <span class="pl-s">'<span class="pl-s">产品标签</span>'</span>,
-            <span class="pl-s">'<span class="pl-s">singular_name</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">产品标签</span>'</span>,
+    // 产品标签
+    register_taxonomy('product_tag', 'product', array(
+        'labels' =&gt; array(
+            'name'          =&gt; '产品标签',
+            'singular_name' =&gt; '产品标签',
         ),
-        <span class="pl-s">'<span class="pl-s">hierarchical</span>'</span>      =&gt; <span class="pl-c1">false</span>,
-        <span class="pl-s">'<span class="pl-s">rewrite</span>'</span>           =&gt; <span class="pl-en">array</span>(<span class="pl-s">'<span class="pl-s">slug</span>'</span> =&gt; <span class="pl-s">'<span class="pl-s">product-tag</span>'</span>),
-        <span class="pl-s">'<span class="pl-s">show_admin_column</span>'</span> =&gt; <span class="pl-c1">true</span>,
-        <span class="pl-s">'<span class="pl-s">show_in_rest</span>'</span>      =&gt; <span class="pl-c1">true</span>,
+        'hierarchical'      =&gt; false,
+        'rewrite'           =&gt; array('slug' =&gt; 'product-tag'),
+        'show_admin_column' =&gt; true,
+        'show_in_rest'      =&gt; true,
     ));
 }
-<span class="pl-en">add_action</span>(<span class="pl-s">'<span class="pl-s">init</span>'</span>, <span class="pl-s">'<span class="pl-s">my_register_taxonomies</span>'</span>);
+add_action('init', 'my_register_taxonomies');
 
-<span class="pl-c">// 注册自定义元数据</span>
-<span class="pl-k">function</span> <span class="pl-en">my_register_meta</span>() {
-    <span class="pl-en">register_post_meta</span>(<span class="pl-s">'<span class="pl-s">portfolio</span>'</span>, <span class="pl-s">'<span class="pl-s">project_url</span>'</span>, <span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">show_in_rest</span>'</span>  =&gt; <span class="pl-c1">true</span>,
-        <span class="pl-s">'<span class="pl-s">single</span>'</span>        =&gt; <span class="pl-c1">true</span>,
-        <span class="pl-s">'<span class="pl-s">type</span>'</span>          =&gt; <span class="pl-s">'<span class="pl-s">string</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">auth_callback</span>'</span> =&gt; <span class="pl-k">function</span>() { <span class="pl-k">return</span> <span class="pl-en">current_user_can</span>(<span class="pl-s">'<span class="pl-s">edit_posts</span>'</span>); },
+// 注册自定义元数据
+function my_register_meta() {
+    register_post_meta('portfolio', 'project_url', array(
+        'show_in_rest'  =&gt; true,
+        'single'        =&gt; true,
+        'type'          =&gt; 'string',
+        'auth_callback' =&gt; function() { return current_user_can('edit_posts'); },
     ));
 
-    <span class="pl-en">register_post_meta</span>(<span class="pl-s">'<span class="pl-s">portfolio</span>'</span>, <span class="pl-s">'<span class="pl-s">client_name</span>'</span>, <span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">show_in_rest</span>'</span>  =&gt; <span class="pl-c1">true</span>,
-        <span class="pl-s">'<span class="pl-s">single</span>'</span>        =&gt; <span class="pl-c1">true</span>,
-        <span class="pl-s">'<span class="pl-s">type</span>'</span>          =&gt; <span class="pl-s">'<span class="pl-s">string</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">auth_callback</span>'</span> =&gt; <span class="pl-k">function</span>() { <span class="pl-k">return</span> <span class="pl-en">current_user_can</span>(<span class="pl-s">'<span class="pl-s">edit_posts</span>'</span>); },
+    register_post_meta('portfolio', 'client_name', array(
+        'show_in_rest'  =&gt; true,
+        'single'        =&gt; true,
+        'type'          =&gt; 'string',
+        'auth_callback' =&gt; function() { return current_user_can('edit_posts'); },
     ));
 
-    <span class="pl-en">register_post_meta</span>(<span class="pl-s">'<span class="pl-s">product</span>'</span>, <span class="pl-s">'<span class="pl-s">price</span>'</span>, <span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">show_in_rest</span>'</span>  =&gt; <span class="pl-c1">true</span>,
-        <span class="pl-s">'<span class="pl-s">single</span>'</span>        =&gt; <span class="pl-c1">true</span>,
-        <span class="pl-s">'<span class="pl-s">type</span>'</span>          =&gt; <span class="pl-s">'<span class="pl-s">string</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">auth_callback</span>'</span> =&gt; <span class="pl-k">function</span>() { <span class="pl-k">return</span> <span class="pl-en">current_user_can</span>(<span class="pl-s">'<span class="pl-s">edit_posts</span>'</span>); },
+    register_post_meta('product', 'price', array(
+        'show_in_rest'  =&gt; true,
+        'single'        =&gt; true,
+        'type'          =&gt; 'string',
+        'auth_callback' =&gt; function() { return current_user_can('edit_posts'); },
     ));
 
-    <span class="pl-en">register_post_meta</span>(<span class="pl-s">'<span class="pl-s">product</span>'</span>, <span class="pl-s">'<span class="pl-s">sku</span>'</span>, <span class="pl-en">array</span>(
-        <span class="pl-s">'<span class="pl-s">show_in_rest</span>'</span>  =&gt; <span class="pl-c1">true</span>,
-        <span class="pl-s">'<span class="pl-s">single</span>'</span>        =&gt; <span class="pl-c1">true</span>,
-        <span class="pl-s">'<span class="pl-s">type</span>'</span>          =&gt; <span class="pl-s">'<span class="pl-s">string</span>'</span>,
-        <span class="pl-s">'<span class="pl-s">auth_callback</span>'</span> =&gt; <span class="pl-k">function</span>() { <span class="pl-k">return</span> <span class="pl-en">current_user_can</span>(<span class="pl-s">'<span class="pl-s">edit_posts</span>'</span>); },
+    register_post_meta('product', 'sku', array(
+        'show_in_rest'  =&gt; true,
+        'single'        =&gt; true,
+        'type'          =&gt; 'string',
+        'auth_callback' =&gt; function() { return current_user_can('edit_posts'); },
     ));
 }
-<span class="pl-en">add_action</span>(<span class="pl-s">'<span class="pl-s">init</span>'</span>, <span class="pl-s">'<span class="pl-s">my_register_meta</span>'</span>);</pre></div>
+add_action('init', 'my_register_meta');
+</code></pre>
 <hr>
 <h2>附录 A：常用函数速查</h2>
 <markdown-accessiblity-table><table role="table">
