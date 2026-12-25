@@ -25,7 +25,7 @@
 <meta property="og:url" content="https://helloblog.eik.cc/post/GitLab-cong-ru-men-dao-jing-tong-%EF%BC%9A-qi-ye-ji-DevOps-ping-tai-wan-quan-shi-jian-shou-ce.html">
 <meta property="og:image" content="https://docs.asoe.cn/img/Hello-Logo.svg">
 <title>GitLab从入门到精通：企业级DevOps平台完全实践手册</title>
-<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+
 
 
 </head>
@@ -301,22 +301,23 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </ol>
 <h3>2.2 私有化部署（Linux 包 / Omnibus）</h3>
 <p>适用于 Ubuntu / Debian / RHEL 系单机部署，是官方推荐路径：</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 1. 安装依赖</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 1. 安装依赖
 sudo apt-get update
 sudo apt-get install -y curl openssh-server ca-certificates tzdata perl
 
-<span class="pl-c"><span class="pl-c">#</span> 2. 配置官方仓库并安装（CE 社区版）</span>
-curl -fsSL https://packages.gitlab.com/install/repositories/gitlab/gitlab-ce/script.deb.sh <span class="pl-k">|</span> sudo bash
-sudo EXTERNAL_URL=<span class="pl-s"><span class="pl-pds">"</span>https://gitlab.example.com<span class="pl-pds">"</span></span> apt-get install gitlab-ce
+# 2. 配置官方仓库并安装（CE 社区版）
+curl -fsSL https://packages.gitlab.com/install/repositories/gitlab/gitlab-ce/script.deb.sh | sudo bash
+sudo EXTERNAL_URL="https://gitlab.example.com" apt-get install gitlab-ce
 
-<span class="pl-c"><span class="pl-c">#</span> 3. 初始化配置（首次 reconfigure 会自动生成证书与初始 root 密码）</span>
+# 3. 初始化配置（首次 reconfigure 会自动生成证书与初始 root 密码）
 sudo gitlab-ctl reconfigure
 
-<span class="pl-c"><span class="pl-c">#</span> 4. 查看服务状态</span>
+# 4. 查看服务状态
 sudo gitlab-ctl status
 
-<span class="pl-c"><span class="pl-c">#</span> 5. 获取初始 root 密码（新版本在首次安装时打印；老版本可查该文件）</span>
-sudo cat /etc/gitlab/initial_root_password</pre></div>
+# 5. 获取初始 root 密码（新版本在首次安装时打印；老版本可查该文件）
+sudo cat /etc/gitlab/initial_root_password
+</code></pre>
 <p>安装后立即做的三件事：</p>
 <ol>
 <li>用 <code class="notranslate">root</code> 登录并<strong>修改密码</strong>；</li>
@@ -324,7 +325,7 @@ sudo cat /etc/gitlab/initial_root_password</pre></div>
 <li>配置真实域名与 TLS 证书（编辑 <code class="notranslate">/etc/gitlab/gitlab.rb</code> 中的 <code class="notranslate">external_url</code>，然后 <code class="notranslate">gitlab-ctl reconfigure</code>）。</li>
 </ol>
 <h3>2.3 Docker 单机部署</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate">docker run --detach \
+<pre lang="bash" class="notranslate"><code class="notranslate">docker run --detach \
   --hostname gitlab.example.com \
   --publish 443:443 --publish 80:80 --publish 2222:22 \
   --name gitlab \
@@ -333,23 +334,26 @@ sudo cat /etc/gitlab/initial_root_password</pre></div>
   --volume /srv/gitlab/config:/etc/gitlab \
   --volume /srv/gitlab/logs:/var/log/gitlab \
   --volume /srv/gitlab/data:/var/opt/gitlab \
-  gitlab/gitlab-ce:latest</pre></div>
+  gitlab/gitlab-ce:latest
+</code></pre>
 <p>数据全部位于三个挂载卷中，<strong>务必备份 <code class="notranslate">/srv/gitlab/config/gitlab-secrets.json</code></strong>，丢失它会导致 2FA、Runner、CI 变量等加密数据无法恢复。</p>
 <h3>2.4 本地 Git 与身份配置</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate">git config --global user.name  <span class="pl-s"><span class="pl-pds">"</span>你的名字<span class="pl-pds">"</span></span>
-git config --global user.email <span class="pl-s"><span class="pl-pds">"</span>you@example.com<span class="pl-pds">"</span></span>
+<pre lang="bash" class="notranslate"><code class="notranslate">git config --global user.name  "你的名字"
+git config --global user.email "you@example.com"
 git config --global init.defaultBranch main
-git config --global core.autocrlf input        <span class="pl-c"><span class="pl-c">#</span> Windows 用 true</span>
-git config --global pull.rebase <span class="pl-c1">false</span>
-git config --global alias.lg <span class="pl-s"><span class="pl-pds">"</span>log --oneline --graph --decorate --all<span class="pl-pds">"</span></span>
-git config --global core.quotepath <span class="pl-c1">false</span>       <span class="pl-c"><span class="pl-c">#</span> 中文文件名正常显示</span></pre></div>
+git config --global core.autocrlf input        # Windows 用 true
+git config --global pull.rebase false
+git config --global alias.lg "log --oneline --graph --decorate --all"
+git config --global core.quotepath false       # 中文文件名正常显示
+</code></pre>
 <p>生成 SSH 密钥并添加到 GitLab（<strong>头像 → Preferences → SSH Keys</strong>）：</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">ssh-keygen -t ed25519 -C <span class="pl-s"><span class="pl-pds">"</span>you@example.com<span class="pl-pds">"</span></span>
-ssh-add <span class="pl-k">~</span>/.ssh/id_ed25519
-cat <span class="pl-k">~</span>/.ssh/id_ed25519.pub        <span class="pl-c"><span class="pl-c">#</span> 复制输出内容到 GitLab</span>
+<pre lang="bash" class="notranslate"><code class="notranslate">ssh-keygen -t ed25519 -C "you@example.com"
+ssh-add ~/.ssh/id_ed25519
+cat ~/.ssh/id_ed25519.pub        # 复制输出内容到 GitLab
 
-<span class="pl-c"><span class="pl-c">#</span> 验证</span>
-ssh -T git@gitlab.com            <span class="pl-c"><span class="pl-c">#</span> 自建实例用 git@gitlab.example.com</span></pre></div>
+# 验证
+ssh -T git@gitlab.com            # 自建实例用 git@gitlab.example.com
+</code></pre>
 <blockquote>
 <p><strong>认证事实</strong>：GitLab 同样<strong>不支持账号密码推送</strong>，必须使用 SSH 密钥或访问令牌（Personal / Project / Group Access Token）。自建实例可选 LDAP / SAML / OAuth 单点登录。</p>
 </blockquote>
@@ -411,20 +415,22 @@ ssh -T git@gitlab.com            <span class="pl-c"><span class="pl-c">#</span> 
 </code></pre>
 <p><code class="notranslate">git commit</code> 提交的是<strong>暂存区内容</strong>，不是工作区当前状态。这是新手最常见的认知偏差。</p>
 <h3>3.2 标准工作流</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate">git init                       <span class="pl-c"><span class="pl-c">#</span> 或 git clone &lt;url&gt;</span>
-git switch -c feature/login    <span class="pl-c"><span class="pl-c">#</span> 建功能分支</span>
-<span class="pl-c"><span class="pl-c">#</span> ...修改代码...</span>
+<pre lang="bash" class="notranslate"><code class="notranslate">git init                       # 或 git clone &lt;url&gt;
+git switch -c feature/login    # 建功能分支
+# ...修改代码...
 git status
-git add -p                     <span class="pl-c"><span class="pl-c">#</span> 逐块暂存，让提交可读</span>
-git commit -m <span class="pl-s"><span class="pl-pds">"</span>feat(auth): 新增验证码登录<span class="pl-pds">"</span></span>
-git push -u origin feature/login</pre></div>
+git add -p                     # 逐块暂存，让提交可读
+git commit -m "feat(auth): 新增验证码登录"
+git push -u origin feature/login
+</code></pre>
 <h3>3.3 查看与追溯</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate">git diff                 <span class="pl-c"><span class="pl-c">#</span> 工作区 vs 暂存区</span>
-git diff --staged        <span class="pl-c"><span class="pl-c">#</span> 暂存区 vs 上次提交</span>
+<pre lang="bash" class="notranslate"><code class="notranslate">git diff                 # 工作区 vs 暂存区
+git diff --staged        # 暂存区 vs 上次提交
 git log --oneline --graph --decorate --all
-git show <span class="pl-k">&lt;</span>sha<span class="pl-k">&gt;</span>
-git blame <span class="pl-k">&lt;</span>file<span class="pl-k">&gt;</span>
-git log --follow -- <span class="pl-k">&lt;</span>file<span class="pl-k">&gt;</span></pre></div>
+git show &lt;sha&gt;
+git blame &lt;file&gt;
+git log --follow -- &lt;file&gt;
+</code></pre>
 <h3>3.4 撤销场景对照</h3>
 <markdown-accessiblity-table><table role="table">
 <thead>
@@ -475,26 +481,28 @@ git log --follow -- <span class="pl-k">&lt;</span>file<span class="pl-k">&gt;</s
 <p>铁律三条：首行 ≤ 72 字符、祈使语气、一次提交只做一件事。正文写 <strong>why</strong>，不复述 diff 里的 <strong>what</strong>。</p>
 <h3>3.6 .gitignore</h3>
 <p>只对未跟踪文件生效；已被跟踪的文件需 <code class="notranslate">git rm --cached &lt;file&gt;</code> 后才会停止跟踪。</p>
-<div class="highlight highlight-source-gitignore"><pre class="notranslate"><span class="pl-e">node_modules</span>/
-<span class="pl-e">__pycache__</span>/
-<span class="pl-e">.venv</span>/
-<span class="pl-e">dist</span>/
-<span class="pl-e">build</span>/
-<span class="pl-k">*</span><span class="pl-e">.log</span>
-<span class="pl-e">.env</span>
-<span class="pl-k">!</span><span class="pl-e">.env.example</span>
-<span class="pl-k">*</span><span class="pl-e">.pem</span>
-<span class="pl-k">*</span><span class="pl-e">.key</span>
-<span class="pl-e">.DS_Store</span>
-<span class="pl-e">.idea</span>/</pre></div>
+<pre lang="gitignore" class="notranslate"><code class="notranslate">node_modules/
+__pycache__/
+.venv/
+dist/
+build/
+*.log
+.env
+!.env.example
+*.pem
+*.key
+.DS_Store
+.idea/
+</code></pre>
 <p>调试工具：<code class="notranslate">git check-ignore -v &lt;file&gt;</code> 可显示命中规则。</p>
 <hr>
 <h2>4. 远程协作与合并请求</h2>
 <h3>4.1 远程管理</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate">git remote -v
+<pre lang="bash" class="notranslate"><code class="notranslate">git remote -v
 git remote add origin git@gitlab.com:group/project.git
-git remote add upstream git@gitlab.com:original/project.git   <span class="pl-c"><span class="pl-c">#</span> Fork 工作流</span>
-git fetch --prune</pre></div>
+git remote add upstream git@gitlab.com:original/project.git   # Fork 工作流
+git fetch --prune
+</code></pre>
 <h3>4.2 push / fetch / pull</h3>
 <markdown-accessiblity-table><table role="table">
 <thead>
@@ -524,23 +532,24 @@ git fetch --prune</pre></div>
 </table></markdown-accessiblity-table>
 <p>推荐节奏：开工 <code class="notranslate">git pull --rebase</code>，收工 <code class="notranslate">git push</code>，不确定时先 <code class="notranslate">git fetch</code> 再看 <code class="notranslate">git log main..origin/main</code>。</p>
 <h3>4.3 Fork 工作流（参与外部项目）</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 1. 在 GitLab 网页 Fork 后克隆自己的副本</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 1. 在 GitLab 网页 Fork 后克隆自己的副本
 git clone git@gitlab.com:your-name/project.git
-<span class="pl-c1">cd</span> project
+cd project
 git remote add upstream git@gitlab.com:original/project.git
 
-<span class="pl-c"><span class="pl-c">#</span> 2. 同步上游</span>
+# 2. 同步上游
 git fetch upstream
 git switch main
 git rebase upstream/main
 git push origin main
 
-<span class="pl-c"><span class="pl-c">#</span> 3. 开发</span>
+# 3. 开发
 git switch -c fix/issue-42
-git add -p <span class="pl-k">&amp;&amp;</span> git commit -m <span class="pl-s"><span class="pl-pds">"</span>fix(parser): 修正空值解析崩溃<span class="pl-pds">"</span></span>
+git add -p &amp;&amp; git commit -m "fix(parser): 修正空值解析崩溃"
 git push -u origin fix/issue-42
 
-<span class="pl-c"><span class="pl-c">#</span> 4. 在网页上向 upstream 发起 Merge Request</span></pre></div>
+# 4. 在网页上向 upstream 发起 Merge Request
+</code></pre>
 <p>GitLab 的 MR 支持「允许目标项目的维护者向你的源分支推送」选项，方便评审人直接帮你补丁。</p>
 <h3>4.4 Merge Request 完整流程</h3>
 <ol>
@@ -728,14 +737,16 @@ git push -u origin fix/issue-42
 <p>GitLab MR 页面也提供<strong>在线冲突解决</strong>工具，适合小冲突；复杂冲突请在本地用 IDE 处理。</p>
 <p>预防：小步提交、分支寿命 &lt; 3 天、统一格式化工具（Prettier / Black / gofmt）。</p>
 <h3>5.6 变基与历史整理</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate">git rebase main                  <span class="pl-c"><span class="pl-c">#</span> 同步主干</span>
-git rebase -i HEAD~3             <span class="pl-c"><span class="pl-c">#</span> 整理最近 3 个提交</span>
-git push --force-with-lease      <span class="pl-c"><span class="pl-c">#</span> 安全的强制推送</span></pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">git rebase main                  # 同步主干
+git rebase -i HEAD~3             # 整理最近 3 个提交
+git push --force-with-lease      # 安全的强制推送
+</code></pre>
 <p><strong>黄金法则</strong>：绝不 rebase 已被他人依赖的共享提交。<code class="notranslate">--force-with-lease</code> 优于 <code class="notranslate">--force</code>。</p>
 <h3>5.7 标签与版本号</h3>
 <p>采用 <strong>SemVer</strong>：<code class="notranslate">MAJOR.MINOR.PATCH</code>。</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">git tag -a v2.1.0 -m <span class="pl-s"><span class="pl-pds">"</span>v2.1.0：新增导出功能<span class="pl-pds">"</span></span>
-git push origin v2.1.0</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">git tag -a v2.1.0 -m "v2.1.0：新增导出功能"
+git push origin v2.1.0
+</code></pre>
 <p>在 GitLab 中可为标签创建 <strong>Release</strong>（见 8.5 节），自动生成变更列表并挂载产物。</p>
 <hr>
 <h2>6. 项目与团队协作</h2>
@@ -801,18 +812,19 @@ git push origin v2.1.0</pre></div>
 <li><strong>MR 模板</strong>：<code class="notranslate">.gitlab/merge_request_templates/Default.md</code>。</li>
 <li>创建 Issue / MR 时从下拉框选择模板。</li>
 </ul>
-<div class="highlight highlight-text-md"><pre class="notranslate"><span class="pl-c"><span class="pl-c">&lt;!--</span> .gitlab/issue_templates/Bug.md <span class="pl-c">--&gt;</span></span>
-<span class="pl-mh">## <span class="pl-en">环境</span></span>
-<span class="pl-v">-</span> 操作系统：
-<span class="pl-v">-</span> 版本号：
+<pre lang="markdown" class="notranslate"><code class="notranslate">&lt;!-- .gitlab/issue_templates/Bug.md --&gt;
+## 环境
+- 操作系统：
+- 版本号：
 
-<span class="pl-mh">## <span class="pl-en">复现步骤</span></span>
-<span class="pl-s">1</span><span class="pl-v">.</span>
-<span class="pl-s">2</span><span class="pl-v">.</span>
+## 复现步骤
+1.
+2.
 
-<span class="pl-mh">## <span class="pl-en">期望行为</span></span>
-<span class="pl-mh">## <span class="pl-en">实际行为</span></span>
-<span class="pl-mh">## <span class="pl-en">日志 / 截图</span></span></pre></div>
+## 期望行为
+## 实际行为
+## 日志 / 截图
+</code></pre>
 <hr>
 <h2>7. CI/CD 核心</h2>
 <h3>7.1 核心概念</h3>
@@ -856,49 +868,53 @@ git push origin v2.1.0</pre></div>
 </table></markdown-accessiblity-table>
 <h3>7.2 第一条流水线</h3>
 <p>在仓库根目录创建 <code class="notranslate">.gitlab-ci.yml</code>：</p>
-<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">stages</span>:
-  - <span class="pl-s">test</span>
-  - <span class="pl-s">build</span>
+<pre lang="yaml" class="notranslate"><code class="notranslate">stages:
+  - test
+  - build
 
-<span class="pl-ent">hello</span>:
-  <span class="pl-ent">stage</span>: <span class="pl-s">test</span>
-  <span class="pl-ent">script</span>:
-    - <span class="pl-s">echo "Hello GitLab CI"</span>
-    - <span class="pl-s">uname -a</span>
+hello:
+  stage: test
+  script:
+    - echo "Hello GitLab CI"
+    - uname -a
 
-<span class="pl-ent">build</span>:
-  <span class="pl-ent">stage</span>: <span class="pl-s">build</span>
-  <span class="pl-ent">script</span>:
-    - <span class="pl-s">echo "构建完成"</span>
-  <span class="pl-ent">artifacts</span>:
-    <span class="pl-ent">paths</span>:
-      - <span class="pl-s">output/</span></pre></div>
+build:
+  stage: build
+  script:
+    - echo "构建完成"
+  artifacts:
+    paths:
+      - output/
+</code></pre>
 <p>推送到 GitLab 后，<strong>CI/CD → Pipelines</strong> 会自动出现流水线。YAML 语法错误时，可用内置的 <strong>CI Lint</strong>（CI/CD → Editor → Validate）校验。</p>
 <h3>7.3 Runner：安装与注册</h3>
 <p>Runner 是独立组件，安装在执行机器上：</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Debian/Ubuntu</span>
-curl -L <span class="pl-s"><span class="pl-pds">"</span>https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh<span class="pl-pds">"</span></span> <span class="pl-k">|</span> sudo bash
+<pre lang="bash" class="notranslate"><code class="notranslate"># Debian/Ubuntu
+curl -L "https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh" | sudo bash
 sudo apt-get install gitlab-runner
 
-<span class="pl-c"><span class="pl-c">#</span> 验证</span>
-gitlab-runner --version</pre></div>
+# 验证
+gitlab-runner --version
+</code></pre>
 <p><strong>注册（新版推荐流程）</strong>：</p>
 <ol>
 <li>在 GitLab 界面创建 Runner：<strong>Admin Area（或 Group/Project）→ Build → Runners → New runner</strong>，得到形如 <code class="notranslate">glrt-xxxxxxxx</code> 的认证令牌。</li>
 <li>在执行机上运行：</li>
 </ol>
-<div class="highlight highlight-source-shell"><pre class="notranslate">sudo gitlab-runner register \
+<pre lang="bash" class="notranslate"><code class="notranslate">sudo gitlab-runner register \
   --non-interactive \
   --url https://gitlab.example.com/ \
   --token glrt-xxxxxxxx \
   --executor docker \
   --docker-image alpine:latest \
-  --description <span class="pl-s"><span class="pl-pds">"</span>docker-runner-01<span class="pl-pds">"</span></span></pre></div>
+  --description "docker-runner-01"
+</code></pre>
 <p>常用管理命令：</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">sudo gitlab-runner list          <span class="pl-c"><span class="pl-c">#</span> 列出已注册 Runner</span>
-sudo gitlab-runner verify        <span class="pl-c"><span class="pl-c">#</span> 校验连通性</span>
+<pre lang="bash" class="notranslate"><code class="notranslate">sudo gitlab-runner list          # 列出已注册 Runner
+sudo gitlab-runner verify        # 校验连通性
 sudo gitlab-runner unregister --name docker-runner-01
-sudo gitlab-runner logs</pre></div>
+sudo gitlab-runner logs
+</code></pre>
 <p><strong>执行器选型</strong>：</p>
 <markdown-accessiblity-table><table role="table">
 <thead>
@@ -934,76 +950,77 @@ sudo gitlab-runner logs</pre></div>
 <p><strong>安全要点</strong>：给涉及生产的 Runner 打上 <strong>Protected</strong> 标记（Runner 设置中开启），使其只执行受保护分支/标签的作业；配合 Job Tags（如 <code class="notranslate">tags: [docker, gpu]</code>）区分资源池。</p>
 <h3>7.4 .gitlab-ci.yml 语法全解</h3>
 <p>一个贴近真实项目的完整示例：</p>
-<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">default</span>:
-  <span class="pl-ent">image</span>: <span class="pl-s">node:20-alpine</span>
-  <span class="pl-ent">interruptible</span>: <span class="pl-c1">true</span>
+<pre lang="yaml" class="notranslate"><code class="notranslate">default:
+  image: node:20-alpine
+  interruptible: true
 
-<span class="pl-ent">workflow</span>:
-  <span class="pl-ent">rules</span>:
-    - <span class="pl-ent">if</span>: <span class="pl-s">$CI_PIPELINE_SOURCE == "merge_request_event"</span>
-    - <span class="pl-ent">if</span>: <span class="pl-s">$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH</span>
-    - <span class="pl-ent">if</span>: <span class="pl-s">$CI_COMMIT_TAG</span>
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
 
-<span class="pl-ent">variables</span>:
-  <span class="pl-ent">npm_config_cache</span>: <span class="pl-s"><span class="pl-pds">"</span>$CI_PROJECT_DIR/.npm<span class="pl-pds">"</span></span>
-  <span class="pl-ent">NODE_ENV</span>: <span class="pl-s"><span class="pl-pds">"</span>test<span class="pl-pds">"</span></span>
+variables:
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+  NODE_ENV: "test"
 
-<span class="pl-ent">stages</span>:
-  - <span class="pl-s">test</span>
-  - <span class="pl-s">build</span>
-  - <span class="pl-s">deploy</span>
+stages:
+  - test
+  - build
+  - deploy
 
-<span class="pl-ent">cache</span>:
-  <span class="pl-ent">key</span>:
-    <span class="pl-ent">files</span>:
-      - <span class="pl-s">package-lock.json</span>
-  <span class="pl-ent">paths</span>:
-    - <span class="pl-s">.npm/</span>
+cache:
+  key:
+    files:
+      - package-lock.json
+  paths:
+    - .npm/
 
-<span class="pl-ent">test</span>:
-  <span class="pl-ent">stage</span>: <span class="pl-s">test</span>
-  <span class="pl-ent">parallel</span>: <span class="pl-c1">3</span>
-  <span class="pl-ent">script</span>:
-    - <span class="pl-s">npm ci --cache .npm --prefer-offline</span>
-    - <span class="pl-s">npm run lint</span>
-    - <span class="pl-s">npm test</span>
-  <span class="pl-ent">coverage</span>: <span class="pl-s"><span class="pl-pds">'</span>/All files\s*\|\s*([\d.]+)/<span class="pl-pds">'</span></span>
-  <span class="pl-ent">artifacts</span>:
-    <span class="pl-ent">when</span>: <span class="pl-s">always</span>
-    <span class="pl-ent">expire_in</span>: <span class="pl-s">7 days</span>
-    <span class="pl-ent">paths</span>:
-      - <span class="pl-s">coverage/</span>
-    <span class="pl-ent">reports</span>:
-      <span class="pl-ent">junit</span>: <span class="pl-s">reports/junit.xml</span>
-      <span class="pl-ent">coverage_report</span>:
-        <span class="pl-ent">coverage_format</span>: <span class="pl-s">cobertura</span>
-        <span class="pl-ent">path</span>: <span class="pl-s">coverage/cobertura-coverage.xml</span>
+test:
+  stage: test
+  parallel: 3
+  script:
+    - npm ci --cache .npm --prefer-offline
+    - npm run lint
+    - npm test
+  coverage: '/All files\s*\|\s*([\d.]+)/'
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths:
+      - coverage/
+    reports:
+      junit: reports/junit.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
 
-<span class="pl-ent">build</span>:
-  <span class="pl-ent">stage</span>: <span class="pl-s">build</span>
-  <span class="pl-ent">needs</span>: <span class="pl-s">[test]</span>
-  <span class="pl-ent">rules</span>:
-    - <span class="pl-ent">if</span>: <span class="pl-s">$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH</span>
-    - <span class="pl-ent">if</span>: <span class="pl-s">$CI_COMMIT_TAG</span>
-  <span class="pl-ent">script</span>:
-    - <span class="pl-s">npm run build</span>
-  <span class="pl-ent">artifacts</span>:
-    <span class="pl-ent">paths</span>: <span class="pl-s">[dist/]</span>
-    <span class="pl-ent">expire_in</span>: <span class="pl-s">30 days</span>
+build:
+  stage: build
+  needs: [test]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
+  script:
+    - npm run build
+  artifacts:
+    paths: [dist/]
+    expire_in: 30 days
 
-<span class="pl-ent">deploy</span>:
-  <span class="pl-ent">stage</span>: <span class="pl-s">deploy</span>
-  <span class="pl-ent">needs</span>: <span class="pl-s">[build]</span>
-  <span class="pl-ent">environment</span>:
-    <span class="pl-ent">name</span>: <span class="pl-s">production</span>
-    <span class="pl-ent">url</span>: <span class="pl-s">https://app.example.com</span>
-    <span class="pl-ent">deployment_tier</span>: <span class="pl-s">production</span>
-  <span class="pl-ent">script</span>:
-    - <span class="pl-s">./scripts/deploy.sh</span>
-  <span class="pl-ent">rules</span>:
-    - <span class="pl-ent">if</span>: <span class="pl-s">$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH</span>
-      <span class="pl-ent">when</span>: <span class="pl-s">manual</span>
-      <span class="pl-ent">allow_failure</span>: <span class="pl-c1">false</span></pre></div>
+deploy:
+  stage: deploy
+  needs: [build]
+  environment:
+    name: production
+    url: https://app.example.com
+    deployment_tier: production
+  script:
+    - ./scripts/deploy.sh
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
+      allow_failure: false
+</code></pre>
 <p>要点解读：</p>
 <ul>
 <li><strong><code class="notranslate">workflow:rules</code></strong> 控制「是否生成流水线」，避免同一提交重复触发 MR 流水线与分支流水线。</li>
@@ -1084,78 +1101,83 @@ sudo gitlab-runner logs</pre></div>
 </table></markdown-accessiblity-table>
 <p>经验法则：<strong>依赖进 cache，结果进 artifacts</strong>。把 <code class="notranslate">node_modules</code> 放 artifacts 是常见反模式，体积大且拖慢上传。</p>
 <h3>7.7 rules 语法</h3>
-<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">job</span>:
-  <span class="pl-ent">script</span>: <span class="pl-s">./test.sh</span>
-  <span class="pl-ent">rules</span>:
-    - <span class="pl-ent">if</span>: <span class="pl-s">$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/      </span><span class="pl-c"><span class="pl-c">#</span> 正则匹配标签</span>
-      <span class="pl-ent">when</span>: <span class="pl-s">always</span>
-    - <span class="pl-ent">if</span>: <span class="pl-s">$CI_PIPELINE_SOURCE == "merge_request_event"</span>
-      <span class="pl-ent">changes</span>:                                        <span class="pl-c"><span class="pl-c">#</span> 相关文件变更才触发</span>
-        - <span class="pl-s">src/**/*</span>
-        - <span class="pl-s">package.json</span>
-    - <span class="pl-ent">if</span>: <span class="pl-s">$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH</span>
-      <span class="pl-ent">exists</span>:                                           <span class="pl-c"><span class="pl-c">#</span> 文件存在才触发</span>
-        - <span class="pl-s">Dockerfile</span>
-    - <span class="pl-ent">when</span>: <span class="pl-s">manual                                     </span><span class="pl-c"><span class="pl-c">#</span> 兜底</span>
-      <span class="pl-ent">allow_failure</span>: <span class="pl-c1">true</span></pre></div>
+<pre lang="yaml" class="notranslate"><code class="notranslate">job:
+  script: ./test.sh
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/      # 正则匹配标签
+      when: always
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:                                        # 相关文件变更才触发
+        - src/**/*
+        - package.json
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      exists:                                           # 文件存在才触发
+        - Dockerfile
+    - when: manual                                     # 兜底
+      allow_failure: true
+</code></pre>
 <blockquote>
 <p><code class="notranslate">only/except</code> 仍可用但已停止演进，新项目请直接用 <code class="notranslate">rules</code>——表达力更强，且可逐条控制 <code class="notranslate">when</code> 与 <code class="notranslate">allow_failure</code>。</p>
 </blockquote>
 <h3>7.8 复用：include / extends / 组件</h3>
-<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">include</span>:
-  - <span class="pl-ent">template</span>: <span class="pl-s">Jobs/SAST.gitlab-ci.yml          </span><span class="pl-c"><span class="pl-c">#</span> 官方模板</span>
-  - <span class="pl-ent">local</span>: <span class="pl-s">ci/build.yml                        </span><span class="pl-c"><span class="pl-c">#</span> 仓库内文件</span>
-  - <span class="pl-ent">project</span>: <span class="pl-s">devops/ci-templates               </span><span class="pl-c"><span class="pl-c">#</span> 其他项目的文件</span>
-    <span class="pl-ent">ref</span>: <span class="pl-c1">v2</span>
-    <span class="pl-ent">file</span>: <span class="pl-s">/templates/docker.yml</span>
-  - <span class="pl-ent">remote</span>: <span class="pl-s">https://example.com/shared.yml</span>
+<pre lang="yaml" class="notranslate"><code class="notranslate">include:
+  - template: Jobs/SAST.gitlab-ci.yml          # 官方模板
+  - local: ci/build.yml                        # 仓库内文件
+  - project: devops/ci-templates               # 其他项目的文件
+    ref: v2
+    file: /templates/docker.yml
+  - remote: https://example.com/shared.yml
 
-<span class="pl-ent">extends</span>: <span class="pl-s">.docker_build                          </span><span class="pl-c"><span class="pl-c">#</span> 覆盖式继承</span>
+extends: .docker_build                          # 覆盖式继承
 
-<span class="pl-ent">build_api</span>:
-  <span class="pl-ent">extends</span>: <span class="pl-s">.docker_build</span>
-  <span class="pl-ent">variables</span>:
-    <span class="pl-ent">IMAGE_NAME</span>: <span class="pl-s">api</span></pre></div>
+build_api:
+  extends: .docker_build
+  variables:
+    IMAGE_NAME: api
+</code></pre>
 <p><code class="notranslate">.gitlab-ci.yml</code> 中的 <code class="notranslate">!reference [.template, script]</code> 可局部引用片段；更结构化的做法是 <strong>CI/CD Components</strong>（<code class="notranslate">spec:inputs</code> 声明输入），适合在组织内沉淀标准化流水线。</p>
 <h3>7.9 子流水线与多项目流水线</h3>
-<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 子流水线：在当前项目内动态生成并触发</span>
-<span class="pl-ent">monorepo-pipeline</span>:
-  <span class="pl-ent">stage</span>: <span class="pl-s">build</span>
-  <span class="pl-ent">trigger</span>:
-    <span class="pl-ent">include</span>: <span class="pl-s">generated/deploy.yml</span>
-    <span class="pl-ent">strategy</span>: <span class="pl-s">depend          </span><span class="pl-c"><span class="pl-c">#</span> 子流水线失败影响父流水线</span>
+<pre lang="yaml" class="notranslate"><code class="notranslate"># 子流水线：在当前项目内动态生成并触发
+monorepo-pipeline:
+  stage: build
+  trigger:
+    include: generated/deploy.yml
+    strategy: depend          # 子流水线失败影响父流水线
 
-<span class="pl-c"><span class="pl-c">#</span> 多项目流水线：触发另一个项目</span>
-<span class="pl-ent">deploy-infra</span>:
-  <span class="pl-ent">stage</span>: <span class="pl-s">deploy</span>
-  <span class="pl-ent">trigger</span>:
-    <span class="pl-ent">project</span>: <span class="pl-s">infra/terraform</span>
-    <span class="pl-ent">branch</span>: <span class="pl-s">main</span>
-    <span class="pl-ent">strategy</span>: <span class="pl-s">depend</span></pre></div>
+# 多项目流水线：触发另一个项目
+deploy-infra:
+  stage: deploy
+  trigger:
+    project: infra/terraform
+    branch: main
+    strategy: depend
+</code></pre>
 <h3>7.10 并行与效率</h3>
-<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">test</span>:
-  <span class="pl-ent">stage</span>: <span class="pl-s">test</span>
-  <span class="pl-ent">parallel</span>:
-    <span class="pl-ent">matrix</span>:
-      - <span class="pl-ent">NODE_VERSION</span>: <span class="pl-s">[18, 20, 22]</span>
-        <span class="pl-ent">DB</span>: <span class="pl-s">[postgres, mysql]      </span><span class="pl-c"><span class="pl-c">#</span> 组合矩阵</span>
-  <span class="pl-ent">script</span>:
-    - <span class="pl-s">npm test</span></pre></div>
+<pre lang="yaml" class="notranslate"><code class="notranslate">test:
+  stage: test
+  parallel:
+    matrix:
+      - NODE_VERSION: [18, 20, 22]
+        DB: [postgres, mysql]      # 组合矩阵
+  script:
+    - npm test
+</code></pre>
 <ul>
 <li><code class="notranslate">parallel: N</code>：把单作业拆成 N 个并行分片（需测试框架支持分片）。</li>
 <li><code class="notranslate">interruptible</code> + 合理 <code class="notranslate">cache</code> key + <code class="notranslate">needs</code> DAG，是提速三板斧。</li>
 <li>大仓库可开启 Git 深度控制与「浅克隆」优化（Runner 的 <code class="notranslate">GIT_DEPTH</code>）。</li>
 </ul>
 <h3>7.11 定时、手动与延迟作业</h3>
-<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">nightly</span>:
-  <span class="pl-ent">script</span>: <span class="pl-s">./run-e2e.sh</span>
-  <span class="pl-ent">rules</span>:
-    - <span class="pl-ent">if</span>: <span class="pl-s">$CI_PIPELINE_SOURCE == "schedule"    </span><span class="pl-c"><span class="pl-c">#</span> 由 CI/CD → Schedules 创建</span>
+<pre lang="yaml" class="notranslate"><code class="notranslate">nightly:
+  script: ./run-e2e.sh
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"    # 由 CI/CD → Schedules 创建
 
-<span class="pl-ent">rollback</span>:
-  <span class="pl-ent">script</span>: <span class="pl-s">./rollback.sh</span>
-  <span class="pl-ent">when</span>: <span class="pl-s">delayed</span>
-  <span class="pl-ent">start_in</span>: <span class="pl-s">30 minutes                        </span><span class="pl-c"><span class="pl-c">#</span> 延迟执行，可随时取消</span></pre></div>
+rollback:
+  script: ./rollback.sh
+  when: delayed
+  start_in: 30 minutes                        # 延迟执行，可随时取消
+</code></pre>
 <h3>7.12 测试报告与质量门禁</h3>
 <ul>
 <li><strong>JUnit 报告</strong>：<code class="notranslate">artifacts.reports.junit</code> → MR 页面直接显示用例失败明细。</li>
@@ -1166,38 +1188,40 @@ sudo gitlab-runner logs</pre></div>
 <hr>
 <h2>8. 部署与发布</h2>
 <h3>8.1 环境（Environments）</h3>
-<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">deploy_staging</span>:
-  <span class="pl-ent">stage</span>: <span class="pl-s">deploy</span>
-  <span class="pl-ent">environment</span>:
-    <span class="pl-ent">name</span>: <span class="pl-s">staging</span>
-    <span class="pl-ent">url</span>: <span class="pl-s">https://staging.example.com</span>
-    <span class="pl-ent">deployment_tier</span>: <span class="pl-s">staging</span>
-  <span class="pl-ent">script</span>: <span class="pl-s">./deploy.sh</span></pre></div>
+<pre lang="yaml" class="notranslate"><code class="notranslate">deploy_staging:
+  stage: deploy
+  environment:
+    name: staging
+    url: https://staging.example.com
+    deployment_tier: staging
+  script: ./deploy.sh
+</code></pre>
 <p>部署后在 <strong>Operate → Environments</strong> 可看到每个环境的部署历史、当前版本、关联 MR 与提交，支持<strong>一键回滚</strong>（Re-run 之前的部署作业）。</p>
 <p>环境层级（deployment tier）：<code class="notranslate">production</code>、<code class="notranslate">staging</code>、<code class="notranslate">testing</code>、<code class="notranslate">development</code>、<code class="notranslate">other</code>，用于区分保护级别与仪表盘分组。</p>
 <h3>8.2 Review Apps（动态预览环境）</h3>
 <p>每个 MR 自动部署一份独立预览环境：</p>
-<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">review</span>:
-  <span class="pl-ent">stage</span>: <span class="pl-s">deploy</span>
-  <span class="pl-ent">script</span>:
-    - <span class="pl-s">./deploy_review.sh "$CI_COMMIT_REF_SLUG"</span>
-  <span class="pl-ent">environment</span>:
-    <span class="pl-ent">name</span>: <span class="pl-s">review/$CI_COMMIT_REF_SLUG</span>
-    <span class="pl-ent">url</span>: <span class="pl-s">https://$CI_COMMIT_REF_SLUG.review.example.com</span>
-    <span class="pl-ent">on_stop</span>: <span class="pl-s">stop_review</span>
-    <span class="pl-ent">auto_stop_in</span>: <span class="pl-s">1 week</span>
-  <span class="pl-ent">rules</span>:
-    - <span class="pl-ent">if</span>: <span class="pl-s">$CI_PIPELINE_SOURCE == "merge_request_event"</span>
+<pre lang="yaml" class="notranslate"><code class="notranslate">review:
+  stage: deploy
+  script:
+    - ./deploy_review.sh "$CI_COMMIT_REF_SLUG"
+  environment:
+    name: review/$CI_COMMIT_REF_SLUG
+    url: https://$CI_COMMIT_REF_SLUG.review.example.com
+    on_stop: stop_review
+    auto_stop_in: 1 week
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
-<span class="pl-ent">stop_review</span>:
-  <span class="pl-ent">stage</span>: <span class="pl-s">deploy</span>
-  <span class="pl-ent">script</span>: <span class="pl-s">./teardown_review.sh "$CI_COMMIT_REF_SLUG"</span>
-  <span class="pl-ent">environment</span>:
-    <span class="pl-ent">name</span>: <span class="pl-s">review/$CI_COMMIT_REF_SLUG</span>
-    <span class="pl-ent">action</span>: <span class="pl-s">stop</span>
-  <span class="pl-ent">rules</span>:
-    - <span class="pl-ent">if</span>: <span class="pl-s">$CI_PIPELINE_SOURCE == "merge_request_event"</span>
-      <span class="pl-ent">when</span>: <span class="pl-s">manual</span></pre></div>
+stop_review:
+  stage: deploy
+  script: ./teardown_review.sh "$CI_COMMIT_REF_SLUG"
+  environment:
+    name: review/$CI_COMMIT_REF_SLUG
+    action: stop
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: manual
+</code></pre>
 <p><code class="notranslate">on_stop</code> 作业负责销毁环境；<code class="notranslate">auto_stop_in</code> 让长期闲置的预览环境自动回收，控制成本。MR 页面会直接显示预览链接。</p>
 <h3>8.3 部署审批与冻结</h3>
 <ul>
@@ -1206,60 +1230,65 @@ sudo gitlab-runner logs</pre></div>
 <li><strong>审批流</strong>：<code class="notranslate">when: manual</code> 是最朴素的审批闸门，任何层级都可用。</li>
 </ul>
 <h3>8.4 Release 与发布</h3>
-<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">release</span>:
-  <span class="pl-ent">stage</span>: <span class="pl-s">deploy</span>
-  <span class="pl-ent">image</span>: <span class="pl-s">registry.gitlab.com/gitlab-org/release-cli:latest</span>
-  <span class="pl-ent">needs</span>: <span class="pl-s">[build]</span>
-  <span class="pl-ent">rules</span>:
-    - <span class="pl-ent">if</span>: <span class="pl-s">$CI_COMMIT_TAG</span>
-  <span class="pl-ent">script</span>:
-    - <span class="pl-s">echo "创建 Release"</span>
-  <span class="pl-ent">release</span>:
-    <span class="pl-ent">tag_name</span>: <span class="pl-s">$CI_COMMIT_TAG</span>
-    <span class="pl-ent">name</span>: <span class="pl-s"><span class="pl-pds">"</span>Release $CI_COMMIT_TAG<span class="pl-pds">"</span></span>
-    <span class="pl-ent">description</span>: <span class="pl-s"><span class="pl-pds">"</span>详见 CHANGELOG.md<span class="pl-pds">"</span></span>
-    <span class="pl-ent">assets</span>:
-      <span class="pl-ent">links</span>:
-        - <span class="pl-ent">name</span>: <span class="pl-s"><span class="pl-pds">"</span>安装包<span class="pl-pds">"</span></span>
-          <span class="pl-ent">url</span>: <span class="pl-s"><span class="pl-pds">"</span>${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/download?job=build<span class="pl-pds">"</span></span></pre></div>
+<pre lang="yaml" class="notranslate"><code class="notranslate">release:
+  stage: deploy
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  needs: [build]
+  rules:
+    - if: $CI_COMMIT_TAG
+  script:
+    - echo "创建 Release"
+  release:
+    tag_name: $CI_COMMIT_TAG
+    name: "Release $CI_COMMIT_TAG"
+    description: "详见 CHANGELOG.md"
+    assets:
+      links:
+        - name: "安装包"
+          url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/download?job=build"
+</code></pre>
 <p>也可以用命令行：</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">glab release create v2.1.0 --notes <span class="pl-s"><span class="pl-pds">"</span>新增导出功能<span class="pl-pds">"</span></span> dist/app.tar.gz</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">glab release create v2.1.0 --notes "新增导出功能" dist/app.tar.gz
+</code></pre>
 <h3>8.5 Container Registry</h3>
 <p>GitLab 内建镜像仓库，地址通常为 <code class="notranslate">registry.gitlab.com/&lt;group&gt;/&lt;project&gt;</code>（自建为 <code class="notranslate">gitlab.example.com:5050/...</code>）。</p>
-<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">build-image</span>:
-  <span class="pl-ent">stage</span>: <span class="pl-s">build</span>
-  <span class="pl-ent">image</span>: <span class="pl-s">docker:27</span>
-  <span class="pl-ent">services</span>:
-    - <span class="pl-s">docker:27-dind</span>
-  <span class="pl-ent">variables</span>:
-    <span class="pl-ent">DOCKER_TLS_CERTDIR</span>: <span class="pl-s"><span class="pl-pds">"</span>/certs<span class="pl-pds">"</span></span>
-  <span class="pl-ent">script</span>:
-    - <span class="pl-s">echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"</span>
-    - <span class="pl-s">docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" .</span>
-    - <span class="pl-s">docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"</span>
-    - <span class="pl-s">|</span>
-<span class="pl-s">      if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then</span>
-<span class="pl-s">        docker tag "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" "$CI_REGISTRY_IMAGE:latest"</span>
-<span class="pl-s">        docker push "$CI_REGISTRY_IMAGE:latest"</span>
-<span class="pl-s">      fi</span></pre></div>
+<pre lang="yaml" class="notranslate"><code class="notranslate">build-image:
+  stage: build
+  image: docker:27
+  services:
+    - docker:27-dind
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" .
+    - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then
+        docker tag "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" "$CI_REGISTRY_IMAGE:latest"
+        docker push "$CI_REGISTRY_IMAGE:latest"
+      fi
+</code></pre>
 <blockquote>
 <p>提示：内网环境无法访问 Docker Hub 时，可把基础镜像同步到自带 Registry，或在 Runner 中配置 <code class="notranslate">registry-mirror</code>。GitLab 也支持用 Kaniko / Buildah 等无守护进程方案构建，更适合受限环境。</p>
 </blockquote>
 <h3>8.6 Package Registry</h3>
 <p>原生支持 npm、Maven、PyPI、NuGet、Composer、Go、Generic 等格式。以 npm 为例：</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">npm config <span class="pl-c1">set</span> //gitlab.example.com/api/v4/projects/<span class="pl-k">&lt;</span>id<span class="pl-k">&gt;</span>/packages/npm/:_authToken <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">${CI_JOB_TOKEN}</span><span class="pl-pds">"</span></span>
-npm publish</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">npm config set //gitlab.example.com/api/v4/projects/&lt;id&gt;/packages/npm/:_authToken "${CI_JOB_TOKEN}"
+npm publish
+</code></pre>
 <h3>8.7 GitLab Pages</h3>
 <p>最简 Pages 作业：</p>
-<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">pages</span>:
-  <span class="pl-ent">stage</span>: <span class="pl-s">deploy</span>
-  <span class="pl-ent">script</span>:
-    - <span class="pl-s">npm run build</span>
-  <span class="pl-ent">artifacts</span>:
-    <span class="pl-ent">paths</span>:
-      - <span class="pl-s">public</span>
-  <span class="pl-ent">rules</span>:
-    - <span class="pl-ent">if</span>: <span class="pl-s">$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH</span></pre></div>
+<pre lang="yaml" class="notranslate"><code class="notranslate">pages:
+  stage: deploy
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+</code></pre>
 <p>访问地址为 <code class="notranslate">https://&lt;namespace&gt;.gitlab.io/&lt;project&gt;</code>（自建实例为配置的域名）。注意 <code class="notranslate">public</code> 目录名不可更改，且 Pages 有大小与构建时长限制。</p>
 <h3>8.8 Auto DevOps</h3>
 <p>Auto DevOps 是一套开箱即用的流水线模板：构建 → 测试 → 安全扫描 → 部署到 Kubernetes（或 Review Apps）。适合快速验证，但在成熟团队中通常会被自定义流水线替代——<strong>理解原理后再决定是否使用</strong>。</p>
@@ -1306,26 +1335,28 @@ npm publish</pre></div>
 </ul>
 <h3>9.3 密钥泄露处置</h3>
 <p><strong>假设最坏情况：密钥已被推送。</strong></p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 1. 第一时间在服务方撤销并轮换密钥（优先级最高，永远先做这一步）</span>
-<span class="pl-c"><span class="pl-c">#</span> 2. 从当前代码移除</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 1. 第一时间在服务方撤销并轮换密钥（优先级最高，永远先做这一步）
+# 2. 从当前代码移除
 git rm --cached config/secrets.json
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>config/secrets.json<span class="pl-pds">"</span></span> <span class="pl-k">&gt;&gt;</span> .gitignore
-git commit -m <span class="pl-s"><span class="pl-pds">"</span>chore: 移除误提交的敏感配置<span class="pl-pds">"</span></span>
+echo "config/secrets.json" &gt;&gt; .gitignore
+git commit -m "chore: 移除误提交的敏感配置"
 
-<span class="pl-c"><span class="pl-c">#</span> 3. 必要时清洗历史（会改写哈希，团队需重新克隆）</span>
+# 3. 必要时清洗历史（会改写哈希，团队需重新克隆）
 pip install git-filter-repo
 git filter-repo --invert-paths --path config/secrets.json
-git push --force --all</pre></div>
+git push --force --all
+</code></pre>
 <p><strong>轮换永远优先于清洗历史</strong>：任何克隆、fork、CI 缓存都可能已留存旧密钥。</p>
 <p>预防：<code class="notranslate">.gitignore</code> 排除 <code class="notranslate">.env</code>、启用<strong>密钥检测（Secret Detection）</strong> 与<strong>推送保护</strong>、CI 用 Variables、提交前 <code class="notranslate">git diff --staged</code> 复查。</p>
 <h3>9.4 安全扫描能力</h3>
-<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">include</span>:
-  - <span class="pl-ent">template</span>: <span class="pl-s">Jobs/SAST.gitlab-ci.yml</span>
-  - <span class="pl-ent">template</span>: <span class="pl-s">Jobs/Secret-Detection.gitlab-ci.yml</span>
-  - <span class="pl-ent">template</span>: <span class="pl-s">Jobs/Dependency-Scanning.gitlab-ci.yml</span>
-  - <span class="pl-ent">template</span>: <span class="pl-s">Jobs/Container-Scanning.gitlab-ci.yml</span>
-  - <span class="pl-ent">template</span>: <span class="pl-s">Jobs/DAST.gitlab-ci.yml</span>
-  - <span class="pl-ent">template</span>: <span class="pl-s">Jobs/License-Scanning.gitlab-ci.yml</span></pre></div>
+<pre lang="yaml" class="notranslate"><code class="notranslate">include:
+  - template: Jobs/SAST.gitlab-ci.yml
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
+  - template: Jobs/Dependency-Scanning.gitlab-ci.yml
+  - template: Jobs/Container-Scanning.gitlab-ci.yml
+  - template: Jobs/DAST.gitlab-ci.yml
+  - template: Jobs/License-Scanning.gitlab-ci.yml
+</code></pre>
 <markdown-accessiblity-table><table role="table">
 <thead>
 <tr>
@@ -1377,34 +1408,36 @@ git push --force --all</pre></div>
 <li><strong>提交签名</strong>：要求 GPG 或 SSH 签名提交，显示 Verified 标记。</li>
 </ul>
 <h3>9.6 备份与恢复（自建实例）</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 创建备份（STRATEGY=copy 减少服务阻塞时间）</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 创建备份（STRATEGY=copy 减少服务阻塞时间）
 sudo gitlab-backup create STRATEGY=copy
 
-<span class="pl-c"><span class="pl-c">#</span> 备份目录默认位于 /var/opt/gitlab/backups</span>
-<span class="pl-c"><span class="pl-c">#</span> 必须同时备份配置与密钥：</span>
-sudo tar czf gitlab-config-<span class="pl-s"><span class="pl-pds">$(</span>date +%F<span class="pl-pds">)</span></span>.tar.gz /etc/gitlab/gitlab.rb /etc/gitlab/gitlab-secrets.json
+# 备份目录默认位于 /var/opt/gitlab/backups
+# 必须同时备份配置与密钥：
+sudo tar czf gitlab-config-$(date +%F).tar.gz /etc/gitlab/gitlab.rb /etc/gitlab/gitlab-secrets.json
 
-<span class="pl-c"><span class="pl-c">#</span> 恢复</span>
+# 恢复
 sudo gitlab-ctl stop puma
 sudo gitlab-ctl stop sidekiq
-sudo gitlab-backup restore BACKUP=<span class="pl-k">&lt;</span>时间戳<span class="pl-k">&gt;</span>
+sudo gitlab-backup restore BACKUP=&lt;时间戳&gt;
 sudo gitlab-ctl reconfigure
-sudo gitlab-ctl restart</pre></div>
+sudo gitlab-ctl restart
+</code></pre>
 <p>恢复演练必须定期做——<strong>没有验证过的备份等于没有备份</strong>。</p>
 <hr>
 <h2>10. 私有化运维与进阶</h2>
 <h3>10.1 日常运维命令</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate">sudo gitlab-ctl status              <span class="pl-c"><span class="pl-c">#</span> 服务状态</span>
-sudo gitlab-ctl reconfigure         <span class="pl-c"><span class="pl-c">#</span> 应用 gitlab.rb 配置变更</span>
-sudo gitlab-ctl restart             <span class="pl-c"><span class="pl-c">#</span> 重启全部服务</span>
-sudo gitlab-ctl tail                <span class="pl-c"><span class="pl-c">#</span> 跟踪日志</span>
+<pre lang="bash" class="notranslate"><code class="notranslate">sudo gitlab-ctl status              # 服务状态
+sudo gitlab-ctl reconfigure         # 应用 gitlab.rb 配置变更
+sudo gitlab-ctl restart             # 重启全部服务
+sudo gitlab-ctl tail                # 跟踪日志
 sudo gitlab-ctl tail nginx/gitlab_access.log
-sudo gitlab-rake gitlab:check       <span class="pl-c"><span class="pl-c">#</span> 健康检查</span>
-sudo gitlab-rake gitlab:env:info    <span class="pl-c"><span class="pl-c">#</span> 环境信息</span>
-sudo gitlab-rake gitlab:storage:info  <span class="pl-c"><span class="pl-c">#</span> 存储统计</span>
-sudo gitlab-ctl psql                <span class="pl-c"><span class="pl-c">#</span> 进入数据库</span>
-sudo gitlab-ctl redis-cli           <span class="pl-c"><span class="pl-c">#</span> 进入 Redis</span>
-sudo gitlab-ctl pg-upgrade          <span class="pl-c"><span class="pl-c">#</span> PostgreSQL 大版本升级</span></pre></div>
+sudo gitlab-rake gitlab:check       # 健康检查
+sudo gitlab-rake gitlab:env:info    # 环境信息
+sudo gitlab-rake gitlab:storage:info  # 存储统计
+sudo gitlab-ctl psql                # 进入数据库
+sudo gitlab-ctl redis-cli           # 进入 Redis
+sudo gitlab-ctl pg-upgrade          # PostgreSQL 大版本升级
+</code></pre>
 <h3>10.2 升级策略</h3>
 <ol>
 <li>阅读目标版本的 <strong>升级路径说明</strong>（跨大版本通常需要先升到中间版本并运行迁移）。</li>
@@ -1455,32 +1488,35 @@ sudo gitlab-ctl pg-upgrade          <span class="pl-c"><span class="pl-c">#</spa
 <li>自建大规模部署建议参照官方 <strong>Reference Architectures</strong>（按用户规模给出的架构蓝图）。</li>
 </ul>
 <h3>10.5 Git LFS 与大仓库</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate">git lfs install
-git lfs track <span class="pl-s"><span class="pl-pds">"</span>*.psd<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>*.zip<span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>*.mp4<span class="pl-pds">"</span></span>
+<pre lang="bash" class="notranslate"><code class="notranslate">git lfs install
+git lfs track "*.psd" "*.zip" "*.mp4"
 git add .gitattributes
-git lfs ls-files</pre></div>
+git lfs ls-files
+</code></pre>
 <p>自建实例注意调整 Nginx 的 <code class="notranslate">client_max_body_size</code> 与 Workhorse 超时，否则大文件上传会以 413/超时失败。</p>
 <h3>10.6 API 与集成</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> REST API</span>
-curl --header <span class="pl-s"><span class="pl-pds">"</span>PRIVATE-TOKEN: <span class="pl-smi">$TOKEN</span><span class="pl-pds">"</span></span> <span class="pl-s"><span class="pl-pds">"</span>https://gitlab.example.com/api/v4/projects<span class="pl-pds">"</span></span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># REST API
+curl --header "PRIVATE-TOKEN: $TOKEN" "https://gitlab.example.com/api/v4/projects"
 
-<span class="pl-c"><span class="pl-c">#</span> GraphQL（复杂查询首选，如批量拉取 MR 与流水线状态）</span>
-curl --header <span class="pl-s"><span class="pl-pds">"</span>Authorization: Bearer <span class="pl-smi">$TOKEN</span><span class="pl-pds">"</span></span> \
-     --header <span class="pl-s"><span class="pl-pds">"</span>Content-Type: application/json<span class="pl-pds">"</span></span> \
+# GraphQL（复杂查询首选，如批量拉取 MR 与流水线状态）
+curl --header "Authorization: Bearer $TOKEN" \
+     --header "Content-Type: application/json" \
      --request POST \
-     --data <span class="pl-s"><span class="pl-pds">'</span>{"query": "{ project(fullPath: \"group/proj\") { name } }"}<span class="pl-pds">'</span></span> \
-     <span class="pl-s"><span class="pl-pds">"</span>https://gitlab.example.com/api/graphql<span class="pl-pds">"</span></span></pre></div>
+     --data '{"query": "{ project(fullPath: \"group/proj\") { name } }"}' \
+     "https://gitlab.example.com/api/graphql"
+</code></pre>
 <p><strong>Webhooks</strong>：在项目 Settings → Webhooks 配置推送、MR、Tag、Pipeline 等事件回调，用于通知 IM、触发外部系统。</p>
 <p><strong>GitLab CLI（glab）</strong>：</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">glab auth login --hostname gitlab.com
+<pre lang="bash" class="notranslate"><code class="notranslate">glab auth login --hostname gitlab.com
 glab repo clone group/project
 glab mr create --fill
 glab mr list --reviewer=@me
 glab mr merge 42 --squash
-glab issue create --title <span class="pl-s"><span class="pl-pds">"</span>...<span class="pl-pds">"</span></span> --label bug
+glab issue create --title "..." --label bug
 glab ci status
 glab ci trace
-glab release create v2.1.0</pre></div>
+glab release create v2.1.0
+</code></pre>
 <h3>10.7 服务器端钩子与推规则</h3>
 <ul>
 <li><strong>Server hooks</strong>（<code class="notranslate">/var/opt/gitlab/gitlab-data/gitlab-custom-hooks/pre-receive.d/</code>）：自定义接收前校验，适合强管控场景。</li>
