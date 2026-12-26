@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://helloblog.eik.cc/post/Python-chang-yong-dai-ma-da-quan.html">
 <meta property="og:image" content="https://docs.asoe.cn/img/Hello-Logo.svg">
 <title>Python常用代码大全</title>
-<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+
 
 
 </head>
@@ -86,864 +86,891 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <div class="markdown-body" id="postBody"><p>涵盖基础语法、数据类型、函数、面向对象、文件操作、异常处理、常用标准库及实用技巧。</p>
 <hr>
 <h2>一、基础语法</h2>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-c"># 输出</span>
-<span class="pl-en">print</span>(<span class="pl-s">"Hello, World!"</span>)
-<span class="pl-en">print</span>(<span class="pl-s">"姓名:"</span>, <span class="pl-s1">name</span>, <span class="pl-s">"年龄:"</span>, <span class="pl-s1">age</span>)
-<span class="pl-en">print</span>(<span class="pl-s">f"姓名: <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">name</span><span class="pl-kos">}</span></span>, 年龄: <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">age</span><span class="pl-kos">}</span></span>"</span>)       <span class="pl-c"># f-string（推荐）</span>
-<span class="pl-en">print</span>(<span class="pl-s">"姓名: {}, 年龄: {}"</span>.<span class="pl-c1">format</span>(<span class="pl-s1">name</span>, <span class="pl-s1">age</span>))
+<pre lang="python" class="notranslate"><code class="notranslate"># 输出
+print("Hello, World!")
+print("姓名:", name, "年龄:", age)
+print(f"姓名: {name}, 年龄: {age}")       # f-string（推荐）
+print("姓名: {}, 年龄: {}".format(name, age))
 
-<span class="pl-c"># 输入</span>
-<span class="pl-s1">name</span> <span class="pl-c1">=</span> <span class="pl-en">input</span>(<span class="pl-s">"请输入姓名: "</span>)               <span class="pl-c"># 返回字符串</span>
-<span class="pl-s1">age</span> <span class="pl-c1">=</span> <span class="pl-en">int</span>(<span class="pl-en">input</span>(<span class="pl-s">"请输入年龄: "</span>))           <span class="pl-c"># 转为整数</span>
+# 输入
+name = input("请输入姓名: ")               # 返回字符串
+age = int(input("请输入年龄: "))           # 转为整数
 
-<span class="pl-c"># 注释</span>
-<span class="pl-c"># 单行注释</span>
-<span class="pl-s">"""</span>
-<span class="pl-s">多行注释 / 多行字符串</span>
-<span class="pl-s">"""</span>
+# 注释
+# 单行注释
+"""
+多行注释 / 多行字符串
+"""
 
-<span class="pl-c"># 变量与类型</span>
-<span class="pl-s1">x</span> <span class="pl-c1">=</span> <span class="pl-c1">10</span>                    <span class="pl-c"># int</span>
-<span class="pl-s1">pi</span> <span class="pl-c1">=</span> <span class="pl-c1">3.14</span>                 <span class="pl-c"># float</span>
-<span class="pl-s1">name</span> <span class="pl-c1">=</span> <span class="pl-s">"Python"</span>           <span class="pl-c"># str</span>
-<span class="pl-s1">is_ok</span> <span class="pl-c1">=</span> <span class="pl-c1">True</span>              <span class="pl-c"># bool</span>
-<span class="pl-s1">data</span> <span class="pl-c1">=</span> <span class="pl-c1">None</span>               <span class="pl-c"># NoneType</span>
+# 变量与类型
+x = 10                    # int
+pi = 3.14                 # float
+name = "Python"           # str
+is_ok = True              # bool
+data = None               # NoneType
 
-<span class="pl-c"># 类型查看与转换</span>
-<span class="pl-en">type</span>(<span class="pl-s1">x</span>)                   <span class="pl-c"># 查看类型</span>
-<span class="pl-en">int</span>(<span class="pl-s">"123"</span>)                <span class="pl-c"># 字符串 → 整数</span>
-<span class="pl-en">float</span>(<span class="pl-s">"3.14"</span>)             <span class="pl-c"># 字符串 → 浮点数</span>
-<span class="pl-en">str</span>(<span class="pl-c1">100</span>)                  <span class="pl-c"># 整数 → 字符串</span>
-<span class="pl-en">bool</span>(<span class="pl-c1">1</span>)                   <span class="pl-c"># 转布尔值</span></pre></div>
+# 类型查看与转换
+type(x)                   # 查看类型
+int("123")                # 字符串 → 整数
+float("3.14")             # 字符串 → 浮点数
+str(100)                  # 整数 → 字符串
+bool(1)                   # 转布尔值
+</code></pre>
 <hr>
 <h2>二、数据类型</h2>
 <h3>字符串（str）</h3>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-s1">s</span> <span class="pl-c1">=</span> <span class="pl-s">"Hello, Python"</span>
+<pre lang="python" class="notranslate"><code class="notranslate">s = "Hello, Python"
 
-<span class="pl-c"># 索引与切片</span>
-<span class="pl-s1">s</span>[<span class="pl-c1">0</span>]              <span class="pl-c"># 'H'</span>
-<span class="pl-s1">s</span>[<span class="pl-c1">-</span><span class="pl-c1">1</span>]             <span class="pl-c"># 'n'</span>
-<span class="pl-s1">s</span>[<span class="pl-c1">0</span>:<span class="pl-c1">5</span>]            <span class="pl-c"># 'Hello'</span>
-<span class="pl-s1">s</span>[::<span class="pl-c1">2</span>]            <span class="pl-c"># 隔一个取一个</span>
-<span class="pl-s1">s</span>[::<span class="pl-c1">-</span><span class="pl-c1">1</span>]           <span class="pl-c"># 反转字符串</span>
+# 索引与切片
+s[0]              # 'H'
+s[-1]             # 'n'
+s[0:5]            # 'Hello'
+s[::2]            # 隔一个取一个
+s[::-1]           # 反转字符串
 
-<span class="pl-c"># 常用方法</span>
-<span class="pl-s1">s</span>.<span class="pl-c1">upper</span>()                   <span class="pl-c"># 全大写</span>
-<span class="pl-s1">s</span>.<span class="pl-c1">lower</span>()                   <span class="pl-c"># 全小写</span>
-<span class="pl-s1">s</span>.<span class="pl-c1">strip</span>()                   <span class="pl-c"># 去除首尾空白</span>
-<span class="pl-s1">s</span>.<span class="pl-c1">lstrip</span>()                  <span class="pl-c"># 去除左侧空白</span>
-<span class="pl-s1">s</span>.<span class="pl-c1">rstrip</span>()                  <span class="pl-c"># 去除右侧空白</span>
-<span class="pl-s1">s</span>.<span class="pl-c1">replace</span>(<span class="pl-s">"Python"</span>, <span class="pl-s">"World"</span>)  <span class="pl-c"># 替换</span>
-<span class="pl-s1">s</span>.<span class="pl-c1">split</span>(<span class="pl-s">", "</span>)               <span class="pl-c"># 分割为列表</span>
-<span class="pl-s1">s</span>.<span class="pl-c1">startswith</span>(<span class="pl-s">"Hello"</span>)       <span class="pl-c"># 是否以...开头</span>
-<span class="pl-s1">s</span>.<span class="pl-c1">endswith</span>(<span class="pl-s">"n"</span>)             <span class="pl-c"># 是否以...结尾</span>
-<span class="pl-s1">s</span>.<span class="pl-c1">find</span>(<span class="pl-s">"Python"</span>)            <span class="pl-c"># 查找位置（未找到返回 -1）</span>
-<span class="pl-s1">s</span>.<span class="pl-c1">count</span>(<span class="pl-s">"l"</span>)                <span class="pl-c"># 统计出现次数</span>
-<span class="pl-s1">s</span>.<span class="pl-c1">isdigit</span>()                 <span class="pl-c"># 是否全为数字</span>
-<span class="pl-s1">s</span>.<span class="pl-c1">isalpha</span>()                 <span class="pl-c"># 是否全为字母</span>
-<span class="pl-s1">s</span>.<span class="pl-c1">zfill</span>(<span class="pl-c1">10</span>)                 <span class="pl-c"># 左侧补零</span>
-<span class="pl-s">" "</span>.<span class="pl-c1">join</span>([<span class="pl-s">"a"</span>, <span class="pl-s">"b"</span>, <span class="pl-s">"c"</span>])   <span class="pl-c"># 列表拼接为字符串</span>
+# 常用方法
+s.upper()                   # 全大写
+s.lower()                   # 全小写
+s.strip()                   # 去除首尾空白
+s.lstrip()                  # 去除左侧空白
+s.rstrip()                  # 去除右侧空白
+s.replace("Python", "World")  # 替换
+s.split(", ")               # 分割为列表
+s.startswith("Hello")       # 是否以...开头
+s.endswith("n")             # 是否以...结尾
+s.find("Python")            # 查找位置（未找到返回 -1）
+s.count("l")                # 统计出现次数
+s.isdigit()                 # 是否全为数字
+s.isalpha()                 # 是否全为字母
+s.zfill(10)                 # 左侧补零
+" ".join(["a", "b", "c"])   # 列表拼接为字符串
 
-<span class="pl-c"># 字符串格式化</span>
-<span class="pl-s">f"结果是 <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">value</span>:.2f<span class="pl-kos">}</span></span>"</span>       <span class="pl-c"># 保留两位小数</span>
-<span class="pl-s">f"<span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">value</span>:&gt;10<span class="pl-kos">}</span></span>"</span>              <span class="pl-c"># 右对齐，宽度 10</span>
-<span class="pl-s">f"<span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">value</span>:&lt;10<span class="pl-kos">}</span></span>"</span>              <span class="pl-c"># 左对齐</span>
-<span class="pl-s">f"<span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">value</span>:^10<span class="pl-kos">}</span></span>"</span>              <span class="pl-c"># 居中</span>
-<span class="pl-s">f"<span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">value</span>:08.2f<span class="pl-kos">}</span></span>"</span>            <span class="pl-c"># 补零 + 小数</span>
-<span class="pl-s">f"<span class="pl-s1"><span class="pl-kos">{</span><span class="pl-c1">1000000</span>:,<span class="pl-kos">}</span></span>"</span>              <span class="pl-c"># 千位分隔符 → 1,000,000</span></pre></div>
+# 字符串格式化
+f"结果是 {value:.2f}"       # 保留两位小数
+f"{value:&gt;10}"              # 右对齐，宽度 10
+f"{value:&lt;10}"              # 左对齐
+f"{value:^10}"              # 居中
+f"{value:08.2f}"            # 补零 + 小数
+f"{1000000:,}"              # 千位分隔符 → 1,000,000
+</code></pre>
 <h3>列表（list）</h3>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-s1">lst</span> <span class="pl-c1">=</span> [<span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">3</span>, <span class="pl-c1">4</span>, <span class="pl-c1">5</span>]
+<pre lang="python" class="notranslate"><code class="notranslate">lst = [1, 2, 3, 4, 5]
 
-<span class="pl-c"># 增</span>
-<span class="pl-s1">lst</span>.<span class="pl-c1">append</span>(<span class="pl-c1">6</span>)               <span class="pl-c"># 末尾添加</span>
-<span class="pl-s1">lst</span>.<span class="pl-c1">insert</span>(<span class="pl-c1">0</span>, <span class="pl-c1">0</span>)            <span class="pl-c"># 指定位置插入</span>
-<span class="pl-s1">lst</span>.<span class="pl-c1">extend</span>([<span class="pl-c1">7</span>, <span class="pl-c1">8</span>])          <span class="pl-c"># 合并另一个列表</span>
+# 增
+lst.append(6)               # 末尾添加
+lst.insert(0, 0)            # 指定位置插入
+lst.extend([7, 8])          # 合并另一个列表
 
-<span class="pl-c"># 删</span>
-<span class="pl-s1">lst</span>.<span class="pl-c1">remove</span>(<span class="pl-c1">3</span>)               <span class="pl-c"># 删除第一个匹配值</span>
-<span class="pl-s1">lst</span>.<span class="pl-c1">pop</span>()                   <span class="pl-c"># 弹出末尾元素</span>
-<span class="pl-s1">lst</span>.<span class="pl-c1">pop</span>(<span class="pl-c1">0</span>)                  <span class="pl-c"># 弹出指定位置</span>
-<span class="pl-k">del</span> <span class="pl-s1">lst</span>[<span class="pl-c1">0</span>]                  <span class="pl-c"># 删除指定位置</span>
-<span class="pl-s1">lst</span>.<span class="pl-c1">clear</span>()                 <span class="pl-c"># 清空列表</span>
+# 删
+lst.remove(3)               # 删除第一个匹配值
+lst.pop()                   # 弹出末尾元素
+lst.pop(0)                  # 弹出指定位置
+del lst[0]                  # 删除指定位置
+lst.clear()                 # 清空列表
 
-<span class="pl-c"># 改查</span>
-<span class="pl-s1">lst</span>[<span class="pl-c1">0</span>] <span class="pl-c1">=</span> <span class="pl-c1">100</span>                <span class="pl-c"># 修改</span>
-<span class="pl-s1">lst</span>.<span class="pl-c1">index</span>(<span class="pl-c1">3</span>)                <span class="pl-c"># 查找索引</span>
-<span class="pl-s1">lst</span>.<span class="pl-c1">count</span>(<span class="pl-c1">3</span>)                <span class="pl-c"># 统计次数</span>
-<span class="pl-c1">3</span> <span class="pl-c1">in</span> <span class="pl-s1">lst</span>                    <span class="pl-c"># 是否包含</span>
+# 改查
+lst[0] = 100                # 修改
+lst.index(3)                # 查找索引
+lst.count(3)                # 统计次数
+3 in lst                    # 是否包含
 
-<span class="pl-c"># 排序</span>
-<span class="pl-s1">lst</span>.<span class="pl-c1">sort</span>()                  <span class="pl-c"># 原地排序</span>
-<span class="pl-s1">lst</span>.<span class="pl-c1">sort</span>(<span class="pl-s1">reverse</span><span class="pl-c1">=</span><span class="pl-c1">True</span>)      <span class="pl-c"># 降序</span>
-<span class="pl-en">sorted</span>(<span class="pl-s1">lst</span>)                 <span class="pl-c"># 返回新列表</span>
-<span class="pl-s1">lst</span>.<span class="pl-c1">reverse</span>()               <span class="pl-c"># 反转</span>
-<span class="pl-s1">lst</span>.<span class="pl-c1">copy</span>()                  <span class="pl-c"># 浅拷贝</span>
+# 排序
+lst.sort()                  # 原地排序
+lst.sort(reverse=True)      # 降序
+sorted(lst)                 # 返回新列表
+lst.reverse()               # 反转
+lst.copy()                  # 浅拷贝
 
-<span class="pl-c"># 切片</span>
-<span class="pl-s1">lst</span>[<span class="pl-c1">1</span>:<span class="pl-c1">3</span>]
-<span class="pl-s1">lst</span>[<span class="pl-c1">-</span><span class="pl-c1">3</span>:]
-<span class="pl-s1">lst</span>[::<span class="pl-c1">2</span>]
-<span class="pl-s1">lst</span>[::<span class="pl-c1">-</span><span class="pl-c1">1</span>]                   <span class="pl-c"># 反转</span>
+# 切片
+lst[1:3]
+lst[-3:]
+lst[::2]
+lst[::-1]                   # 反转
 
-<span class="pl-c"># 列表推导式</span>
-<span class="pl-s1">squares</span> <span class="pl-c1">=</span> [<span class="pl-s1">x</span><span class="pl-c1">**</span><span class="pl-c1">2</span> <span class="pl-k">for</span> <span class="pl-s1">x</span> <span class="pl-c1">in</span> <span class="pl-en">range</span>(<span class="pl-c1">10</span>)]
-<span class="pl-s1">evens</span> <span class="pl-c1">=</span> [<span class="pl-s1">x</span> <span class="pl-k">for</span> <span class="pl-s1">x</span> <span class="pl-c1">in</span> <span class="pl-en">range</span>(<span class="pl-c1">20</span>) <span class="pl-k">if</span> <span class="pl-s1">x</span> <span class="pl-c1">%</span> <span class="pl-c1">2</span> <span class="pl-c1">==</span> <span class="pl-c1">0</span>]
-<span class="pl-s1">matrix</span> <span class="pl-c1">=</span> [[<span class="pl-s1">i</span><span class="pl-c1">*</span><span class="pl-s1">j</span> <span class="pl-k">for</span> <span class="pl-s1">j</span> <span class="pl-c1">in</span> <span class="pl-en">range</span>(<span class="pl-c1">3</span>)] <span class="pl-k">for</span> <span class="pl-s1">i</span> <span class="pl-c1">in</span> <span class="pl-en">range</span>(<span class="pl-c1">3</span>)]</pre></div>
+# 列表推导式
+squares = [x**2 for x in range(10)]
+evens = [x for x in range(20) if x % 2 == 0]
+matrix = [[i*j for j in range(3)] for i in range(3)]
+</code></pre>
 <h3>元组（tuple）</h3>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-s1">t</span> <span class="pl-c1">=</span> (<span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">3</span>, <span class="pl-c1">4</span>, <span class="pl-c1">5</span>)
+<pre lang="python" class="notranslate"><code class="notranslate">t = (1, 2, 3, 4, 5)
 
-<span class="pl-s1">t</span>[<span class="pl-c1">0</span>]              <span class="pl-c"># 索引</span>
-<span class="pl-s1">t</span>[<span class="pl-c1">1</span>:<span class="pl-c1">3</span>]            <span class="pl-c"># 切片</span>
-<span class="pl-s1">t</span>.<span class="pl-c1">index</span>(<span class="pl-c1">3</span>)        <span class="pl-c"># 查找</span>
-<span class="pl-s1">t</span>.<span class="pl-c1">count</span>(<span class="pl-c1">2</span>)        <span class="pl-c"># 统计</span>
-<span class="pl-en">len</span>(<span class="pl-s1">t</span>)            <span class="pl-c"># 长度</span>
+t[0]              # 索引
+t[1:3]            # 切片
+t.index(3)        # 查找
+t.count(2)        # 统计
+len(t)            # 长度
 
-<span class="pl-c"># 解包</span>
-<span class="pl-s1">a</span>, <span class="pl-s1">b</span>, <span class="pl-s1">c</span>, <span class="pl-s1">d</span>, <span class="pl-s1">e</span> <span class="pl-c1">=</span> <span class="pl-s1">t</span>
-<span class="pl-s1">first</span>, <span class="pl-c1">*</span><span class="pl-s1">rest</span> <span class="pl-c1">=</span> <span class="pl-s1">t</span>          <span class="pl-c"># first=1, rest=[2,3,4,5]</span>
-<span class="pl-s1">first</span>, <span class="pl-c1">*</span><span class="pl-s1">mid</span>, <span class="pl-s1">last</span> <span class="pl-c1">=</span> <span class="pl-s1">t</span>     <span class="pl-c"># first=1, mid=[2,3,4], last=5</span>
+# 解包
+a, b, c, d, e = t
+first, *rest = t          # first=1, rest=[2,3,4,5]
+first, *mid, last = t     # first=1, mid=[2,3,4], last=5
 
-<span class="pl-c"># 元组是不可变的，不能修改</span></pre></div>
+# 元组是不可变的，不能修改
+</code></pre>
 <h3>字典（dict）</h3>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-s1">d</span> <span class="pl-c1">=</span> {<span class="pl-s">"name"</span>: <span class="pl-s">"Alice"</span>, <span class="pl-s">"age"</span>: <span class="pl-c1">25</span>, <span class="pl-s">"city"</span>: <span class="pl-s">"Beijing"</span>}
+<pre lang="python" class="notranslate"><code class="notranslate">d = {"name": "Alice", "age": 25, "city": "Beijing"}
 
-<span class="pl-c"># 增改</span>
-<span class="pl-s1">d</span>[<span class="pl-s">"email"</span>] <span class="pl-c1">=</span> <span class="pl-s">"alice@example.com"</span>    <span class="pl-c"># 新增</span>
-<span class="pl-s1">d</span>[<span class="pl-s">"age"</span>] <span class="pl-c1">=</span> <span class="pl-c1">26</span>                       <span class="pl-c"># 修改</span>
-<span class="pl-s1">d</span>.<span class="pl-c1">update</span>({<span class="pl-s">"phone"</span>: <span class="pl-s">"123456"</span>})       <span class="pl-c"># 批量更新</span>
-<span class="pl-s1">d</span>.<span class="pl-c1">setdefault</span>(<span class="pl-s">"score"</span>, <span class="pl-c1">100</span>)          <span class="pl-c"># 不存在则设置默认值</span>
+# 增改
+d["email"] = "alice@example.com"    # 新增
+d["age"] = 26                       # 修改
+d.update({"phone": "123456"})       # 批量更新
+d.setdefault("score", 100)          # 不存在则设置默认值
 
-<span class="pl-c"># 查</span>
-<span class="pl-s1">d</span>[<span class="pl-s">"name"</span>]                  <span class="pl-c"># 获取（不存在会报 KeyError）</span>
-<span class="pl-s1">d</span>.<span class="pl-c1">get</span>(<span class="pl-s">"name"</span>)              <span class="pl-c"># 获取（不存在返回 None）</span>
-<span class="pl-s1">d</span>.<span class="pl-c1">get</span>(<span class="pl-s">"score"</span>, <span class="pl-c1">0</span>)          <span class="pl-c"># 获取（不存在返回默认值）</span>
-<span class="pl-s">"name"</span> <span class="pl-c1">in</span> <span class="pl-s1">d</span>                <span class="pl-c"># 判断键是否存在</span>
-<span class="pl-s1">d</span>.<span class="pl-c1">keys</span>()                   <span class="pl-c"># 所有键</span>
-<span class="pl-s1">d</span>.<span class="pl-c1">values</span>()                 <span class="pl-c"># 所有值</span>
-<span class="pl-s1">d</span>.<span class="pl-c1">items</span>()                  <span class="pl-c"># 所有键值对</span>
+# 查
+d["name"]                  # 获取（不存在会报 KeyError）
+d.get("name")              # 获取（不存在返回 None）
+d.get("score", 0)          # 获取（不存在返回默认值）
+"name" in d                # 判断键是否存在
+d.keys()                   # 所有键
+d.values()                 # 所有值
+d.items()                  # 所有键值对
 
-<span class="pl-c"># 删</span>
-<span class="pl-s1">d</span>.<span class="pl-c1">pop</span>(<span class="pl-s">"email"</span>)             <span class="pl-c"># 删除并返回</span>
-<span class="pl-s1">d</span>.<span class="pl-c1">popitem</span>()                <span class="pl-c"># 删除最后一个键值对</span>
-<span class="pl-k">del</span> <span class="pl-s1">d</span>[<span class="pl-s">"phone"</span>]
-<span class="pl-s1">d</span>.<span class="pl-c1">clear</span>()
+# 删
+d.pop("email")             # 删除并返回
+d.popitem()                # 删除最后一个键值对
+del d["phone"]
+d.clear()
 
-<span class="pl-c"># 遍历</span>
-<span class="pl-k">for</span> <span class="pl-s1">key</span>, <span class="pl-s1">value</span> <span class="pl-c1">in</span> <span class="pl-s1">d</span>.<span class="pl-c1">items</span>():
-    <span class="pl-en">print</span>(<span class="pl-s1">key</span>, <span class="pl-s1">value</span>)
+# 遍历
+for key, value in d.items():
+    print(key, value)
 
-<span class="pl-c"># 字典推导式</span>
-<span class="pl-s1">squares</span> <span class="pl-c1">=</span> {<span class="pl-s1">x</span>: <span class="pl-s1">x</span><span class="pl-c1">**</span><span class="pl-c1">2</span> <span class="pl-k">for</span> <span class="pl-s1">x</span> <span class="pl-c1">in</span> <span class="pl-en">range</span>(<span class="pl-c1">5</span>)}
-<span class="pl-s1">filtered</span> <span class="pl-c1">=</span> {<span class="pl-s1">k</span>: <span class="pl-s1">v</span> <span class="pl-k">for</span> <span class="pl-s1">k</span>, <span class="pl-s1">v</span> <span class="pl-c1">in</span> <span class="pl-s1">d</span>.<span class="pl-c1">items</span>() <span class="pl-k">if</span> <span class="pl-s1">v</span> <span class="pl-c1">&gt;</span> <span class="pl-c1">20</span>}
+# 字典推导式
+squares = {x: x**2 for x in range(5)}
+filtered = {k: v for k, v in d.items() if v &gt; 20}
 
-<span class="pl-c"># 嵌套字典</span>
-<span class="pl-s1">users</span> <span class="pl-c1">=</span> {
-    <span class="pl-s">"alice"</span>: {<span class="pl-s">"age"</span>: <span class="pl-c1">25</span>, <span class="pl-s">"city"</span>: <span class="pl-s">"Beijing"</span>},
-    <span class="pl-s">"bob"</span>: {<span class="pl-s">"age"</span>: <span class="pl-c1">30</span>, <span class="pl-s">"city"</span>: <span class="pl-s">"Shanghai"</span>},
+# 嵌套字典
+users = {
+    "alice": {"age": 25, "city": "Beijing"},
+    "bob": {"age": 30, "city": "Shanghai"},
 }
-<span class="pl-s1">users</span>[<span class="pl-s">"alice"</span>][<span class="pl-s">"age"</span>]</pre></div>
+users["alice"]["age"]
+</code></pre>
 <h3>集合（set）</h3>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-s1">s</span> <span class="pl-c1">=</span> {<span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">3</span>, <span class="pl-c1">4</span>, <span class="pl-c1">5</span>}
-<span class="pl-s1">s2</span> <span class="pl-c1">=</span> {<span class="pl-c1">4</span>, <span class="pl-c1">5</span>, <span class="pl-c1">6</span>, <span class="pl-c1">7</span>, <span class="pl-c1">8</span>}
+<pre lang="python" class="notranslate"><code class="notranslate">s = {1, 2, 3, 4, 5}
+s2 = {4, 5, 6, 7, 8}
 
-<span class="pl-s1">s</span>.<span class="pl-c1">add</span>(<span class="pl-c1">6</span>)                <span class="pl-c"># 添加</span>
-<span class="pl-s1">s</span>.<span class="pl-c1">remove</span>(<span class="pl-c1">3</span>)             <span class="pl-c"># 删除（不存在报错）</span>
-<span class="pl-s1">s</span>.<span class="pl-c1">discard</span>(<span class="pl-c1">3</span>)            <span class="pl-c"># 删除（不存在不报错）</span>
-<span class="pl-s1">s</span>.<span class="pl-c1">pop</span>()                 <span class="pl-c"># 随机弹出</span>
+s.add(6)                # 添加
+s.remove(3)             # 删除（不存在报错）
+s.discard(3)            # 删除（不存在不报错）
+s.pop()                 # 随机弹出
 
-<span class="pl-c"># 集合运算</span>
-<span class="pl-s1">s</span> <span class="pl-c1">&amp;</span> <span class="pl-s1">s2</span>                  <span class="pl-c"># 交集</span>
-<span class="pl-s1">s</span> <span class="pl-c1">|</span> <span class="pl-s1">s2</span>                  <span class="pl-c"># 并集</span>
-<span class="pl-s1">s</span> <span class="pl-c1">-</span> <span class="pl-s1">s2</span>                  <span class="pl-c"># 差集</span>
-<span class="pl-s1">s</span> <span class="pl-c1">^</span> <span class="pl-s1">s2</span>                  <span class="pl-c"># 对称差集</span>
-<span class="pl-s1">s</span>.<span class="pl-c1">issubset</span>(<span class="pl-s1">s2</span>)          <span class="pl-c"># 是否为子集</span>
-<span class="pl-s1">s</span>.<span class="pl-c1">issuperset</span>(<span class="pl-s1">s2</span>)        <span class="pl-c"># 是否为超集</span>
+# 集合运算
+s &amp; s2                  # 交集
+s | s2                  # 并集
+s - s2                  # 差集
+s ^ s2                  # 对称差集
+s.issubset(s2)          # 是否为子集
+s.issuperset(s2)        # 是否为超集
 
-<span class="pl-c"># 去重</span>
-<span class="pl-s1">unique</span> <span class="pl-c1">=</span> <span class="pl-en">list</span>(<span class="pl-en">set</span>([<span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">2</span>, <span class="pl-c1">3</span>, <span class="pl-c1">3</span>, <span class="pl-c1">3</span>]))   <span class="pl-c"># [1, 2, 3]</span>
+# 去重
+unique = list(set([1, 2, 2, 3, 3, 3]))   # [1, 2, 3]
 
-<span class="pl-c"># 集合推导式</span>
-<span class="pl-s1">squares</span> <span class="pl-c1">=</span> {<span class="pl-s1">x</span><span class="pl-c1">**</span><span class="pl-c1">2</span> <span class="pl-k">for</span> <span class="pl-s1">x</span> <span class="pl-c1">in</span> <span class="pl-en">range</span>(<span class="pl-c1">10</span>)}</pre></div>
+# 集合推导式
+squares = {x**2 for x in range(10)}
+</code></pre>
 <hr>
 <h2>三、流程控制</h2>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-c"># 条件判断</span>
-<span class="pl-k">if</span> <span class="pl-s1">score</span> <span class="pl-c1">&gt;=</span> <span class="pl-c1">90</span>:
-    <span class="pl-s1">grade</span> <span class="pl-c1">=</span> <span class="pl-s">"A"</span>
-<span class="pl-k">elif</span> <span class="pl-s1">score</span> <span class="pl-c1">&gt;=</span> <span class="pl-c1">80</span>:
-    <span class="pl-s1">grade</span> <span class="pl-c1">=</span> <span class="pl-s">"B"</span>
-<span class="pl-k">elif</span> <span class="pl-s1">score</span> <span class="pl-c1">&gt;=</span> <span class="pl-c1">60</span>:
-    <span class="pl-s1">grade</span> <span class="pl-c1">=</span> <span class="pl-s">"C"</span>
-<span class="pl-k">else</span>:
-    <span class="pl-s1">grade</span> <span class="pl-c1">=</span> <span class="pl-s">"D"</span>
+<pre lang="python" class="notranslate"><code class="notranslate"># 条件判断
+if score &gt;= 90:
+    grade = "A"
+elif score &gt;= 80:
+    grade = "B"
+elif score &gt;= 60:
+    grade = "C"
+else:
+    grade = "D"
 
-<span class="pl-c"># 三元表达式</span>
-<span class="pl-s1">result</span> <span class="pl-c1">=</span> <span class="pl-s">"及格"</span> <span class="pl-k">if</span> <span class="pl-s1">score</span> <span class="pl-c1">&gt;=</span> <span class="pl-c1">60</span> <span class="pl-k">else</span> <span class="pl-s">"不及格"</span>
+# 三元表达式
+result = "及格" if score &gt;= 60 else "不及格"
 
-<span class="pl-c"># match-case（Python 3.10+）</span>
-<span class="pl-k">match</span> <span class="pl-s1">command</span>:
-    <span class="pl-k">case</span> <span class="pl-s">"start"</span>:
-        <span class="pl-en">print</span>(<span class="pl-s">"启动"</span>)
-    <span class="pl-k">case</span> <span class="pl-s">"stop"</span>:
-        <span class="pl-en">print</span>(<span class="pl-s">"停止"</span>)
-    <span class="pl-k">case</span> _:
-        <span class="pl-en">print</span>(<span class="pl-s">"未知命令"</span>)
+# match-case（Python 3.10+）
+match command:
+    case "start":
+        print("启动")
+    case "stop":
+        print("停止")
+    case _:
+        print("未知命令")
 
-<span class="pl-c"># for 循环</span>
-<span class="pl-k">for</span> <span class="pl-s1">i</span> <span class="pl-c1">in</span> <span class="pl-en">range</span>(<span class="pl-c1">10</span>):              <span class="pl-c"># 0-9</span>
-    <span class="pl-en">print</span>(<span class="pl-s1">i</span>)
+# for 循环
+for i in range(10):              # 0-9
+    print(i)
 
-<span class="pl-k">for</span> <span class="pl-s1">i</span> <span class="pl-c1">in</span> <span class="pl-en">range</span>(<span class="pl-c1">0</span>, <span class="pl-c1">10</span>, <span class="pl-c1">2</span>):        <span class="pl-c"># 0,2,4,6,8</span>
-    <span class="pl-en">print</span>(<span class="pl-s1">i</span>)
+for i in range(0, 10, 2):        # 0,2,4,6,8
+    print(i)
 
-<span class="pl-k">for</span> <span class="pl-s1">idx</span>, <span class="pl-s1">val</span> <span class="pl-c1">in</span> <span class="pl-en">enumerate</span>([<span class="pl-s">"a"</span>, <span class="pl-s">"b"</span>, <span class="pl-s">"c"</span>]):
-    <span class="pl-en">print</span>(<span class="pl-s1">idx</span>, <span class="pl-s1">val</span>)              <span class="pl-c"># 0 a / 1 b / 2 c</span>
+for idx, val in enumerate(["a", "b", "c"]):
+    print(idx, val)              # 0 a / 1 b / 2 c
 
-<span class="pl-k">for</span> <span class="pl-s1">k</span>, <span class="pl-s1">v</span> <span class="pl-c1">in</span> {<span class="pl-s">"x"</span>: <span class="pl-c1">1</span>, <span class="pl-s">"y"</span>: <span class="pl-c1">2</span>}.<span class="pl-c1">items</span>():
-    <span class="pl-en">print</span>(<span class="pl-s1">k</span>, <span class="pl-s1">v</span>)
+for k, v in {"x": 1, "y": 2}.items():
+    print(k, v)
 
-<span class="pl-k">for</span> <span class="pl-s1">a</span>, <span class="pl-s1">b</span> <span class="pl-c1">in</span> <span class="pl-en">zip</span>([<span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">3</span>], [<span class="pl-s">"a"</span>, <span class="pl-s">"b"</span>, <span class="pl-s">"c"</span>]):
-    <span class="pl-en">print</span>(<span class="pl-s1">a</span>, <span class="pl-s1">b</span>)                  <span class="pl-c"># 1 a / 2 b / 3 c</span>
+for a, b in zip([1, 2, 3], ["a", "b", "c"]):
+    print(a, b)                  # 1 a / 2 b / 3 c
 
-<span class="pl-c"># while 循环</span>
-<span class="pl-k">while</span> <span class="pl-s1">condition</span>:
-    <span class="pl-k">pass</span>
+# while 循环
+while condition:
+    pass
 
-<span class="pl-c"># break / continue / else</span>
-<span class="pl-k">for</span> <span class="pl-s1">i</span> <span class="pl-c1">in</span> <span class="pl-en">range</span>(<span class="pl-c1">10</span>):
-    <span class="pl-k">if</span> <span class="pl-s1">i</span> <span class="pl-c1">==</span> <span class="pl-c1">5</span>:
-        <span class="pl-k">break</span>
-    <span class="pl-k">if</span> <span class="pl-s1">i</span> <span class="pl-c1">%</span> <span class="pl-c1">2</span> <span class="pl-c1">==</span> <span class="pl-c1">0</span>:
-        <span class="pl-k">continue</span>
-    <span class="pl-en">print</span>(<span class="pl-s1">i</span>)
-<span class="pl-k">else</span>:
-    <span class="pl-en">print</span>(<span class="pl-s">"循环正常结束（未 break）"</span>)</pre></div>
+# break / continue / else
+for i in range(10):
+    if i == 5:
+        break
+    if i % 2 == 0:
+        continue
+    print(i)
+else:
+    print("循环正常结束（未 break）")
+</code></pre>
 <hr>
 <h2>四、函数</h2>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-c"># 基本函数</span>
-<span class="pl-k">def</span> <span class="pl-en">greet</span>(<span class="pl-s1">name</span>):
-    <span class="pl-k">return</span> <span class="pl-s">f"Hello, <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">name</span><span class="pl-kos">}</span></span>!"</span>
+<pre lang="python" class="notranslate"><code class="notranslate"># 基本函数
+def greet(name):
+    return f"Hello, {name}!"
 
-<span class="pl-c"># 默认参数</span>
-<span class="pl-k">def</span> <span class="pl-en">greet</span>(<span class="pl-s1">name</span><span class="pl-c1">=</span><span class="pl-s">"World"</span>):
-    <span class="pl-k">return</span> <span class="pl-s">f"Hello, <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">name</span><span class="pl-kos">}</span></span>!"</span>
+# 默认参数
+def greet(name="World"):
+    return f"Hello, {name}!"
 
-<span class="pl-c"># 可变参数</span>
-<span class="pl-k">def</span> <span class="pl-en">func</span>(<span class="pl-c1">*</span><span class="pl-s1">args</span>, <span class="pl-c1">**</span><span class="pl-s1">kwargs</span>):
-    <span class="pl-en">print</span>(<span class="pl-s1">args</span>)        <span class="pl-c"># 元组</span>
-    <span class="pl-en">print</span>(<span class="pl-s1">kwargs</span>)      <span class="pl-c"># 字典</span>
+# 可变参数
+def func(*args, **kwargs):
+    print(args)        # 元组
+    print(kwargs)      # 字典
 
-<span class="pl-en">func</span>(<span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">3</span>, <span class="pl-s1">name</span><span class="pl-c1">=</span><span class="pl-s">"Alice"</span>, <span class="pl-s1">age</span><span class="pl-c1">=</span><span class="pl-c1">25</span>)
+func(1, 2, 3, name="Alice", age=25)
 
-<span class="pl-c"># 仅关键字参数</span>
-<span class="pl-k">def</span> <span class="pl-en">func</span>(<span class="pl-s1">a</span>, <span class="pl-s1">b</span>, <span class="pl-c1">*</span>, <span class="pl-s1">key1</span><span class="pl-c1">=</span><span class="pl-c1">None</span>, <span class="pl-s1">key2</span><span class="pl-c1">=</span><span class="pl-c1">None</span>):
-    <span class="pl-k">pass</span>
+# 仅关键字参数
+def func(a, b, *, key1=None, key2=None):
+    pass
 
-<span class="pl-c"># Lambda 匿名函数</span>
-<span class="pl-s1">square</span> <span class="pl-c1">=</span> <span class="pl-k">lambda</span> <span class="pl-s1">x</span>: <span class="pl-s1">x</span><span class="pl-c1">**</span><span class="pl-c1">2</span>
-<span class="pl-s1">add</span> <span class="pl-c1">=</span> <span class="pl-k">lambda</span> <span class="pl-s1">x</span>, <span class="pl-s1">y</span>: <span class="pl-s1">x</span> <span class="pl-c1">+</span> <span class="pl-s1">y</span>
-<span class="pl-en">sorted</span>(<span class="pl-s1">lst</span>, <span class="pl-s1">key</span><span class="pl-c1">=</span><span class="pl-k">lambda</span> <span class="pl-s1">x</span>: <span class="pl-s1">x</span>[<span class="pl-s">"age"</span>])
+# Lambda 匿名函数
+square = lambda x: x**2
+add = lambda x, y: x + y
+sorted(lst, key=lambda x: x["age"])
 
-<span class="pl-c"># 返回多个值</span>
-<span class="pl-k">def</span> <span class="pl-en">get_info</span>():
-    <span class="pl-k">return</span> <span class="pl-s">"Alice"</span>, <span class="pl-c1">25</span>, <span class="pl-s">"Beijing"</span>
+# 返回多个值
+def get_info():
+    return "Alice", 25, "Beijing"
 
-<span class="pl-s1">name</span>, <span class="pl-s1">age</span>, <span class="pl-s1">city</span> <span class="pl-c1">=</span> <span class="pl-en">get_info</span>()
+name, age, city = get_info()
 
-<span class="pl-c"># 闭包</span>
-<span class="pl-k">def</span> <span class="pl-en">counter</span>():
-    <span class="pl-s1">count</span> <span class="pl-c1">=</span> <span class="pl-c1">0</span>
-    <span class="pl-k">def</span> <span class="pl-en">increment</span>():
-        <span class="pl-k">nonlocal</span> <span class="pl-s1">count</span>
-        <span class="pl-s1">count</span> <span class="pl-c1">+=</span> <span class="pl-c1">1</span>
-        <span class="pl-k">return</span> <span class="pl-s1">count</span>
-    <span class="pl-k">return</span> <span class="pl-s1">increment</span>
+# 闭包
+def counter():
+    count = 0
+    def increment():
+        nonlocal count
+        count += 1
+        return count
+    return increment
 
-<span class="pl-c"># 装饰器</span>
-<span class="pl-k">import</span> <span class="pl-s1">functools</span>
+# 装饰器
+import functools
 
-<span class="pl-k">def</span> <span class="pl-en">timer</span>(<span class="pl-s1">func</span>):
-    <span class="pl-en">@<span class="pl-s1">functools</span>.<span class="pl-c1">wraps</span>(<span class="pl-s1">func</span>)</span>
-    <span class="pl-k">def</span> <span class="pl-en">wrapper</span>(<span class="pl-c1">*</span><span class="pl-s1">args</span>, <span class="pl-c1">**</span><span class="pl-s1">kwargs</span>):
-        <span class="pl-k">import</span> <span class="pl-s1">time</span>
-        <span class="pl-s1">start</span> <span class="pl-c1">=</span> <span class="pl-s1">time</span>.<span class="pl-c1">time</span>()
-        <span class="pl-s1">result</span> <span class="pl-c1">=</span> <span class="pl-en">func</span>(<span class="pl-c1">*</span><span class="pl-s1">args</span>, <span class="pl-c1">**</span><span class="pl-s1">kwargs</span>)
-        <span class="pl-en">print</span>(<span class="pl-s">f"耗时: <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">time</span>.<span class="pl-c1">time</span>() <span class="pl-c1">-</span> <span class="pl-s1">start</span>:.4f<span class="pl-kos">}</span></span>s"</span>)
-        <span class="pl-k">return</span> <span class="pl-s1">result</span>
-    <span class="pl-k">return</span> <span class="pl-s1">wrapper</span>
+def timer(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        import time
+        start = time.time()
+        result = func(*args, **kwargs)
+        print(f"耗时: {time.time() - start:.4f}s")
+        return result
+    return wrapper
 
-<span class="pl-en">@<span class="pl-en">timer</span></span>
-<span class="pl-k">def</span> <span class="pl-en">slow_function</span>():
-    <span class="pl-k">import</span> <span class="pl-s1">time</span>
-    <span class="pl-s1">time</span>.<span class="pl-c1">sleep</span>(<span class="pl-c1">1</span>)
+@timer
+def slow_function():
+    import time
+    time.sleep(1)
 
-<span class="pl-c"># 类型提示（Type Hints）</span>
-<span class="pl-k">def</span> <span class="pl-en">add</span>(<span class="pl-s1">a</span>: <span class="pl-smi">int</span>, <span class="pl-s1">b</span>: <span class="pl-smi">int</span>) <span class="pl-c1">-&gt;</span> <span class="pl-smi">int</span>:
-    <span class="pl-k">return</span> <span class="pl-s1">a</span> <span class="pl-c1">+</span> <span class="pl-s1">b</span>
+# 类型提示（Type Hints）
+def add(a: int, b: int) -&gt; int:
+    return a + b
 
-<span class="pl-k">def</span> <span class="pl-en">greet</span>(<span class="pl-s1">name</span>: <span class="pl-smi">str</span>, <span class="pl-s1">age</span>: <span class="pl-smi">int</span> <span class="pl-c1">=</span> <span class="pl-c1">0</span>) <span class="pl-c1">-&gt;</span> <span class="pl-smi">str</span>:
-    <span class="pl-k">return</span> <span class="pl-s">f"<span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">name</span><span class="pl-kos">}</span></span> is <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">age</span><span class="pl-kos">}</span></span> years old"</span></pre></div>
+def greet(name: str, age: int = 0) -&gt; str:
+    return f"{name} is {age} years old"
+</code></pre>
 <hr>
 <h2>五、面向对象编程</h2>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-c"># 类定义</span>
-<span class="pl-k">class</span> <span class="pl-v">Animal</span>:
-    <span class="pl-c"># 类属性</span>
-    <span class="pl-s1">kingdom</span> <span class="pl-c1">=</span> <span class="pl-s">"Animalia"</span>
+<pre lang="python" class="notranslate"><code class="notranslate"># 类定义
+class Animal:
+    # 类属性
+    kingdom = "Animalia"
 
-    <span class="pl-k">def</span> <span class="pl-en">__init__</span>(<span class="pl-s1">self</span>, <span class="pl-s1">name</span>, <span class="pl-s1">age</span>):
-        <span class="pl-s1">self</span>.<span class="pl-c1">name</span> <span class="pl-c1">=</span> <span class="pl-s1">name</span>        <span class="pl-c"># 实例属性</span>
-        <span class="pl-s1">self</span>.<span class="pl-c1">age</span> <span class="pl-c1">=</span> <span class="pl-s1">age</span>
+    def __init__(self, name, age):
+        self.name = name        # 实例属性
+        self.age = age
 
-    <span class="pl-k">def</span> <span class="pl-en">speak</span>(<span class="pl-s1">self</span>):
-        <span class="pl-k">return</span> <span class="pl-s">f"<span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">self</span>.<span class="pl-c1">name</span><span class="pl-kos">}</span></span> makes a sound"</span>
+    def speak(self):
+        return f"{self.name} makes a sound"
 
-    <span class="pl-k">def</span> <span class="pl-en">__str__</span>(<span class="pl-s1">self</span>):
-        <span class="pl-k">return</span> <span class="pl-s">f"Animal(<span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">self</span>.<span class="pl-c1">name</span><span class="pl-kos">}</span></span>, <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">self</span>.<span class="pl-c1">age</span><span class="pl-kos">}</span></span>)"</span>
+    def __str__(self):
+        return f"Animal({self.name}, {self.age})"
 
-    <span class="pl-k">def</span> <span class="pl-en">__repr__</span>(<span class="pl-s1">self</span>):
-        <span class="pl-k">return</span> <span class="pl-s">f"Animal(name='<span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">self</span>.<span class="pl-c1">name</span><span class="pl-kos">}</span></span>', age=<span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">self</span>.<span class="pl-c1">age</span><span class="pl-kos">}</span></span>)"</span>
+    def __repr__(self):
+        return f"Animal(name='{self.name}', age={self.age})"
 
-    <span class="pl-k">def</span> <span class="pl-en">__len__</span>(<span class="pl-s1">self</span>):
-        <span class="pl-k">return</span> <span class="pl-s1">self</span>.<span class="pl-c1">age</span>
+    def __len__(self):
+        return self.age
 
-    <span class="pl-en">@<span class="pl-en">property</span></span>
-    <span class="pl-k">def</span> <span class="pl-en">info</span>(<span class="pl-s1">self</span>):
-        <span class="pl-k">return</span> <span class="pl-s">f"<span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">self</span>.<span class="pl-c1">name</span><span class="pl-kos">}</span></span>, <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">self</span>.<span class="pl-c1">age</span><span class="pl-kos">}</span></span> years old"</span>
+    @property
+    def info(self):
+        return f"{self.name}, {self.age} years old"
 
-    <span class="pl-en">@<span class="pl-en">staticmethod</span></span>
-    <span class="pl-k">def</span> <span class="pl-en">class_method</span>():
-        <span class="pl-k">return</span> <span class="pl-s">"静态方法"</span>
+    @staticmethod
+    def class_method():
+        return "静态方法"
 
-    <span class="pl-en">@<span class="pl-en">classmethod</span></span>
-    <span class="pl-k">def</span> <span class="pl-en">create_default</span>(<span class="pl-s1">cls</span>):
-        <span class="pl-k">return</span> <span class="pl-en">cls</span>(<span class="pl-s">"Default"</span>, <span class="pl-c1">0</span>)
-
-
-<span class="pl-c"># 继承</span>
-<span class="pl-k">class</span> <span class="pl-v">Dog</span>(<span class="pl-v">Animal</span>):
-    <span class="pl-k">def</span> <span class="pl-en">__init__</span>(<span class="pl-s1">self</span>, <span class="pl-s1">name</span>, <span class="pl-s1">age</span>, <span class="pl-s1">breed</span>):
-        <span class="pl-en">super</span>().<span class="pl-c1">__init__</span>(<span class="pl-s1">name</span>, <span class="pl-s1">age</span>)
-        <span class="pl-s1">self</span>.<span class="pl-c1">breed</span> <span class="pl-c1">=</span> <span class="pl-s1">breed</span>
-
-    <span class="pl-k">def</span> <span class="pl-en">speak</span>(<span class="pl-s1">self</span>):
-        <span class="pl-k">return</span> <span class="pl-s">f"<span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">self</span>.<span class="pl-c1">name</span><span class="pl-kos">}</span></span> barks"</span>
-
-    <span class="pl-k">def</span> <span class="pl-en">fetch</span>(<span class="pl-s1">self</span>):
-        <span class="pl-k">return</span> <span class="pl-s">f"<span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">self</span>.<span class="pl-c1">name</span><span class="pl-kos">}</span></span> fetches the ball"</span>
+    @classmethod
+    def create_default(cls):
+        return cls("Default", 0)
 
 
-<span class="pl-c"># 多态</span>
-<span class="pl-s1">animals</span> <span class="pl-c1">=</span> [<span class="pl-en">Dog</span>(<span class="pl-s">"Buddy"</span>, <span class="pl-c1">5</span>, <span class="pl-s">"Labrador"</span>), <span class="pl-en">Animal</span>(<span class="pl-s">"Generic"</span>, <span class="pl-c1">3</span>)]
-<span class="pl-k">for</span> <span class="pl-s1">animal</span> <span class="pl-c1">in</span> <span class="pl-s1">animals</span>:
-    <span class="pl-en">print</span>(<span class="pl-s1">animal</span>.<span class="pl-c1">speak</span>())       <span class="pl-c"># 不同类型调用同一方法，行为不同</span>
+# 继承
+class Dog(Animal):
+    def __init__(self, name, age, breed):
+        super().__init__(name, age)
+        self.breed = breed
+
+    def speak(self):
+        return f"{self.name} barks"
+
+    def fetch(self):
+        return f"{self.name} fetches the ball"
 
 
-<span class="pl-c"># 抽象类</span>
-<span class="pl-k">from</span> <span class="pl-s1">abc</span> <span class="pl-k">import</span> <span class="pl-c1">ABC</span>, <span class="pl-s1">abstractmethod</span>
-
-<span class="pl-k">class</span> <span class="pl-v">Shape</span>(<span class="pl-c1">ABC</span>):
-    <span class="pl-en">@<span class="pl-en">abstractmethod</span></span>
-    <span class="pl-k">def</span> <span class="pl-en">area</span>(<span class="pl-s1">self</span>):
-        <span class="pl-k">pass</span>
-
-    <span class="pl-en">@<span class="pl-en">abstractmethod</span></span>
-    <span class="pl-k">def</span> <span class="pl-en">perimeter</span>(<span class="pl-s1">self</span>):
-        <span class="pl-k">pass</span>
-
-<span class="pl-k">class</span> <span class="pl-v">Circle</span>(<span class="pl-v">Shape</span>):
-    <span class="pl-k">def</span> <span class="pl-en">__init__</span>(<span class="pl-s1">self</span>, <span class="pl-s1">radius</span>):
-        <span class="pl-s1">self</span>.<span class="pl-c1">radius</span> <span class="pl-c1">=</span> <span class="pl-s1">radius</span>
-
-    <span class="pl-k">def</span> <span class="pl-en">area</span>(<span class="pl-s1">self</span>):
-        <span class="pl-k">import</span> <span class="pl-s1">math</span>
-        <span class="pl-k">return</span> <span class="pl-s1">math</span>.<span class="pl-c1">pi</span> <span class="pl-c1">*</span> <span class="pl-s1">self</span>.<span class="pl-c1">radius</span> <span class="pl-c1">**</span> <span class="pl-c1">2</span>
-
-    <span class="pl-k">def</span> <span class="pl-en">perimeter</span>(<span class="pl-s1">self</span>):
-        <span class="pl-k">import</span> <span class="pl-s1">math</span>
-        <span class="pl-k">return</span> <span class="pl-c1">2</span> <span class="pl-c1">*</span> <span class="pl-s1">math</span>.<span class="pl-c1">pi</span> <span class="pl-c1">*</span> <span class="pl-s1">self</span>.<span class="pl-c1">radius</span>
+# 多态
+animals = [Dog("Buddy", 5, "Labrador"), Animal("Generic", 3)]
+for animal in animals:
+    print(animal.speak())       # 不同类型调用同一方法，行为不同
 
 
-<span class="pl-c"># 数据类（Python 3.7+）</span>
-<span class="pl-k">from</span> <span class="pl-s1">dataclasses</span> <span class="pl-k">import</span> <span class="pl-s1">dataclass</span>, <span class="pl-s1">field</span>
+# 抽象类
+from abc import ABC, abstractmethod
 
-<span class="pl-en">@<span class="pl-en">dataclass</span></span>
-<span class="pl-k">class</span> <span class="pl-v">Point</span>:
-    <span class="pl-s1">x</span>: <span class="pl-smi">float</span>
-    <span class="pl-s1">y</span>: <span class="pl-smi">float</span>
-    <span class="pl-s1">label</span>: <span class="pl-smi">str</span> <span class="pl-c1">=</span> <span class="pl-s">"P"</span>
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
 
-    <span class="pl-k">def</span> <span class="pl-en">distance</span>(<span class="pl-s1">self</span>, <span class="pl-s1">other</span>):
-        <span class="pl-k">return</span> ((<span class="pl-s1">self</span>.<span class="pl-c1">x</span> <span class="pl-c1">-</span> <span class="pl-s1">other</span>.<span class="pl-c1">x</span>)<span class="pl-c1">**</span><span class="pl-c1">2</span> <span class="pl-c1">+</span> (<span class="pl-s1">self</span>.<span class="pl-c1">y</span> <span class="pl-c1">-</span> <span class="pl-s1">other</span>.<span class="pl-c1">y</span>)<span class="pl-c1">**</span><span class="pl-c1">2</span>) <span class="pl-c1">**</span> <span class="pl-c1">0.5</span>
+    @abstractmethod
+    def perimeter(self):
+        pass
 
-<span class="pl-s1">p1</span> <span class="pl-c1">=</span> <span class="pl-en">Point</span>(<span class="pl-c1">1</span>, <span class="pl-c1">2</span>)
-<span class="pl-s1">p2</span> <span class="pl-c1">=</span> <span class="pl-en">Point</span>(<span class="pl-c1">4</span>, <span class="pl-c1">6</span>)
-<span class="pl-en">print</span>(<span class="pl-s1">p1</span>)                <span class="pl-c"># Point(x=1, y=2, label='P')</span>
-<span class="pl-en">print</span>(<span class="pl-s1">p1</span>.<span class="pl-c1">distance</span>(<span class="pl-s1">p2</span>))   <span class="pl-c"># 5.0</span></pre></div>
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        import math
+        return math.pi * self.radius ** 2
+
+    def perimeter(self):
+        import math
+        return 2 * math.pi * self.radius
+
+
+# 数据类（Python 3.7+）
+from dataclasses import dataclass, field
+
+@dataclass
+class Point:
+    x: float
+    y: float
+    label: str = "P"
+
+    def distance(self, other):
+        return ((self.x - other.x)**2 + (self.y - other.y)**2) ** 0.5
+
+p1 = Point(1, 2)
+p2 = Point(4, 6)
+print(p1)                # Point(x=1, y=2, label='P')
+print(p1.distance(p2))   # 5.0
+</code></pre>
 <hr>
 <h2>六、文件操作</h2>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-c"># 读取文件</span>
-<span class="pl-k">with</span> <span class="pl-en">open</span>(<span class="pl-s">"file.txt"</span>, <span class="pl-s">"r"</span>, <span class="pl-s1">encoding</span><span class="pl-c1">=</span><span class="pl-s">"utf-8"</span>) <span class="pl-k">as</span> <span class="pl-s1">f</span>:
-    <span class="pl-s1">content</span> <span class="pl-c1">=</span> <span class="pl-s1">f</span>.<span class="pl-c1">read</span>()               <span class="pl-c"># 读取全部</span>
-    <span class="pl-c"># content = f.readline()         # 读取一行</span>
-    <span class="pl-c"># lines = f.readlines()          # 读取所有行（列表）</span>
+<pre lang="python" class="notranslate"><code class="notranslate"># 读取文件
+with open("file.txt", "r", encoding="utf-8") as f:
+    content = f.read()               # 读取全部
+    # content = f.readline()         # 读取一行
+    # lines = f.readlines()          # 读取所有行（列表）
 
-<span class="pl-c"># 逐行读取（推荐，省内存）</span>
-<span class="pl-k">with</span> <span class="pl-en">open</span>(<span class="pl-s">"file.txt"</span>, <span class="pl-s">"r"</span>, <span class="pl-s1">encoding</span><span class="pl-c1">=</span><span class="pl-s">"utf-8"</span>) <span class="pl-k">as</span> <span class="pl-s1">f</span>:
-    <span class="pl-k">for</span> <span class="pl-s1">line</span> <span class="pl-c1">in</span> <span class="pl-s1">f</span>:
-        <span class="pl-en">print</span>(<span class="pl-s1">line</span>.<span class="pl-c1">strip</span>())
+# 逐行读取（推荐，省内存）
+with open("file.txt", "r", encoding="utf-8") as f:
+    for line in f:
+        print(line.strip())
 
-<span class="pl-c"># 写入文件</span>
-<span class="pl-k">with</span> <span class="pl-en">open</span>(<span class="pl-s">"file.txt"</span>, <span class="pl-s">"w"</span>, <span class="pl-s1">encoding</span><span class="pl-c1">=</span><span class="pl-s">"utf-8"</span>) <span class="pl-k">as</span> <span class="pl-s1">f</span>:
-    <span class="pl-s1">f</span>.<span class="pl-c1">write</span>(<span class="pl-s">"Hello<span class="pl-cce">\n</span>"</span>)
-    <span class="pl-s1">f</span>.<span class="pl-c1">write</span>(<span class="pl-s">"World<span class="pl-cce">\n</span>"</span>)
-    <span class="pl-s1">f</span>.<span class="pl-c1">writelines</span>([<span class="pl-s">"line1<span class="pl-cce">\n</span>"</span>, <span class="pl-s">"line2<span class="pl-cce">\n</span>"</span>])
+# 写入文件
+with open("file.txt", "w", encoding="utf-8") as f:
+    f.write("Hello\n")
+    f.write("World\n")
+    f.writelines(["line1\n", "line2\n"])
 
-<span class="pl-c"># 追加文件</span>
-<span class="pl-k">with</span> <span class="pl-en">open</span>(<span class="pl-s">"file.txt"</span>, <span class="pl-s">"a"</span>, <span class="pl-s1">encoding</span><span class="pl-c1">=</span><span class="pl-s">"utf-8"</span>) <span class="pl-k">as</span> <span class="pl-s1">f</span>:
-    <span class="pl-s1">f</span>.<span class="pl-c1">write</span>(<span class="pl-s">"appended line<span class="pl-cce">\n</span>"</span>)
+# 追加文件
+with open("file.txt", "a", encoding="utf-8") as f:
+    f.write("appended line\n")
 
-<span class="pl-c"># 二进制文件</span>
-<span class="pl-k">with</span> <span class="pl-en">open</span>(<span class="pl-s">"image.png"</span>, <span class="pl-s">"rb"</span>) <span class="pl-k">as</span> <span class="pl-s1">f</span>:
-    <span class="pl-s1">data</span> <span class="pl-c1">=</span> <span class="pl-s1">f</span>.<span class="pl-c1">read</span>()
+# 二进制文件
+with open("image.png", "rb") as f:
+    data = f.read()
 
-<span class="pl-k">with</span> <span class="pl-en">open</span>(<span class="pl-s">"copy.png"</span>, <span class="pl-s">"wb"</span>) <span class="pl-k">as</span> <span class="pl-s1">f</span>:
-    <span class="pl-s1">f</span>.<span class="pl-c1">write</span>(<span class="pl-s1">data</span>)
+with open("copy.png", "wb") as f:
+    f.write(data)
 
-<span class="pl-c"># 常用文件操作模式</span>
-<span class="pl-c"># "r"  只读（默认）</span>
-<span class="pl-c"># "w"  写入（覆盖）</span>
-<span class="pl-c"># "a"  追加</span>
-<span class="pl-c"># "x"  创建（已存在则报错）</span>
-<span class="pl-c"># "b"  二进制模式</span>
-<span class="pl-c"># "t"  文本模式（默认）</span>
-<span class="pl-c"># "+"  读写</span></pre></div>
+# 常用文件操作模式
+# "r"  只读（默认）
+# "w"  写入（覆盖）
+# "a"  追加
+# "x"  创建（已存在则报错）
+# "b"  二进制模式
+# "t"  文本模式（默认）
+# "+"  读写
+</code></pre>
 <hr>
 <h2>七、OS 与文件系统</h2>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">import</span> <span class="pl-s1">os</span>
-<span class="pl-k">import</span> <span class="pl-s1">shutil</span>
-<span class="pl-k">from</span> <span class="pl-s1">pathlib</span> <span class="pl-k">import</span> <span class="pl-v">Path</span>
+<pre lang="python" class="notranslate"><code class="notranslate">import os
+import shutil
+from pathlib import Path
 
-<span class="pl-c"># os 模块</span>
-<span class="pl-s1">os</span>.<span class="pl-c1">getcwd</span>()                        <span class="pl-c"># 当前工作目录</span>
-<span class="pl-s1">os</span>.<span class="pl-c1">chdir</span>(<span class="pl-s">"/tmp"</span>)                   <span class="pl-c"># 切换目录</span>
-<span class="pl-s1">os</span>.<span class="pl-c1">listdir</span>(<span class="pl-s">"."</span>)                    <span class="pl-c"># 列出目录内容</span>
-<span class="pl-s1">os</span>.<span class="pl-c1">mkdir</span>(<span class="pl-s">"newdir"</span>)                 <span class="pl-c"># 创建目录</span>
-<span class="pl-s1">os</span>.<span class="pl-c1">makedirs</span>(<span class="pl-s">"a/b/c"</span>, <span class="pl-s1">exist_ok</span><span class="pl-c1">=</span><span class="pl-c1">True</span>)  <span class="pl-c"># 递归创建目录</span>
-<span class="pl-s1">os</span>.<span class="pl-c1">remove</span>(<span class="pl-s">"file.txt"</span>)              <span class="pl-c"># 删除文件</span>
-<span class="pl-s1">os</span>.<span class="pl-c1">rmdir</span>(<span class="pl-s">"dir"</span>)                    <span class="pl-c"># 删除空目录</span>
-<span class="pl-s1">shutil</span>.<span class="pl-c1">rmtree</span>(<span class="pl-s">"dir"</span>)               <span class="pl-c"># 递归删除目录</span>
-<span class="pl-s1">os</span>.<span class="pl-c1">rename</span>(<span class="pl-s">"old.txt"</span>, <span class="pl-s">"new.txt"</span>)    <span class="pl-c"># 重命名/移动</span>
-<span class="pl-s1">os</span>.<span class="pl-c1">path</span>.<span class="pl-c1">exists</span>(<span class="pl-s">"path"</span>)             <span class="pl-c"># 是否存在</span>
-<span class="pl-s1">os</span>.<span class="pl-c1">path</span>.<span class="pl-c1">isfile</span>(<span class="pl-s">"path"</span>)             <span class="pl-c"># 是否为文件</span>
-<span class="pl-s1">os</span>.<span class="pl-c1">path</span>.<span class="pl-c1">isdir</span>(<span class="pl-s">"path"</span>)              <span class="pl-c"># 是否为目录</span>
-<span class="pl-s1">os</span>.<span class="pl-c1">path</span>.<span class="pl-c1">join</span>(<span class="pl-s">"a"</span>, <span class="pl-s">"b"</span>, <span class="pl-s">"c.txt"</span>)    <span class="pl-c"># 路径拼接</span>
-<span class="pl-s1">os</span>.<span class="pl-c1">path</span>.<span class="pl-c1">basename</span>(<span class="pl-s">"/a/b/c.txt"</span>)     <span class="pl-c"># 文件名 → c.txt</span>
-<span class="pl-s1">os</span>.<span class="pl-c1">path</span>.<span class="pl-c1">dirname</span>(<span class="pl-s">"/a/b/c.txt"</span>)      <span class="pl-c"># 目录名 → /a/b</span>
-<span class="pl-s1">os</span>.<span class="pl-c1">path</span>.<span class="pl-c1">splitext</span>(<span class="pl-s">"file.txt"</span>)       <span class="pl-c"># 分离扩展名 → ('file', '.txt')</span>
-<span class="pl-s1">os</span>.<span class="pl-c1">path</span>.<span class="pl-c1">getsize</span>(<span class="pl-s">"file.txt"</span>)        <span class="pl-c"># 文件大小（字节）</span>
-<span class="pl-s1">os</span>.<span class="pl-c1">environ</span>.<span class="pl-c1">get</span>(<span class="pl-s">"HOME"</span>)             <span class="pl-c"># 获取环境变量</span>
+# os 模块
+os.getcwd()                        # 当前工作目录
+os.chdir("/tmp")                   # 切换目录
+os.listdir(".")                    # 列出目录内容
+os.mkdir("newdir")                 # 创建目录
+os.makedirs("a/b/c", exist_ok=True)  # 递归创建目录
+os.remove("file.txt")              # 删除文件
+os.rmdir("dir")                    # 删除空目录
+shutil.rmtree("dir")               # 递归删除目录
+os.rename("old.txt", "new.txt")    # 重命名/移动
+os.path.exists("path")             # 是否存在
+os.path.isfile("path")             # 是否为文件
+os.path.isdir("path")              # 是否为目录
+os.path.join("a", "b", "c.txt")    # 路径拼接
+os.path.basename("/a/b/c.txt")     # 文件名 → c.txt
+os.path.dirname("/a/b/c.txt")      # 目录名 → /a/b
+os.path.splitext("file.txt")       # 分离扩展名 → ('file', '.txt')
+os.path.getsize("file.txt")        # 文件大小（字节）
+os.environ.get("HOME")             # 获取环境变量
 
-<span class="pl-c"># pathlib（推荐，更现代）</span>
-<span class="pl-s1">p</span> <span class="pl-c1">=</span> <span class="pl-en">Path</span>(<span class="pl-s">"/home/user/file.txt"</span>)
-<span class="pl-s1">p</span>.<span class="pl-c1">name</span>               <span class="pl-c"># 'file.txt'</span>
-<span class="pl-s1">p</span>.<span class="pl-c1">stem</span>               <span class="pl-c"># 'file'</span>
-<span class="pl-s1">p</span>.<span class="pl-c1">suffix</span>             <span class="pl-c"># '.txt'</span>
-<span class="pl-s1">p</span>.<span class="pl-c1">parent</span>             <span class="pl-c"># /home/user</span>
-<span class="pl-s1">p</span>.<span class="pl-c1">exists</span>()           <span class="pl-c"># 是否存在</span>
-<span class="pl-s1">p</span>.<span class="pl-c1">is_file</span>()          <span class="pl-c"># 是否为文件</span>
-<span class="pl-s1">p</span>.<span class="pl-c1">is_dir</span>()           <span class="pl-c"># 是否为目录</span>
-<span class="pl-s1">p</span>.<span class="pl-c1">stat</span>().<span class="pl-c1">st_size</span>     <span class="pl-c"># 文件大小</span>
-<span class="pl-s1">p</span>.<span class="pl-c1">read_text</span>()        <span class="pl-c"># 读取文本</span>
-<span class="pl-s1">p</span>.<span class="pl-c1">write_text</span>(<span class="pl-s">"hi"</span>)   <span class="pl-c"># 写入文本</span>
-<span class="pl-s1">p</span>.<span class="pl-c1">with_suffix</span>(<span class="pl-s">".md"</span>) <span class="pl-c"># 更换扩展名</span>
-<span class="pl-s1">p</span> <span class="pl-c1">/</span> <span class="pl-s">"subdir"</span>         <span class="pl-c"># 路径拼接</span>
+# pathlib（推荐，更现代）
+p = Path("/home/user/file.txt")
+p.name               # 'file.txt'
+p.stem               # 'file'
+p.suffix             # '.txt'
+p.parent             # /home/user
+p.exists()           # 是否存在
+p.is_file()          # 是否为文件
+p.is_dir()           # 是否为目录
+p.stat().st_size     # 文件大小
+p.read_text()        # 读取文本
+p.write_text("hi")   # 写入文本
+p.with_suffix(".md") # 更换扩展名
+p / "subdir"         # 路径拼接
 
-<span class="pl-c"># 遍历目录</span>
-<span class="pl-k">for</span> <span class="pl-s1">root</span>, <span class="pl-s1">dirs</span>, <span class="pl-s1">files</span> <span class="pl-c1">in</span> <span class="pl-s1">os</span>.<span class="pl-c1">walk</span>(<span class="pl-s">"/path"</span>):
-    <span class="pl-k">for</span> <span class="pl-s1">f</span> <span class="pl-c1">in</span> <span class="pl-s1">files</span>:
-        <span class="pl-en">print</span>(<span class="pl-s1">os</span>.<span class="pl-c1">path</span>.<span class="pl-c1">join</span>(<span class="pl-s1">root</span>, <span class="pl-s1">f</span>))
+# 遍历目录
+for root, dirs, files in os.walk("/path"):
+    for f in files:
+        print(os.path.join(root, f))
 
-<span class="pl-c"># pathlib 遍历</span>
-<span class="pl-k">for</span> <span class="pl-s1">f</span> <span class="pl-c1">in</span> <span class="pl-en">Path</span>(<span class="pl-s">"/path"</span>).<span class="pl-c1">rglob</span>(<span class="pl-s">"*.txt"</span>):
-    <span class="pl-en">print</span>(<span class="pl-s1">f</span>)</pre></div>
+# pathlib 遍历
+for f in Path("/path").rglob("*.txt"):
+    print(f)
+</code></pre>
 <hr>
 <h2>八、异常处理</h2>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-c"># 基本异常处理</span>
-<span class="pl-k">try</span>:
-    <span class="pl-s1">result</span> <span class="pl-c1">=</span> <span class="pl-c1">10</span> <span class="pl-c1">/</span> <span class="pl-c1">0</span>
-<span class="pl-k">except</span> <span class="pl-v">ZeroDivisionError</span>:
-    <span class="pl-en">print</span>(<span class="pl-s">"不能除以零"</span>)
-<span class="pl-k">except</span> (<span class="pl-v">ValueError</span>, <span class="pl-v">TypeError</span>) <span class="pl-k">as</span> <span class="pl-s1">e</span>:
-    <span class="pl-en">print</span>(<span class="pl-s">f"错误: <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">e</span><span class="pl-kos">}</span></span>"</span>)
-<span class="pl-k">except</span> <span class="pl-v">Exception</span> <span class="pl-k">as</span> <span class="pl-s1">e</span>:
-    <span class="pl-en">print</span>(<span class="pl-s">f"未知错误: <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">e</span><span class="pl-kos">}</span></span>"</span>)
-<span class="pl-k">else</span>:
-    <span class="pl-en">print</span>(<span class="pl-s">"没有异常时执行"</span>)
-<span class="pl-k">finally</span>:
-    <span class="pl-en">print</span>(<span class="pl-s">"无论如何都执行"</span>)
+<pre lang="python" class="notranslate"><code class="notranslate"># 基本异常处理
+try:
+    result = 10 / 0
+except ZeroDivisionError:
+    print("不能除以零")
+except (ValueError, TypeError) as e:
+    print(f"错误: {e}")
+except Exception as e:
+    print(f"未知错误: {e}")
+else:
+    print("没有异常时执行")
+finally:
+    print("无论如何都执行")
 
-<span class="pl-c"># 自定义异常</span>
-<span class="pl-k">class</span> <span class="pl-v">MyError</span>(<span class="pl-v">Exception</span>):
-    <span class="pl-k">def</span> <span class="pl-en">__init__</span>(<span class="pl-s1">self</span>, <span class="pl-s1">message</span>, <span class="pl-s1">code</span><span class="pl-c1">=</span><span class="pl-c1">500</span>):
-        <span class="pl-s1">self</span>.<span class="pl-c1">message</span> <span class="pl-c1">=</span> <span class="pl-s1">message</span>
-        <span class="pl-s1">self</span>.<span class="pl-c1">code</span> <span class="pl-c1">=</span> <span class="pl-s1">code</span>
-        <span class="pl-en">super</span>().<span class="pl-c1">__init__</span>(<span class="pl-s1">self</span>.<span class="pl-c1">message</span>)
+# 自定义异常
+class MyError(Exception):
+    def __init__(self, message, code=500):
+        self.message = message
+        self.code = code
+        super().__init__(self.message)
 
-<span class="pl-c"># 抛出异常</span>
-<span class="pl-k">raise</span> <span class="pl-en">ValueError</span>(<span class="pl-s">"无效的值"</span>)
-<span class="pl-k">raise</span> <span class="pl-en">MyError</span>(<span class="pl-s">"自定义错误"</span>, <span class="pl-s1">code</span><span class="pl-c1">=</span><span class="pl-c1">404</span>)
+# 抛出异常
+raise ValueError("无效的值")
+raise MyError("自定义错误", code=404)
 
-<span class="pl-c"># 断言</span>
-<span class="pl-k">assert</span> <span class="pl-s1">age</span> <span class="pl-c1">&gt;</span> <span class="pl-c1">0</span>, <span class="pl-s">"年龄必须大于0"</span>
+# 断言
+assert age &gt; 0, "年龄必须大于0"
 
-<span class="pl-c"># 捕获并重新抛出</span>
-<span class="pl-k">try</span>:
-    <span class="pl-en">risky_operation</span>()
-<span class="pl-k">except</span> <span class="pl-v">Exception</span> <span class="pl-k">as</span> <span class="pl-s1">e</span>:
-    <span class="pl-s1">logger</span>.<span class="pl-c1">error</span>(<span class="pl-s">f"出错了: <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">e</span><span class="pl-kos">}</span></span>"</span>)
-    <span class="pl-k">raise</span>                    <span class="pl-c"># 重新抛出当前异常</span>
+# 捕获并重新抛出
+try:
+    risky_operation()
+except Exception as e:
+    logger.error(f"出错了: {e}")
+    raise                    # 重新抛出当前异常
 
-<span class="pl-c"># 上下文管理器</span>
-<span class="pl-k">class</span> <span class="pl-v">MyContext</span>:
-    <span class="pl-k">def</span> <span class="pl-en">__enter__</span>(<span class="pl-s1">self</span>):
-        <span class="pl-en">print</span>(<span class="pl-s">"进入"</span>)
-        <span class="pl-k">return</span> <span class="pl-s1">self</span>
+# 上下文管理器
+class MyContext:
+    def __enter__(self):
+        print("进入")
+        return self
 
-    <span class="pl-k">def</span> <span class="pl-en">__exit__</span>(<span class="pl-s1">self</span>, <span class="pl-s1">exc_type</span>, <span class="pl-s1">exc_val</span>, <span class="pl-s1">exc_tb</span>):
-        <span class="pl-en">print</span>(<span class="pl-s">"退出"</span>)
-        <span class="pl-k">return</span> <span class="pl-c1">False</span>         <span class="pl-c"># 不吞异常</span>
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        print("退出")
+        return False         # 不吞异常
 
-<span class="pl-k">with</span> <span class="pl-en">MyContext</span>() <span class="pl-k">as</span> <span class="pl-s1">ctx</span>:
-    <span class="pl-en">print</span>(<span class="pl-s">"执行中"</span>)</pre></div>
+with MyContext() as ctx:
+    print("执行中")
+</code></pre>
 <hr>
 <h2>九、常用内置函数</h2>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-c"># 类型与转换</span>
-<span class="pl-en">type</span>(<span class="pl-s1">x</span>)              <span class="pl-c"># 类型</span>
-<span class="pl-en">isinstance</span>(<span class="pl-s1">x</span>, <span class="pl-s1">int</span>)   <span class="pl-c"># 类型判断</span>
-<span class="pl-en">int</span>(<span class="pl-s">"123"</span>)           <span class="pl-c"># 转整数</span>
-<span class="pl-en">float</span>(<span class="pl-s">"3.14"</span>)        <span class="pl-c"># 转浮点数</span>
-<span class="pl-en">str</span>(<span class="pl-c1">100</span>)             <span class="pl-c"># 转字符串</span>
-<span class="pl-en">bool</span>(<span class="pl-c1">1</span>)              <span class="pl-c"># 转布尔</span>
-<span class="pl-en">list</span>(<span class="pl-en">range</span>(<span class="pl-c1">5</span>))       <span class="pl-c"># 转列表</span>
-<span class="pl-en">tuple</span>([<span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">3</span>])     <span class="pl-c"># 转元组</span>
-<span class="pl-en">set</span>([<span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">2</span>, <span class="pl-c1">3</span>])    <span class="pl-c"># 转集合（去重）</span>
-<span class="pl-en">dict</span>(<span class="pl-s1">a</span><span class="pl-c1">=</span><span class="pl-c1">1</span>, <span class="pl-s1">b</span><span class="pl-c1">=</span><span class="pl-c1">2</span>)       <span class="pl-c"># 创建字典</span>
+<pre lang="python" class="notranslate"><code class="notranslate"># 类型与转换
+type(x)              # 类型
+isinstance(x, int)   # 类型判断
+int("123")           # 转整数
+float("3.14")        # 转浮点数
+str(100)             # 转字符串
+bool(1)              # 转布尔
+list(range(5))       # 转列表
+tuple([1, 2, 3])     # 转元组
+set([1, 2, 2, 3])    # 转集合（去重）
+dict(a=1, b=2)       # 创建字典
 
-<span class="pl-c"># 数学</span>
-<span class="pl-en">abs</span>(<span class="pl-c1">-</span><span class="pl-c1">5</span>)              <span class="pl-c"># 绝对值</span>
-<span class="pl-en">round</span>(<span class="pl-c1">3.14159</span>, <span class="pl-c1">2</span>)    <span class="pl-c"># 四舍五入</span>
-<span class="pl-en">min</span>(<span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">3</span>)         <span class="pl-c"># 最小值</span>
-<span class="pl-en">max</span>(<span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">3</span>)         <span class="pl-c"># 最大值</span>
-<span class="pl-en">sum</span>([<span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">3</span>])       <span class="pl-c"># 求和</span>
-<span class="pl-en">pow</span>(<span class="pl-c1">2</span>, <span class="pl-c1">10</span>)           <span class="pl-c"># 幂运算</span>
-<span class="pl-en">divmod</span>(<span class="pl-c1">10</span>, <span class="pl-c1">3</span>)        <span class="pl-c"># (商, 余数)</span>
+# 数学
+abs(-5)              # 绝对值
+round(3.14159, 2)    # 四舍五入
+min(1, 2, 3)         # 最小值
+max(1, 2, 3)         # 最大值
+sum([1, 2, 3])       # 求和
+pow(2, 10)           # 幂运算
+divmod(10, 3)        # (商, 余数)
 
-<span class="pl-c"># 序列</span>
-<span class="pl-en">len</span>([<span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">3</span>])       <span class="pl-c"># 长度</span>
-<span class="pl-en">sorted</span>([<span class="pl-c1">3</span>, <span class="pl-c1">1</span>, <span class="pl-c1">2</span>])    <span class="pl-c"># 排序</span>
-<span class="pl-en">reversed</span>([<span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">3</span>])  <span class="pl-c"># 反转迭代器</span>
-<span class="pl-en">zip</span>([<span class="pl-c1">1</span>, <span class="pl-c1">2</span>], [<span class="pl-s">"a"</span>, <span class="pl-s">"b"</span>])    <span class="pl-c"># 打包</span>
-<span class="pl-en">enumerate</span>([<span class="pl-s">"a"</span>, <span class="pl-s">"b"</span>])      <span class="pl-c"># 带索引遍历</span>
-<span class="pl-en">any</span>([<span class="pl-c1">False</span>, <span class="pl-c1">True</span>])         <span class="pl-c"># 任一为真</span>
-<span class="pl-en">all</span>([<span class="pl-c1">True</span>, <span class="pl-c1">True</span>])          <span class="pl-c"># 全部为真</span>
-<span class="pl-en">filter</span>(<span class="pl-k">lambda</span> <span class="pl-s1">x</span>: <span class="pl-s1">x</span> <span class="pl-c1">&gt;</span> <span class="pl-c1">2</span>, [<span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">3</span>])    <span class="pl-c"># 过滤</span>
-<span class="pl-en">map</span>(<span class="pl-k">lambda</span> <span class="pl-s1">x</span>: <span class="pl-s1">x</span><span class="pl-c1">**</span><span class="pl-c1">2</span>, [<span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">3</span>])        <span class="pl-c"># 映射</span>
+# 序列
+len([1, 2, 3])       # 长度
+sorted([3, 1, 2])    # 排序
+reversed([1, 2, 3])  # 反转迭代器
+zip([1, 2], ["a", "b"])    # 打包
+enumerate(["a", "b"])      # 带索引遍历
+any([False, True])         # 任一为真
+all([True, True])          # 全部为真
+filter(lambda x: x &gt; 2, [1, 2, 3])    # 过滤
+map(lambda x: x**2, [1, 2, 3])        # 映射
 
-<span class="pl-c"># 输入输出</span>
-<span class="pl-en">print</span>(...)
-<span class="pl-en">input</span>(<span class="pl-s">"提示: "</span>)
+# 输入输出
+print(...)
+input("提示: ")
 
-<span class="pl-c"># 其他</span>
-<span class="pl-en">id</span>(<span class="pl-s1">x</span>)                <span class="pl-c"># 对象内存地址</span>
-<span class="pl-en">hash</span>(<span class="pl-s1">x</span>)              <span class="pl-c"># 哈希值</span>
-<span class="pl-en">dir</span>(<span class="pl-s1">x</span>)               <span class="pl-c"># 属性和方法列表</span>
-<span class="pl-en">help</span>(<span class="pl-s1">x</span>)              <span class="pl-c"># 帮助文档</span>
-<span class="pl-en">callable</span>(<span class="pl-s1">x</span>)          <span class="pl-c"># 是否可调用</span>
-<span class="pl-en">chr</span>(<span class="pl-c1">65</span>)              <span class="pl-c"># ASCII → 字符</span>
-<span class="pl-en">ord</span>(<span class="pl-s">"A"</span>)             <span class="pl-c"># 字符 → ASCII</span></pre></div>
+# 其他
+id(x)                # 对象内存地址
+hash(x)              # 哈希值
+dir(x)               # 属性和方法列表
+help(x)              # 帮助文档
+callable(x)          # 是否可调用
+chr(65)              # ASCII → 字符
+ord("A")             # 字符 → ASCII
+</code></pre>
 <hr>
 <h2>十、常用标准库</h2>
 <h3>os / sys</h3>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">import</span> <span class="pl-s1">sys</span>
+<pre lang="python" class="notranslate"><code class="notranslate">import sys
 
-<span class="pl-s1">sys</span>.<span class="pl-c1">argv</span>                    <span class="pl-c"># 命令行参数</span>
-<span class="pl-s1">sys</span>.<span class="pl-c1">path</span>                    <span class="pl-c"># 模块搜索路径</span>
-<span class="pl-s1">sys</span>.<span class="pl-c1">version</span>                 <span class="pl-c"># Python 版本</span>
-<span class="pl-s1">sys</span>.<span class="pl-c1">platform</span>                <span class="pl-c"># 平台</span>
-<span class="pl-s1">sys</span>.<span class="pl-c1">exit</span>(<span class="pl-c1">0</span>)                 <span class="pl-c"># 退出程序</span>
-<span class="pl-s1">sys</span>.<span class="pl-c1">maxsize</span>                 <span class="pl-c"># 最大整数</span>
-<span class="pl-s1">sys</span>.<span class="pl-c1">stdout</span>.<span class="pl-c1">write</span>(<span class="pl-s">"hi<span class="pl-cce">\n</span>"</span>)    <span class="pl-c"># 标准输出</span></pre></div>
+sys.argv                    # 命令行参数
+sys.path                    # 模块搜索路径
+sys.version                 # Python 版本
+sys.platform                # 平台
+sys.exit(0)                 # 退出程序
+sys.maxsize                 # 最大整数
+sys.stdout.write("hi\n")    # 标准输出
+</code></pre>
 <h3>datetime</h3>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">from</span> <span class="pl-s1">datetime</span> <span class="pl-k">import</span> <span class="pl-s1">datetime</span>, <span class="pl-s1">timedelta</span>, <span class="pl-s1">date</span>
+<pre lang="python" class="notranslate"><code class="notranslate">from datetime import datetime, timedelta, date
 
-<span class="pl-s1">now</span> <span class="pl-c1">=</span> <span class="pl-s1">datetime</span>.<span class="pl-c1">now</span>()                     <span class="pl-c"># 当前时间</span>
-<span class="pl-s1">today</span> <span class="pl-c1">=</span> <span class="pl-s1">date</span>.<span class="pl-c1">today</span>()                     <span class="pl-c"># 今天日期</span>
-<span class="pl-s1">dt</span> <span class="pl-c1">=</span> <span class="pl-en">datetime</span>(<span class="pl-c1">2024</span>, <span class="pl-c1">1</span>, <span class="pl-c1">15</span>, <span class="pl-c1">10</span>, <span class="pl-c1">30</span>, <span class="pl-c1">0</span>)   <span class="pl-c"># 指定时间</span>
+now = datetime.now()                     # 当前时间
+today = date.today()                     # 今天日期
+dt = datetime(2024, 1, 15, 10, 30, 0)   # 指定时间
 
-<span class="pl-c"># 格式化</span>
-<span class="pl-s1">now</span>.<span class="pl-c1">strftime</span>(<span class="pl-s">"%Y-%m-%d %H:%M:%S"</span>)        <span class="pl-c"># → '2024-01-15 10:30:00'</span>
-<span class="pl-s1">now</span>.<span class="pl-c1">strftime</span>(<span class="pl-s">"%Y年%m月%d日"</span>)              <span class="pl-c"># → '2024年01月15日'</span>
+# 格式化
+now.strftime("%Y-%m-%d %H:%M:%S")        # → '2024-01-15 10:30:00'
+now.strftime("%Y年%m月%d日")              # → '2024年01月15日'
 
-<span class="pl-c"># 解析</span>
-<span class="pl-s1">dt</span> <span class="pl-c1">=</span> <span class="pl-s1">datetime</span>.<span class="pl-c1">strptime</span>(<span class="pl-s">"2024-01-15"</span>, <span class="pl-s">"%Y-%m-%d"</span>)
+# 解析
+dt = datetime.strptime("2024-01-15", "%Y-%m-%d")
 
-<span class="pl-c"># 时间运算</span>
-<span class="pl-s1">tomorrow</span> <span class="pl-c1">=</span> <span class="pl-s1">now</span> <span class="pl-c1">+</span> <span class="pl-en">timedelta</span>(<span class="pl-s1">days</span><span class="pl-c1">=</span><span class="pl-c1">1</span>)
-<span class="pl-s1">last_week</span> <span class="pl-c1">=</span> <span class="pl-s1">now</span> <span class="pl-c1">-</span> <span class="pl-en">timedelta</span>(<span class="pl-s1">weeks</span><span class="pl-c1">=</span><span class="pl-c1">1</span>)
-<span class="pl-s1">diff</span> <span class="pl-c1">=</span> <span class="pl-en">datetime</span>(<span class="pl-c1">2024</span>, <span class="pl-c1">12</span>, <span class="pl-c1">31</span>) <span class="pl-c1">-</span> <span class="pl-en">datetime</span>(<span class="pl-c1">2024</span>, <span class="pl-c1">1</span>, <span class="pl-c1">1</span>)
-<span class="pl-en">print</span>(<span class="pl-s1">diff</span>.<span class="pl-c1">days</span>)                         <span class="pl-c"># 365</span>
+# 时间运算
+tomorrow = now + timedelta(days=1)
+last_week = now - timedelta(weeks=1)
+diff = datetime(2024, 12, 31) - datetime(2024, 1, 1)
+print(diff.days)                         # 365
 
-<span class="pl-c"># 时间戳</span>
-<span class="pl-s1">timestamp</span> <span class="pl-c1">=</span> <span class="pl-s1">now</span>.<span class="pl-c1">timestamp</span>()              <span class="pl-c"># datetime → 时间戳</span>
-<span class="pl-s1">dt</span> <span class="pl-c1">=</span> <span class="pl-s1">datetime</span>.<span class="pl-c1">fromtimestamp</span>(<span class="pl-c1">1700000000</span>)  <span class="pl-c"># 时间戳 → datetime</span></pre></div>
+# 时间戳
+timestamp = now.timestamp()              # datetime → 时间戳
+dt = datetime.fromtimestamp(1700000000)  # 时间戳 → datetime
+</code></pre>
 <h3>json</h3>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">import</span> <span class="pl-s1">json</span>
+<pre lang="python" class="notranslate"><code class="notranslate">import json
 
-<span class="pl-c"># 序列化</span>
-<span class="pl-s1">data</span> <span class="pl-c1">=</span> {<span class="pl-s">"name"</span>: <span class="pl-s">"Alice"</span>, <span class="pl-s">"age"</span>: <span class="pl-c1">25</span>, <span class="pl-s">"scores"</span>: [<span class="pl-c1">90</span>, <span class="pl-c1">85</span>, <span class="pl-c1">92</span>]}
-<span class="pl-s1">json_str</span> <span class="pl-c1">=</span> <span class="pl-s1">json</span>.<span class="pl-c1">dumps</span>(<span class="pl-s1">data</span>, <span class="pl-s1">ensure_ascii</span><span class="pl-c1">=</span><span class="pl-c1">False</span>, <span class="pl-s1">indent</span><span class="pl-c1">=</span><span class="pl-c1">2</span>)
+# 序列化
+data = {"name": "Alice", "age": 25, "scores": [90, 85, 92]}
+json_str = json.dumps(data, ensure_ascii=False, indent=2)
 
-<span class="pl-c"># 反序列化</span>
-<span class="pl-s1">data</span> <span class="pl-c1">=</span> <span class="pl-s1">json</span>.<span class="pl-c1">loads</span>(<span class="pl-s">'{"name": "Alice"}'</span>)
+# 反序列化
+data = json.loads('{"name": "Alice"}')
 
-<span class="pl-c"># 文件读写</span>
-<span class="pl-k">with</span> <span class="pl-en">open</span>(<span class="pl-s">"data.json"</span>, <span class="pl-s">"w"</span>, <span class="pl-s1">encoding</span><span class="pl-c1">=</span><span class="pl-s">"utf-8"</span>) <span class="pl-k">as</span> <span class="pl-s1">f</span>:
-    <span class="pl-s1">json</span>.<span class="pl-c1">dump</span>(<span class="pl-s1">data</span>, <span class="pl-s1">f</span>, <span class="pl-s1">ensure_ascii</span><span class="pl-c1">=</span><span class="pl-c1">False</span>, <span class="pl-s1">indent</span><span class="pl-c1">=</span><span class="pl-c1">2</span>)
+# 文件读写
+with open("data.json", "w", encoding="utf-8") as f:
+    json.dump(data, f, ensure_ascii=False, indent=2)
 
-<span class="pl-k">with</span> <span class="pl-en">open</span>(<span class="pl-s">"data.json"</span>, <span class="pl-s">"r"</span>, <span class="pl-s1">encoding</span><span class="pl-c1">=</span><span class="pl-s">"utf-8"</span>) <span class="pl-k">as</span> <span class="pl-s1">f</span>:
-    <span class="pl-s1">data</span> <span class="pl-c1">=</span> <span class="pl-s1">json</span>.<span class="pl-c1">load</span>(<span class="pl-s1">f</span>)</pre></div>
+with open("data.json", "r", encoding="utf-8") as f:
+    data = json.load(f)
+</code></pre>
 <h3>re（正则表达式）</h3>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">import</span> <span class="pl-s1">re</span>
+<pre lang="python" class="notranslate"><code class="notranslate">import re
 
-<span class="pl-s1">text</span> <span class="pl-c1">=</span> <span class="pl-s">"My phone is 138-1234-5678 and email is test@example.com"</span>
+text = "My phone is 138-1234-5678 and email is test@example.com"
 
-<span class="pl-c"># 查找</span>
-<span class="pl-s1">re</span>.<span class="pl-c1">findall</span>(<span class="pl-s">r"\d+"</span>, <span class="pl-s1">text</span>)                  <span class="pl-c"># ['138', '1234', '5678']</span>
-<span class="pl-s1">re</span>.<span class="pl-c1">search</span>(<span class="pl-s">r"\d{3}-\d{4}-\d{4}"</span>, <span class="pl-s1">text</span>)     <span class="pl-c"># 首次匹配</span>
-<span class="pl-s1">re</span>.<span class="pl-c1">match</span>(<span class="pl-s">r"My"</span>, <span class="pl-s1">text</span>)                      <span class="pl-c"># 从头匹配</span>
+# 查找
+re.findall(r"\d+", text)                  # ['138', '1234', '5678']
+re.search(r"\d{3}-\d{4}-\d{4}", text)     # 首次匹配
+re.match(r"My", text)                      # 从头匹配
 
-<span class="pl-c"># 替换</span>
-<span class="pl-s1">re</span>.<span class="pl-c1">sub</span>(<span class="pl-s">r"\d+"</span>, <span class="pl-s">"XXX"</span>, <span class="pl-s1">text</span>)               <span class="pl-c"># 替换所有匹配</span>
-<span class="pl-s1">re</span>.<span class="pl-c1">sub</span>(<span class="pl-s">r"(\d{3})-(\d{4})-(\d{4})"</span>, <span class="pl-s">r"\1****\3"</span>, <span class="pl-s1">text</span>)   <span class="pl-c"># 分组替换</span>
+# 替换
+re.sub(r"\d+", "XXX", text)               # 替换所有匹配
+re.sub(r"(\d{3})-(\d{4})-(\d{4})", r"\1****\3", text)   # 分组替换
 
-<span class="pl-c"># 分割</span>
-<span class="pl-s1">re</span>.<span class="pl-c1">split</span>(<span class="pl-s">r"\s+"</span>, <span class="pl-s">"hello   world  foo"</span>)
+# 分割
+re.split(r"\s+", "hello   world  foo")
 
-<span class="pl-c"># 编译（多次使用时效率更高）</span>
-<span class="pl-s1">pattern</span> <span class="pl-c1">=</span> <span class="pl-s1">re</span>.<span class="pl-c1">compile</span>(<span class="pl-s">r"\b\w+@\w+\.\w+\b"</span>)
-<span class="pl-s1">pattern</span>.<span class="pl-c1">findall</span>(<span class="pl-s1">text</span>)
+# 编译（多次使用时效率更高）
+pattern = re.compile(r"\b\w+@\w+\.\w+\b")
+pattern.findall(text)
 
-<span class="pl-c"># 常用模式</span>
-<span class="pl-c"># \d  数字   \w  字母数字下划线   \s  空白</span>
-<span class="pl-c"># .   任意字符  ^  开头  $  结尾</span>
-<span class="pl-c"># *   0次或多次  +  1次或多次  ?  0次或一次</span>
-<span class="pl-c"># {n,m} n到m次  [...] 字符集  (...) 分组</span></pre></div>
+# 常用模式
+# \d  数字   \w  字母数字下划线   \s  空白
+# .   任意字符  ^  开头  $  结尾
+# *   0次或多次  +  1次或多次  ?  0次或一次
+# {n,m} n到m次  [...] 字符集  (...) 分组
+</code></pre>
 <h3>random</h3>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">import</span> <span class="pl-s1">random</span>
+<pre lang="python" class="notranslate"><code class="notranslate">import random
 
-<span class="pl-s1">random</span>.<span class="pl-c1">random</span>()                    <span class="pl-c"># 0-1 随机浮点数</span>
-<span class="pl-s1">random</span>.<span class="pl-c1">randint</span>(<span class="pl-c1">1</span>, <span class="pl-c1">100</span>)             <span class="pl-c"># 1-100 随机整数（含两端）</span>
-<span class="pl-s1">random</span>.<span class="pl-c1">uniform</span>(<span class="pl-c1">1.0</span>, <span class="pl-c1">10.0</span>)          <span class="pl-c"># 随机浮点数</span>
-<span class="pl-s1">random</span>.<span class="pl-c1">choice</span>([<span class="pl-s">"a"</span>, <span class="pl-s">"b"</span>, <span class="pl-s">"c"</span>])     <span class="pl-c"># 随机选一个</span>
-<span class="pl-s1">random</span>.<span class="pl-c1">choices</span>([<span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">3</span>], <span class="pl-s1">k</span><span class="pl-c1">=</span><span class="pl-c1">5</span>)     <span class="pl-c"># 随机选 k 个（可重复）</span>
-<span class="pl-s1">random</span>.<span class="pl-c1">sample</span>([<span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">3</span>, <span class="pl-c1">4</span>, <span class="pl-c1">5</span>], <span class="pl-c1">3</span>)  <span class="pl-c"># 随机选 3 个（不重复）</span>
-<span class="pl-s1">random</span>.<span class="pl-c1">shuffle</span>(<span class="pl-s1">lst</span>)                <span class="pl-c"># 打乱列表（原地）</span>
-<span class="pl-s1">random</span>.<span class="pl-c1">seed</span>(<span class="pl-c1">42</span>)                    <span class="pl-c"># 固定随机种子（可复现）</span></pre></div>
+random.random()                    # 0-1 随机浮点数
+random.randint(1, 100)             # 1-100 随机整数（含两端）
+random.uniform(1.0, 10.0)          # 随机浮点数
+random.choice(["a", "b", "c"])     # 随机选一个
+random.choices([1, 2, 3], k=5)     # 随机选 k 个（可重复）
+random.sample([1, 2, 3, 4, 5], 3)  # 随机选 3 个（不重复）
+random.shuffle(lst)                # 打乱列表（原地）
+random.seed(42)                    # 固定随机种子（可复现）
+</code></pre>
 <h3>collections</h3>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">from</span> <span class="pl-s1">collections</span> <span class="pl-k">import</span> <span class="pl-v">Counter</span>, <span class="pl-s1">defaultdict</span>, <span class="pl-v">OrderedDict</span>, <span class="pl-s1">namedtuple</span>, <span class="pl-s1">deque</span>
+<pre lang="python" class="notranslate"><code class="notranslate">from collections import Counter, defaultdict, OrderedDict, namedtuple, deque
 
-<span class="pl-c"># Counter - 计数器</span>
-<span class="pl-s1">c</span> <span class="pl-c1">=</span> <span class="pl-en">Counter</span>(<span class="pl-s">"aabbbccddd"</span>)
-<span class="pl-s1">c</span>.<span class="pl-c1">most_common</span>(<span class="pl-c1">2</span>)              <span class="pl-c"># [('d', 3), ('b', 3)]</span>
-<span class="pl-s1">c</span>[<span class="pl-s">"a"</span>]                        <span class="pl-c"># 2</span>
+# Counter - 计数器
+c = Counter("aabbbccddd")
+c.most_common(2)              # [('d', 3), ('b', 3)]
+c["a"]                        # 2
 
-<span class="pl-c"># defaultdict - 带默认值的字典</span>
-<span class="pl-s1">dd</span> <span class="pl-c1">=</span> <span class="pl-en">defaultdict</span>(<span class="pl-s1">list</span>)
-<span class="pl-s1">dd</span>[<span class="pl-s">"key"</span>].<span class="pl-c1">append</span>(<span class="pl-c1">1</span>)           <span class="pl-c"># 自动创建空列表</span>
+# defaultdict - 带默认值的字典
+dd = defaultdict(list)
+dd["key"].append(1)           # 自动创建空列表
 
-<span class="pl-c"># namedtuple - 命名元组</span>
-<span class="pl-v">Point</span> <span class="pl-c1">=</span> <span class="pl-en">namedtuple</span>(<span class="pl-s">"Point"</span>, [<span class="pl-s">"x"</span>, <span class="pl-s">"y"</span>])
-<span class="pl-s1">p</span> <span class="pl-c1">=</span> <span class="pl-en">Point</span>(<span class="pl-c1">1</span>, <span class="pl-c1">2</span>)
-<span class="pl-s1">p</span>.<span class="pl-c1">x</span>                           <span class="pl-c"># 1</span>
+# namedtuple - 命名元组
+Point = namedtuple("Point", ["x", "y"])
+p = Point(1, 2)
+p.x                           # 1
 
-<span class="pl-c"># deque - 双端队列</span>
-<span class="pl-s1">dq</span> <span class="pl-c1">=</span> <span class="pl-en">deque</span>([<span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">3</span>])
-<span class="pl-s1">dq</span>.<span class="pl-c1">appendleft</span>(<span class="pl-c1">0</span>)              <span class="pl-c"># 左侧添加</span>
-<span class="pl-s1">dq</span>.<span class="pl-c1">append</span>(<span class="pl-c1">4</span>)                  <span class="pl-c"># 右侧添加</span>
-<span class="pl-s1">dq</span>.<span class="pl-c1">popleft</span>()                  <span class="pl-c"># 左侧弹出</span>
-<span class="pl-s1">dq</span>.<span class="pl-c1">pop</span>()                      <span class="pl-c"># 右侧弹出</span></pre></div>
+# deque - 双端队列
+dq = deque([1, 2, 3])
+dq.appendleft(0)              # 左侧添加
+dq.append(4)                  # 右侧添加
+dq.popleft()                  # 左侧弹出
+dq.pop()                      # 右侧弹出
+</code></pre>
 <h3>itertools</h3>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">from</span> <span class="pl-s1">itertools</span> <span class="pl-k">import</span> <span class="pl-s1">chain</span>, <span class="pl-s1">combinations</span>, <span class="pl-s1">groupby</span>, <span class="pl-s1">product</span>, <span class="pl-s1">count</span>, <span class="pl-s1">islice</span>
+<pre lang="python" class="notranslate"><code class="notranslate">from itertools import chain, combinations, groupby, product, count, islice
 
-<span class="pl-c"># 链接多个可迭代对象</span>
-<span class="pl-en">list</span>(<span class="pl-en">chain</span>([<span class="pl-c1">1</span>, <span class="pl-c1">2</span>], [<span class="pl-c1">3</span>, <span class="pl-c1">4</span>]))           <span class="pl-c"># [1, 2, 3, 4]</span>
+# 链接多个可迭代对象
+list(chain([1, 2], [3, 4]))           # [1, 2, 3, 4]
 
-<span class="pl-c"># 排列组合</span>
-<span class="pl-en">list</span>(<span class="pl-en">combinations</span>(<span class="pl-s">"ABC"</span>, <span class="pl-c1">2</span>))          <span class="pl-c"># [('A','B'), ('A','C'), ('B','C')]</span>
-<span class="pl-en">list</span>(<span class="pl-en">product</span>([<span class="pl-c1">1</span>, <span class="pl-c1">2</span>], [<span class="pl-s">"a"</span>, <span class="pl-s">"b"</span>]))     <span class="pl-c"># 笛卡尔积</span>
+# 排列组合
+list(combinations("ABC", 2))          # [('A','B'), ('A','C'), ('B','C')]
+list(product([1, 2], ["a", "b"]))     # 笛卡尔积
 
-<span class="pl-c"># 分组</span>
-<span class="pl-s1">data</span> <span class="pl-c1">=</span> [(<span class="pl-s">"A"</span>, <span class="pl-c1">1</span>), (<span class="pl-s">"A"</span>, <span class="pl-c1">2</span>), (<span class="pl-s">"B"</span>, <span class="pl-c1">3</span>)]
-<span class="pl-k">for</span> <span class="pl-s1">key</span>, <span class="pl-s1">group</span> <span class="pl-c1">in</span> <span class="pl-en">groupby</span>(<span class="pl-s1">data</span>, <span class="pl-s1">key</span><span class="pl-c1">=</span><span class="pl-k">lambda</span> <span class="pl-s1">x</span>: <span class="pl-s1">x</span>[<span class="pl-c1">0</span>]):
-    <span class="pl-en">print</span>(<span class="pl-s1">key</span>, <span class="pl-en">list</span>(<span class="pl-s1">group</span>))
+# 分组
+data = [("A", 1), ("A", 2), ("B", 3)]
+for key, group in groupby(data, key=lambda x: x[0]):
+    print(key, list(group))
 
-<span class="pl-c"># 无限迭代</span>
-<span class="pl-k">for</span> <span class="pl-s1">i</span> <span class="pl-c1">in</span> <span class="pl-en">islice</span>(<span class="pl-en">count</span>(<span class="pl-c1">10</span>), <span class="pl-c1">5</span>):        <span class="pl-c"># 10, 11, 12, 13, 14</span>
-    <span class="pl-en">print</span>(<span class="pl-s1">i</span>)</pre></div>
+# 无限迭代
+for i in islice(count(10), 5):        # 10, 11, 12, 13, 14
+    print(i)
+</code></pre>
 <h3>functools</h3>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">from</span> <span class="pl-s1">functools</span> <span class="pl-k">import</span> <span class="pl-s1">lru_cache</span>, <span class="pl-s1">partial</span>, <span class="pl-s1">reduce</span>
+<pre lang="python" class="notranslate"><code class="notranslate">from functools import lru_cache, partial, reduce
 
-<span class="pl-c"># 缓存（记忆化）</span>
-<span class="pl-en">@<span class="pl-en">lru_cache</span>(<span class="pl-s1">maxsize</span><span class="pl-c1">=</span><span class="pl-c1">128</span>)</span>
-<span class="pl-k">def</span> <span class="pl-en">fibonacci</span>(<span class="pl-s1">n</span>):
-    <span class="pl-k">if</span> <span class="pl-s1">n</span> <span class="pl-c1">&lt;</span> <span class="pl-c1">2</span>:
-        <span class="pl-k">return</span> <span class="pl-s1">n</span>
-    <span class="pl-k">return</span> <span class="pl-en">fibonacci</span>(<span class="pl-s1">n</span><span class="pl-c1">-</span><span class="pl-c1">1</span>) <span class="pl-c1">+</span> <span class="pl-en">fibonacci</span>(<span class="pl-s1">n</span><span class="pl-c1">-</span><span class="pl-c1">2</span>)
+# 缓存（记忆化）
+@lru_cache(maxsize=128)
+def fibonacci(n):
+    if n &lt; 2:
+        return n
+    return fibonacci(n-1) + fibonacci(n-2)
 
-<span class="pl-c"># 偏函数</span>
-<span class="pl-k">def</span> <span class="pl-en">power</span>(<span class="pl-s1">base</span>, <span class="pl-s1">exp</span>):
-    <span class="pl-k">return</span> <span class="pl-s1">base</span> <span class="pl-c1">**</span> <span class="pl-s1">exp</span>
+# 偏函数
+def power(base, exp):
+    return base ** exp
 
-<span class="pl-s1">square</span> <span class="pl-c1">=</span> <span class="pl-en">partial</span>(<span class="pl-s1">power</span>, <span class="pl-s1">exp</span><span class="pl-c1">=</span><span class="pl-c1">2</span>)
-<span class="pl-s1">cube</span> <span class="pl-c1">=</span> <span class="pl-en">partial</span>(<span class="pl-s1">power</span>, <span class="pl-s1">exp</span><span class="pl-c1">=</span><span class="pl-c1">3</span>)
+square = partial(power, exp=2)
+cube = partial(power, exp=3)
 
-<span class="pl-c"># reduce</span>
-<span class="pl-k">from</span> <span class="pl-s1">functools</span> <span class="pl-k">import</span> <span class="pl-s1">reduce</span>
-<span class="pl-s1">result</span> <span class="pl-c1">=</span> <span class="pl-en">reduce</span>(<span class="pl-k">lambda</span> <span class="pl-s1">x</span>, <span class="pl-s1">y</span>: <span class="pl-s1">x</span> <span class="pl-c1">+</span> <span class="pl-s1">y</span>, [<span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">3</span>, <span class="pl-c1">4</span>, <span class="pl-c1">5</span>])    <span class="pl-c"># 15</span></pre></div>
+# reduce
+from functools import reduce
+result = reduce(lambda x, y: x + y, [1, 2, 3, 4, 5])    # 15
+</code></pre>
 <h3>logging</h3>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">import</span> <span class="pl-s1">logging</span>
+<pre lang="python" class="notranslate"><code class="notranslate">import logging
 
-<span class="pl-c"># 基本配置</span>
-<span class="pl-s1">logging</span>.<span class="pl-c1">basicConfig</span>(
-    <span class="pl-s1">level</span><span class="pl-c1">=</span><span class="pl-s1">logging</span>.<span class="pl-c1">INFO</span>,
-    <span class="pl-s1">format</span><span class="pl-c1">=</span><span class="pl-s">"%(asctime)s [%(levelname)s] %(name)s: %(message)s"</span>,
-    <span class="pl-s1">datefmt</span><span class="pl-c1">=</span><span class="pl-s">"%Y-%m-%d %H:%M:%S"</span>,
-    <span class="pl-s1">handlers</span><span class="pl-c1">=</span>[
-        <span class="pl-s1">logging</span>.<span class="pl-c1">FileHandler</span>(<span class="pl-s">"app.log"</span>, <span class="pl-s1">encoding</span><span class="pl-c1">=</span><span class="pl-s">"utf-8"</span>),
-        <span class="pl-s1">logging</span>.<span class="pl-c1">StreamHandler</span>()
+# 基本配置
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S",
+    handlers=[
+        logging.FileHandler("app.log", encoding="utf-8"),
+        logging.StreamHandler()
     ]
 )
 
-<span class="pl-s1">logger</span> <span class="pl-c1">=</span> <span class="pl-s1">logging</span>.<span class="pl-c1">getLogger</span>(<span class="pl-s1">__name__</span>)
+logger = logging.getLogger(__name__)
 
-<span class="pl-s1">logger</span>.<span class="pl-c1">debug</span>(<span class="pl-s">"调试信息"</span>)
-<span class="pl-s1">logger</span>.<span class="pl-c1">info</span>(<span class="pl-s">"普通信息"</span>)
-<span class="pl-s1">logger</span>.<span class="pl-c1">warning</span>(<span class="pl-s">"警告"</span>)
-<span class="pl-s1">logger</span>.<span class="pl-c1">error</span>(<span class="pl-s">"错误"</span>)
-<span class="pl-s1">logger</span>.<span class="pl-c1">critical</span>(<span class="pl-s">"严重错误"</span>)</pre></div>
+logger.debug("调试信息")
+logger.info("普通信息")
+logger.warning("警告")
+logger.error("错误")
+logger.critical("严重错误")
+</code></pre>
 <h3>argparse（命令行参数解析）</h3>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">import</span> <span class="pl-s1">argparse</span>
+<pre lang="python" class="notranslate"><code class="notranslate">import argparse
 
-<span class="pl-s1">parser</span> <span class="pl-c1">=</span> <span class="pl-s1">argparse</span>.<span class="pl-c1">ArgumentParser</span>(<span class="pl-s1">description</span><span class="pl-c1">=</span><span class="pl-s">"示例程序"</span>)
-<span class="pl-s1">parser</span>.<span class="pl-c1">add_argument</span>(<span class="pl-s">"name"</span>, <span class="pl-s1">help</span><span class="pl-c1">=</span><span class="pl-s">"姓名"</span>)
-<span class="pl-s1">parser</span>.<span class="pl-c1">add_argument</span>(<span class="pl-s">"-a"</span>, <span class="pl-s">"--age"</span>, <span class="pl-s1">type</span><span class="pl-c1">=</span><span class="pl-s1">int</span>, <span class="pl-s1">default</span><span class="pl-c1">=</span><span class="pl-c1">0</span>, <span class="pl-s1">help</span><span class="pl-c1">=</span><span class="pl-s">"年龄"</span>)
-<span class="pl-s1">parser</span>.<span class="pl-c1">add_argument</span>(<span class="pl-s">"-v"</span>, <span class="pl-s">"--verbose"</span>, <span class="pl-s1">action</span><span class="pl-c1">=</span><span class="pl-s">"store_true"</span>, <span class="pl-s1">help</span><span class="pl-c1">=</span><span class="pl-s">"详细输出"</span>)
+parser = argparse.ArgumentParser(description="示例程序")
+parser.add_argument("name", help="姓名")
+parser.add_argument("-a", "--age", type=int, default=0, help="年龄")
+parser.add_argument("-v", "--verbose", action="store_true", help="详细输出")
 
-<span class="pl-s1">args</span> <span class="pl-c1">=</span> <span class="pl-s1">parser</span>.<span class="pl-c1">parse_args</span>()
-<span class="pl-en">print</span>(<span class="pl-s">f"Name: <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">args</span>.<span class="pl-c1">name</span><span class="pl-kos">}</span></span>, Age: <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">args</span>.<span class="pl-c1">age</span><span class="pl-kos">}</span></span>, Verbose: <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">args</span>.<span class="pl-c1">verbose</span><span class="pl-kos">}</span></span>"</span>)
+args = parser.parse_args()
+print(f"Name: {args.name}, Age: {args.age}, Verbose: {args.verbose}")
 
-<span class="pl-c"># 运行: python script.py Alice --age 25 --verbose</span></pre></div>
+# 运行: python script.py Alice --age 25 --verbose
+</code></pre>
 <hr>
 <h2>十一、并发编程</h2>
 <h3>多线程</h3>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">import</span> <span class="pl-s1">threading</span>
-<span class="pl-k">import</span> <span class="pl-s1">time</span>
+<pre lang="python" class="notranslate"><code class="notranslate">import threading
+import time
 
-<span class="pl-k">def</span> <span class="pl-en">worker</span>(<span class="pl-s1">name</span>, <span class="pl-s1">delay</span>):
-    <span class="pl-k">for</span> <span class="pl-s1">i</span> <span class="pl-c1">in</span> <span class="pl-en">range</span>(<span class="pl-c1">3</span>):
-        <span class="pl-en">print</span>(<span class="pl-s">f"<span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">name</span><span class="pl-kos">}</span></span>: <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">i</span><span class="pl-kos">}</span></span>"</span>)
-        <span class="pl-s1">time</span>.<span class="pl-c1">sleep</span>(<span class="pl-s1">delay</span>)
+def worker(name, delay):
+    for i in range(3):
+        print(f"{name}: {i}")
+        time.sleep(delay)
 
-<span class="pl-c"># 创建线程</span>
-<span class="pl-s1">t1</span> <span class="pl-c1">=</span> <span class="pl-s1">threading</span>.<span class="pl-c1">Thread</span>(<span class="pl-s1">target</span><span class="pl-c1">=</span><span class="pl-s1">worker</span>, <span class="pl-s1">args</span><span class="pl-c1">=</span>(<span class="pl-s">"Thread-1"</span>, <span class="pl-c1">1</span>))
-<span class="pl-s1">t2</span> <span class="pl-c1">=</span> <span class="pl-s1">threading</span>.<span class="pl-c1">Thread</span>(<span class="pl-s1">target</span><span class="pl-c1">=</span><span class="pl-s1">worker</span>, <span class="pl-s1">args</span><span class="pl-c1">=</span>(<span class="pl-s">"Thread-2"</span>, <span class="pl-c1">0.5</span>))
+# 创建线程
+t1 = threading.Thread(target=worker, args=("Thread-1", 1))
+t2 = threading.Thread(target=worker, args=("Thread-2", 0.5))
 
-<span class="pl-s1">t1</span>.<span class="pl-c1">start</span>()
-<span class="pl-s1">t2</span>.<span class="pl-c1">start</span>()
+t1.start()
+t2.start()
 
-<span class="pl-s1">t1</span>.<span class="pl-c1">join</span>()          <span class="pl-c"># 等待线程结束</span>
-<span class="pl-s1">t2</span>.<span class="pl-c1">join</span>()
+t1.join()          # 等待线程结束
+t2.join()
 
-<span class="pl-c"># 线程锁</span>
-<span class="pl-s1">lock</span> <span class="pl-c1">=</span> <span class="pl-s1">threading</span>.<span class="pl-c1">Lock</span>()
+# 线程锁
+lock = threading.Lock()
 
-<span class="pl-k">def</span> <span class="pl-en">safe_increment</span>(<span class="pl-s1">counter</span>):
-    <span class="pl-k">with</span> <span class="pl-s1">lock</span>:
-        <span class="pl-s1">counter</span>[<span class="pl-s">"value"</span>] <span class="pl-c1">+=</span> <span class="pl-c1">1</span>
+def safe_increment(counter):
+    with lock:
+        counter["value"] += 1
 
-<span class="pl-c"># 线程池</span>
-<span class="pl-k">from</span> <span class="pl-s1">concurrent</span>.<span class="pl-s1">futures</span> <span class="pl-k">import</span> <span class="pl-v">ThreadPoolExecutor</span>
+# 线程池
+from concurrent.futures import ThreadPoolExecutor
 
-<span class="pl-k">with</span> <span class="pl-en">ThreadPoolExecutor</span>(<span class="pl-s1">max_workers</span><span class="pl-c1">=</span><span class="pl-c1">4</span>) <span class="pl-k">as</span> <span class="pl-s1">executor</span>:
-    <span class="pl-s1">futures</span> <span class="pl-c1">=</span> [<span class="pl-s1">executor</span>.<span class="pl-c1">submit</span>(<span class="pl-s1">worker</span>, <span class="pl-s">f"T<span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">i</span><span class="pl-kos">}</span></span>"</span>, <span class="pl-c1">1</span>) <span class="pl-k">for</span> <span class="pl-s1">i</span> <span class="pl-c1">in</span> <span class="pl-en">range</span>(<span class="pl-c1">4</span>)]
-    <span class="pl-k">for</span> <span class="pl-s1">future</span> <span class="pl-c1">in</span> <span class="pl-s1">futures</span>:
-        <span class="pl-en">print</span>(<span class="pl-s1">future</span>.<span class="pl-c1">result</span>())</pre></div>
+with ThreadPoolExecutor(max_workers=4) as executor:
+    futures = [executor.submit(worker, f"T{i}", 1) for i in range(4)]
+    for future in futures:
+        print(future.result())
+</code></pre>
 <h3>多进程</h3>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">from</span> <span class="pl-s1">multiprocessing</span> <span class="pl-k">import</span> <span class="pl-v">Process</span>, <span class="pl-v">Pool</span>, <span class="pl-v">Queue</span>
-<span class="pl-k">import</span> <span class="pl-s1">os</span>
+<pre lang="python" class="notranslate"><code class="notranslate">from multiprocessing import Process, Pool, Queue
+import os
 
-<span class="pl-k">def</span> <span class="pl-en">task</span>(<span class="pl-s1">name</span>):
-    <span class="pl-en">print</span>(<span class="pl-s">f"Process <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">name</span><span class="pl-kos">}</span></span>: PID=<span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">os</span>.<span class="pl-c1">getpid</span>()<span class="pl-kos">}</span></span>"</span>)
+def task(name):
+    print(f"Process {name}: PID={os.getpid()}")
 
-<span class="pl-c"># 创建进程</span>
-<span class="pl-s1">p</span> <span class="pl-c1">=</span> <span class="pl-en">Process</span>(<span class="pl-s1">target</span><span class="pl-c1">=</span><span class="pl-s1">task</span>, <span class="pl-s1">args</span><span class="pl-c1">=</span>(<span class="pl-s">"Worker"</span>,))
-<span class="pl-s1">p</span>.<span class="pl-c1">start</span>()
-<span class="pl-s1">p</span>.<span class="pl-c1">join</span>()
+# 创建进程
+p = Process(target=task, args=("Worker",))
+p.start()
+p.join()
 
-<span class="pl-c"># 进程池</span>
-<span class="pl-k">with</span> <span class="pl-en">Pool</span>(<span class="pl-s1">processes</span><span class="pl-c1">=</span><span class="pl-c1">4</span>) <span class="pl-k">as</span> <span class="pl-s1">pool</span>:
-    <span class="pl-s1">results</span> <span class="pl-c1">=</span> <span class="pl-s1">pool</span>.<span class="pl-c1">map</span>(<span class="pl-s1">task</span>, [<span class="pl-s">"A"</span>, <span class="pl-s">"B"</span>, <span class="pl-s">"C"</span>, <span class="pl-s">"D"</span>])
+# 进程池
+with Pool(processes=4) as pool:
+    results = pool.map(task, ["A", "B", "C", "D"])
 
-<span class="pl-c"># 进程间通信</span>
-<span class="pl-s1">q</span> <span class="pl-c1">=</span> <span class="pl-en">Queue</span>()</pre></div>
+# 进程间通信
+q = Queue()
+</code></pre>
 <h3>异步编程（asyncio）</h3>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">import</span> <span class="pl-s1">asyncio</span>
+<pre lang="python" class="notranslate"><code class="notranslate">import asyncio
 
-<span class="pl-k">async</span> <span class="pl-k">def</span> <span class="pl-en">fetch</span>(<span class="pl-s1">url</span>):
-    <span class="pl-en">print</span>(<span class="pl-s">f"开始请求: <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">url</span><span class="pl-kos">}</span></span>"</span>)
-    <span class="pl-k">await</span> <span class="pl-s1">asyncio</span>.<span class="pl-c1">sleep</span>(<span class="pl-c1">1</span>)          <span class="pl-c"># 模拟 IO 操作</span>
-    <span class="pl-k">return</span> <span class="pl-s">f"响应: <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">url</span><span class="pl-kos">}</span></span>"</span>
+async def fetch(url):
+    print(f"开始请求: {url}")
+    await asyncio.sleep(1)          # 模拟 IO 操作
+    return f"响应: {url}"
 
-<span class="pl-k">async</span> <span class="pl-k">def</span> <span class="pl-en">main</span>():
-    <span class="pl-c"># 并发执行多个协程</span>
-    <span class="pl-s1">tasks</span> <span class="pl-c1">=</span> [<span class="pl-en">fetch</span>(<span class="pl-s">f"http://example.com/<span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">i</span><span class="pl-kos">}</span></span>"</span>) <span class="pl-k">for</span> <span class="pl-s1">i</span> <span class="pl-c1">in</span> <span class="pl-en">range</span>(<span class="pl-c1">5</span>)]
-    <span class="pl-s1">results</span> <span class="pl-c1">=</span> <span class="pl-k">await</span> <span class="pl-s1">asyncio</span>.<span class="pl-c1">gather</span>(<span class="pl-c1">*</span><span class="pl-s1">tasks</span>)
-    <span class="pl-k">for</span> <span class="pl-s1">r</span> <span class="pl-c1">in</span> <span class="pl-s1">results</span>:
-        <span class="pl-en">print</span>(<span class="pl-s1">r</span>)
+async def main():
+    # 并发执行多个协程
+    tasks = [fetch(f"http://example.com/{i}") for i in range(5)]
+    results = await asyncio.gather(*tasks)
+    for r in results:
+        print(r)
 
-<span class="pl-s1">asyncio</span>.<span class="pl-c1">run</span>(<span class="pl-en">main</span>())
+asyncio.run(main())
 
-<span class="pl-c"># 异步 HTTP 请求（需安装 aiohttp）</span>
-<span class="pl-c"># import aiohttp</span>
-<span class="pl-c"># async def fetch_all(urls):</span>
-<span class="pl-c">#     async with aiohttp.ClientSession() as session:</span>
-<span class="pl-c">#         tasks = [session.get(url) for url in urls]</span>
-<span class="pl-c">#         return await asyncio.gather(*tasks)</span></pre></div>
+# 异步 HTTP 请求（需安装 aiohttp）
+# import aiohttp
+# async def fetch_all(urls):
+#     async with aiohttp.ClientSession() as session:
+#         tasks = [session.get(url) for url in urls]
+#         return await asyncio.gather(*tasks)
+</code></pre>
 <hr>
 <h2>十二、虚拟环境与包管理</h2>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 创建虚拟环境</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 创建虚拟环境
 python -m venv venv
 
-<span class="pl-c"><span class="pl-c">#</span> 激活虚拟环境</span>
-<span class="pl-c1">source</span> venv/bin/activate        <span class="pl-c"><span class="pl-c">#</span> Linux / macOS</span>
-venv<span class="pl-cce">\S</span>cripts<span class="pl-cce">\a</span>ctivate           <span class="pl-c"><span class="pl-c">#</span> Windows</span>
+# 激活虚拟环境
+source venv/bin/activate        # Linux / macOS
+venv\Scripts\activate           # Windows
 
-<span class="pl-c"><span class="pl-c">#</span> 退出虚拟环境</span>
+# 退出虚拟环境
 deactivate
 
-<span class="pl-c"><span class="pl-c">#</span> 安装包</span>
+# 安装包
 pip install requests
-pip install requests==2.31.0    <span class="pl-c"><span class="pl-c">#</span> 指定版本</span>
-pip install -r requirements.txt <span class="pl-c"><span class="pl-c">#</span> 从文件安装</span>
-pip install --upgrade pip       <span class="pl-c"><span class="pl-c">#</span> 升级 pip</span>
+pip install requests==2.31.0    # 指定版本
+pip install -r requirements.txt # 从文件安装
+pip install --upgrade pip       # 升级 pip
 
-<span class="pl-c"><span class="pl-c">#</span> 导出/安装依赖</span>
-pip freeze <span class="pl-k">&gt;</span> requirements.txt
+# 导出/安装依赖
+pip freeze &gt; requirements.txt
 
-<span class="pl-c"><span class="pl-c">#</span> 常用 pip 命令</span>
-pip list                        <span class="pl-c"><span class="pl-c">#</span> 已安装包列表</span>
-pip show requests               <span class="pl-c"><span class="pl-c">#</span> 查看包详情</span>
-pip uninstall requests          <span class="pl-c"><span class="pl-c">#</span> 卸载</span>
-pip install -e <span class="pl-c1">.</span>                <span class="pl-c"><span class="pl-c">#</span> 安装本地包（开发模式）</span></pre></div>
+# 常用 pip 命令
+pip list                        # 已安装包列表
+pip show requests               # 查看包详情
+pip uninstall requests          # 卸载
+pip install -e .                # 安装本地包（开发模式）
+</code></pre>
 <p><strong>requirements.txt 示例：</strong></p>
 <pre class="notranslate"><code class="notranslate">requests==2.31.0
 flask&gt;=2.0
@@ -952,64 +979,65 @@ pandas~=2.0
 </code></pre>
 <hr>
 <h2>十三、常用开发技巧</h2>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-c"># 1. 交换变量</span>
-<span class="pl-s1">a</span>, <span class="pl-s1">b</span> <span class="pl-c1">=</span> <span class="pl-s1">b</span>, <span class="pl-s1">a</span>
+<pre lang="python" class="notranslate"><code class="notranslate"># 1. 交换变量
+a, b = b, a
 
-<span class="pl-c"># 2. 链式比较</span>
-<span class="pl-k">if</span> <span class="pl-c1">1</span> <span class="pl-c1">&lt;</span> <span class="pl-s1">x</span> <span class="pl-c1">&lt;</span> <span class="pl-c1">10</span>:
-    <span class="pl-k">pass</span>
+# 2. 链式比较
+if 1 &lt; x &lt; 10:
+    pass
 
-<span class="pl-c"># 3. 字符串翻转</span>
-<span class="pl-s1">s</span>[::<span class="pl-c1">-</span><span class="pl-c1">1</span>]
+# 3. 字符串翻转
+s[::-1]
 
-<span class="pl-c"># 4. 列表展平</span>
-<span class="pl-k">from</span> <span class="pl-s1">itertools</span> <span class="pl-k">import</span> <span class="pl-s1">chain</span>
-<span class="pl-s1">flat</span> <span class="pl-c1">=</span> <span class="pl-en">list</span>(<span class="pl-s1">chain</span>.<span class="pl-c1">from_iterable</span>([[<span class="pl-c1">1</span>, <span class="pl-c1">2</span>], [<span class="pl-c1">3</span>, <span class="pl-c1">4</span>], [<span class="pl-c1">5</span>, <span class="pl-c1">6</span>]]))
+# 4. 列表展平
+from itertools import chain
+flat = list(chain.from_iterable([[1, 2], [3, 4], [5, 6]]))
 
-<span class="pl-c"># 5. 字典合并（Python 3.9+）</span>
-<span class="pl-s1">merged</span> <span class="pl-c1">=</span> <span class="pl-s1">d1</span> <span class="pl-c1">|</span> <span class="pl-s1">d2</span>
+# 5. 字典合并（Python 3.9+）
+merged = d1 | d2
 
-<span class="pl-c"># 6. 获取最大/最小值的索引</span>
-<span class="pl-s1">max_idx</span> <span class="pl-c1">=</span> <span class="pl-en">max</span>(<span class="pl-en">range</span>(<span class="pl-en">len</span>(<span class="pl-s1">lst</span>)), <span class="pl-s1">key</span><span class="pl-c1">=</span><span class="pl-k">lambda</span> <span class="pl-s1">i</span>: <span class="pl-s1">lst</span>[<span class="pl-s1">i</span>])
+# 6. 获取最大/最小值的索引
+max_idx = max(range(len(lst)), key=lambda i: lst[i])
 
-<span class="pl-c"># 7. 列表去重（保持顺序）</span>
-<span class="pl-s1">seen</span> <span class="pl-c1">=</span> <span class="pl-en">set</span>()
-<span class="pl-s1">unique</span> <span class="pl-c1">=</span> [<span class="pl-s1">x</span> <span class="pl-k">for</span> <span class="pl-s1">x</span> <span class="pl-c1">in</span> <span class="pl-s1">lst</span> <span class="pl-k">if</span> <span class="pl-c1">not</span> (<span class="pl-s1">x</span> <span class="pl-c1">in</span> <span class="pl-s1">seen</span> <span class="pl-c1">or</span> <span class="pl-s1">seen</span>.<span class="pl-c1">add</span>(<span class="pl-s1">x</span>))]
+# 7. 列表去重（保持顺序）
+seen = set()
+unique = [x for x in lst if not (x in seen or seen.add(x))]
 
-<span class="pl-c"># 8. 反转字典</span>
-<span class="pl-s1">inverted</span> <span class="pl-c1">=</span> {<span class="pl-s1">v</span>: <span class="pl-s1">k</span> <span class="pl-k">for</span> <span class="pl-s1">k</span>, <span class="pl-s1">v</span> <span class="pl-c1">in</span> <span class="pl-s1">d</span>.<span class="pl-c1">items</span>()}
+# 8. 反转字典
+inverted = {v: k for k, v in d.items()}
 
-<span class="pl-c"># 9. 打印带颜色的输出</span>
-<span class="pl-en">print</span>(<span class="pl-s">"<span class="pl-cce">\033</span>[91m红色文字<span class="pl-cce">\033</span>[0m"</span>)
-<span class="pl-en">print</span>(<span class="pl-s">"<span class="pl-cce">\033</span>[92m绿色文字<span class="pl-cce">\033</span>[0m"</span>)
-<span class="pl-en">print</span>(<span class="pl-s">"<span class="pl-cce">\033</span>[93m黄色文字<span class="pl-cce">\033</span>[0m"</span>)
+# 9. 打印带颜色的输出
+print("\033[91m红色文字\033[0m")
+print("\033[92m绿色文字\033[0m")
+print("\033[93m黄色文字\033[0m")
 
-<span class="pl-c"># 10. 占位符</span>
-<span class="pl-s1">todo</span> <span class="pl-c1">=</span> ...            <span class="pl-c"># Ellipsis，常用于占位</span>
-<span class="pl-k">pass</span>                  <span class="pl-c"># 空语句</span>
+# 10. 占位符
+todo = ...            # Ellipsis，常用于占位
+pass                  # 空语句
 
-<span class="pl-c"># 11. 测量执行时间</span>
-<span class="pl-k">import</span> <span class="pl-s1">time</span>
-<span class="pl-s1">start</span> <span class="pl-c1">=</span> <span class="pl-s1">time</span>.<span class="pl-c1">perf_counter</span>()
-<span class="pl-c"># ... 代码 ...</span>
-<span class="pl-en">print</span>(<span class="pl-s">f"耗时: <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">time</span>.<span class="pl-c1">perf_counter</span>() <span class="pl-c1">-</span> <span class="pl-s1">start</span>:.6f<span class="pl-kos">}</span></span>s"</span>)
+# 11. 测量执行时间
+import time
+start = time.perf_counter()
+# ... 代码 ...
+print(f"耗时: {time.perf_counter() - start:.6f}s")
 
-<span class="pl-c"># 12. 链式安全取值</span>
-<span class="pl-k">from</span> <span class="pl-s1">functools</span> <span class="pl-k">import</span> <span class="pl-s1">reduce</span>
-<span class="pl-s1">value</span> <span class="pl-c1">=</span> <span class="pl-en">reduce</span>(<span class="pl-k">lambda</span> <span class="pl-s1">d</span>, <span class="pl-s1">k</span>: <span class="pl-s1">d</span>.<span class="pl-c1">get</span>(<span class="pl-s1">k</span>, {}), [<span class="pl-s">"a"</span>, <span class="pl-s">"b"</span>, <span class="pl-s">"c"</span>], <span class="pl-s1">data</span>)
+# 12. 链式安全取值
+from functools import reduce
+value = reduce(lambda d, k: d.get(k, {}), ["a", "b", "c"], data)
 
-<span class="pl-c"># 13. 枚举遍历（带起始值）</span>
-<span class="pl-k">for</span> <span class="pl-s1">i</span>, <span class="pl-s1">val</span> <span class="pl-c1">in</span> <span class="pl-en">enumerate</span>(<span class="pl-s1">lst</span>, <span class="pl-s1">start</span><span class="pl-c1">=</span><span class="pl-c1">1</span>):
-    <span class="pl-en">print</span>(<span class="pl-s1">i</span>, <span class="pl-s1">val</span>)
+# 13. 枚举遍历（带起始值）
+for i, val in enumerate(lst, start=1):
+    print(i, val)
 
-<span class="pl-c"># 14. 使用 dataclass 替代普通类</span>
-<span class="pl-k">from</span> <span class="pl-s1">dataclasses</span> <span class="pl-k">import</span> <span class="pl-s1">dataclass</span>
+# 14. 使用 dataclass 替代普通类
+from dataclasses import dataclass
 
-<span class="pl-en">@<span class="pl-en">dataclass</span></span>
-<span class="pl-k">class</span> <span class="pl-v">User</span>:
-    <span class="pl-s1">name</span>: <span class="pl-smi">str</span>
-    <span class="pl-s1">age</span>: <span class="pl-smi">int</span>
-    <span class="pl-s1">email</span>: <span class="pl-smi">str</span> <span class="pl-c1">=</span> <span class="pl-s">""</span></pre></div>
+@dataclass
+class User:
+    name: str
+    age: int
+    email: str = ""
+</code></pre>
 <hr>
 <h2>十四、第三方常用库速查</h2>
 <markdown-accessiblity-table><table role="table">
@@ -1115,139 +1143,143 @@ pandas~=2.0
 </table></markdown-accessiblity-table>
 <hr>
 <h2>十五、HTTP 请求示例（requests）</h2>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">import</span> <span class="pl-s1">requests</span>
+<pre lang="python" class="notranslate"><code class="notranslate">import requests
 
-<span class="pl-c"># GET 请求</span>
-<span class="pl-s1">resp</span> <span class="pl-c1">=</span> <span class="pl-s1">requests</span>.<span class="pl-c1">get</span>(<span class="pl-s">"https://api.example.com/users"</span>, <span class="pl-s1">params</span><span class="pl-c1">=</span>{<span class="pl-s">"page"</span>: <span class="pl-c1">1</span>})
-<span class="pl-en">print</span>(<span class="pl-s1">resp</span>.<span class="pl-c1">status_code</span>)         <span class="pl-c"># 200</span>
-<span class="pl-en">print</span>(<span class="pl-s1">resp</span>.<span class="pl-c1">json</span>())              <span class="pl-c"># 解析 JSON</span>
-<span class="pl-en">print</span>(<span class="pl-s1">resp</span>.<span class="pl-c1">text</span>)                <span class="pl-c"># 文本内容</span>
-<span class="pl-en">print</span>(<span class="pl-s1">resp</span>.<span class="pl-c1">headers</span>)             <span class="pl-c"># 响应头</span>
+# GET 请求
+resp = requests.get("https://api.example.com/users", params={"page": 1})
+print(resp.status_code)         # 200
+print(resp.json())              # 解析 JSON
+print(resp.text)                # 文本内容
+print(resp.headers)             # 响应头
 
-<span class="pl-c"># POST 请求</span>
-<span class="pl-s1">resp</span> <span class="pl-c1">=</span> <span class="pl-s1">requests</span>.<span class="pl-c1">post</span>(
-    <span class="pl-s">"https://api.example.com/users"</span>,
-    <span class="pl-s1">json</span><span class="pl-c1">=</span>{<span class="pl-s">"name"</span>: <span class="pl-s">"Alice"</span>, <span class="pl-s">"age"</span>: <span class="pl-c1">25</span>},
-    <span class="pl-s1">headers</span><span class="pl-c1">=</span>{<span class="pl-s">"Authorization"</span>: <span class="pl-s">"Bearer token123"</span>}
+# POST 请求
+resp = requests.post(
+    "https://api.example.com/users",
+    json={"name": "Alice", "age": 25},
+    headers={"Authorization": "Bearer token123"}
 )
 
-<span class="pl-c"># 文件上传</span>
-<span class="pl-k">with</span> <span class="pl-en">open</span>(<span class="pl-s">"file.png"</span>, <span class="pl-s">"rb"</span>) <span class="pl-k">as</span> <span class="pl-s1">f</span>:
-    <span class="pl-s1">resp</span> <span class="pl-c1">=</span> <span class="pl-s1">requests</span>.<span class="pl-c1">post</span>(<span class="pl-s">"https://api.example.com/upload"</span>, <span class="pl-s1">files</span><span class="pl-c1">=</span>{<span class="pl-s">"file"</span>: <span class="pl-s1">f</span>})
+# 文件上传
+with open("file.png", "rb") as f:
+    resp = requests.post("https://api.example.com/upload", files={"file": f})
 
-<span class="pl-c"># 超时与异常</span>
-<span class="pl-k">try</span>:
-    <span class="pl-s1">resp</span> <span class="pl-c1">=</span> <span class="pl-s1">requests</span>.<span class="pl-c1">get</span>(<span class="pl-s">"https://api.example.com"</span>, <span class="pl-s1">timeout</span><span class="pl-c1">=</span><span class="pl-c1">5</span>)
-    <span class="pl-s1">resp</span>.<span class="pl-c1">raise_for_status</span>()
-<span class="pl-k">except</span> <span class="pl-s1">requests</span>.<span class="pl-c1">exceptions</span>.<span class="pl-c1">Timeout</span>:
-    <span class="pl-en">print</span>(<span class="pl-s">"请求超时"</span>)
-<span class="pl-k">except</span> <span class="pl-s1">requests</span>.<span class="pl-c1">exceptions</span>.<span class="pl-c1">RequestException</span> <span class="pl-k">as</span> <span class="pl-s1">e</span>:
-    <span class="pl-en">print</span>(<span class="pl-s">f"请求错误: <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">e</span><span class="pl-kos">}</span></span>"</span>)
+# 超时与异常
+try:
+    resp = requests.get("https://api.example.com", timeout=5)
+    resp.raise_for_status()
+except requests.exceptions.Timeout:
+    print("请求超时")
+except requests.exceptions.RequestException as e:
+    print(f"请求错误: {e}")
 
-<span class="pl-c"># Session（保持 Cookie、连接复用）</span>
-<span class="pl-s1">session</span> <span class="pl-c1">=</span> <span class="pl-s1">requests</span>.<span class="pl-c1">Session</span>()
-<span class="pl-s1">session</span>.<span class="pl-c1">headers</span>.<span class="pl-c1">update</span>({<span class="pl-s">"Authorization"</span>: <span class="pl-s">"Bearer token123"</span>})
-<span class="pl-s1">resp1</span> <span class="pl-c1">=</span> <span class="pl-s1">session</span>.<span class="pl-c1">get</span>(<span class="pl-s">"https://api.example.com/user"</span>)
-<span class="pl-s1">resp2</span> <span class="pl-c1">=</span> <span class="pl-s1">session</span>.<span class="pl-c1">get</span>(<span class="pl-s">"https://api.example.com/orders"</span>)
+# Session（保持 Cookie、连接复用）
+session = requests.Session()
+session.headers.update({"Authorization": "Bearer token123"})
+resp1 = session.get("https://api.example.com/user")
+resp2 = session.get("https://api.example.com/orders")
 
-<span class="pl-c"># 下载文件</span>
-<span class="pl-s1">resp</span> <span class="pl-c1">=</span> <span class="pl-s1">requests</span>.<span class="pl-c1">get</span>(<span class="pl-s">"https://example.com/large_file.zip"</span>, <span class="pl-s1">stream</span><span class="pl-c1">=</span><span class="pl-c1">True</span>)
-<span class="pl-k">with</span> <span class="pl-en">open</span>(<span class="pl-s">"file.zip"</span>, <span class="pl-s">"wb"</span>) <span class="pl-k">as</span> <span class="pl-s1">f</span>:
-    <span class="pl-k">for</span> <span class="pl-s1">chunk</span> <span class="pl-c1">in</span> <span class="pl-s1">resp</span>.<span class="pl-c1">iter_content</span>(<span class="pl-s1">chunk_size</span><span class="pl-c1">=</span><span class="pl-c1">8192</span>):
-        <span class="pl-s1">f</span>.<span class="pl-c1">write</span>(<span class="pl-s1">chunk</span>)</pre></div>
+# 下载文件
+resp = requests.get("https://example.com/large_file.zip", stream=True)
+with open("file.zip", "wb") as f:
+    for chunk in resp.iter_content(chunk_size=8192):
+        f.write(chunk)
+</code></pre>
 <hr>
 <h2>十六、数据库操作示例</h2>
 <h3>SQLite</h3>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">import</span> <span class="pl-s1">sqlite3</span>
+<pre lang="python" class="notranslate"><code class="notranslate">import sqlite3
 
-<span class="pl-s1">conn</span> <span class="pl-c1">=</span> <span class="pl-s1">sqlite3</span>.<span class="pl-c1">connect</span>(<span class="pl-s">"mydb.db"</span>)
-<span class="pl-s1">cursor</span> <span class="pl-c1">=</span> <span class="pl-s1">conn</span>.<span class="pl-c1">cursor</span>()
+conn = sqlite3.connect("mydb.db")
+cursor = conn.cursor()
 
-<span class="pl-c"># 建表</span>
-<span class="pl-s1">cursor</span>.<span class="pl-c1">execute</span>(<span class="pl-s">"""</span>
-<span class="pl-s">    CREATE TABLE IF NOT EXISTS users (</span>
-<span class="pl-s">        id INTEGER PRIMARY KEY AUTOINCREMENT,</span>
-<span class="pl-s">        name TEXT NOT NULL,</span>
-<span class="pl-s">        age INTEGER</span>
-<span class="pl-s">    )</span>
-<span class="pl-s">"""</span>)
+# 建表
+cursor.execute("""
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        age INTEGER
+    )
+""")
 
-<span class="pl-c"># 插入</span>
-<span class="pl-s1">cursor</span>.<span class="pl-c1">execute</span>(<span class="pl-s">"INSERT INTO users (name, age) VALUES (?, ?)"</span>, (<span class="pl-s">"Alice"</span>, <span class="pl-c1">25</span>))
-<span class="pl-s1">cursor</span>.<span class="pl-c1">executemany</span>(<span class="pl-s">"INSERT INTO users (name, age) VALUES (?, ?)"</span>,
-                   [(<span class="pl-s">"Bob"</span>, <span class="pl-c1">30</span>), (<span class="pl-s">"Charlie"</span>, <span class="pl-c1">35</span>)])
-<span class="pl-s1">conn</span>.<span class="pl-c1">commit</span>()
+# 插入
+cursor.execute("INSERT INTO users (name, age) VALUES (?, ?)", ("Alice", 25))
+cursor.executemany("INSERT INTO users (name, age) VALUES (?, ?)",
+                   [("Bob", 30), ("Charlie", 35)])
+conn.commit()
 
-<span class="pl-c"># 查询</span>
-<span class="pl-s1">cursor</span>.<span class="pl-c1">execute</span>(<span class="pl-s">"SELECT * FROM users WHERE age &gt; ?"</span>, (<span class="pl-c1">20</span>,))
-<span class="pl-s1">rows</span> <span class="pl-c1">=</span> <span class="pl-s1">cursor</span>.<span class="pl-c1">fetchall</span>()
-<span class="pl-k">for</span> <span class="pl-s1">row</span> <span class="pl-c1">in</span> <span class="pl-s1">rows</span>:
-    <span class="pl-en">print</span>(<span class="pl-s1">row</span>)
+# 查询
+cursor.execute("SELECT * FROM users WHERE age &gt; ?", (20,))
+rows = cursor.fetchall()
+for row in rows:
+    print(row)
 
-<span class="pl-c"># 更新与删除</span>
-<span class="pl-s1">cursor</span>.<span class="pl-c1">execute</span>(<span class="pl-s">"UPDATE users SET age = ? WHERE name = ?"</span>, (<span class="pl-c1">26</span>, <span class="pl-s">"Alice"</span>))
-<span class="pl-s1">cursor</span>.<span class="pl-c1">execute</span>(<span class="pl-s">"DELETE FROM users WHERE name = ?"</span>, (<span class="pl-s">"Charlie"</span>,))
-<span class="pl-s1">conn</span>.<span class="pl-c1">commit</span>()
+# 更新与删除
+cursor.execute("UPDATE users SET age = ? WHERE name = ?", (26, "Alice"))
+cursor.execute("DELETE FROM users WHERE name = ?", ("Charlie",))
+conn.commit()
 
-<span class="pl-s1">conn</span>.<span class="pl-c1">close</span>()
+conn.close()
 
-<span class="pl-c"># 推荐用 with 管理连接</span>
-<span class="pl-k">with</span> <span class="pl-s1">sqlite3</span>.<span class="pl-c1">connect</span>(<span class="pl-s">"mydb.db"</span>) <span class="pl-k">as</span> <span class="pl-s1">conn</span>:
-    <span class="pl-s1">conn</span>.<span class="pl-c1">execute</span>(<span class="pl-s">"INSERT INTO users (name, age) VALUES (?, ?)"</span>, (<span class="pl-s">"Dave"</span>, <span class="pl-c1">28</span>))</pre></div>
+# 推荐用 with 管理连接
+with sqlite3.connect("mydb.db") as conn:
+    conn.execute("INSERT INTO users (name, age) VALUES (?, ?)", ("Dave", 28))
+</code></pre>
 <h3>MySQL（pymysql）</h3>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">import</span> <span class="pl-s1">pymysql</span>
+<pre lang="python" class="notranslate"><code class="notranslate">import pymysql
 
-<span class="pl-s1">conn</span> <span class="pl-c1">=</span> <span class="pl-s1">pymysql</span>.<span class="pl-c1">connect</span>(
-    <span class="pl-s1">host</span><span class="pl-c1">=</span><span class="pl-s">"localhost"</span>,
-    <span class="pl-s1">user</span><span class="pl-c1">=</span><span class="pl-s">"root"</span>,
-    <span class="pl-s1">password</span><span class="pl-c1">=</span><span class="pl-s">"password"</span>,
-    <span class="pl-s1">database</span><span class="pl-c1">=</span><span class="pl-s">"mydb"</span>,
-    <span class="pl-s1">charset</span><span class="pl-c1">=</span><span class="pl-s">"utf8mb4"</span>
+conn = pymysql.connect(
+    host="localhost",
+    user="root",
+    password="password",
+    database="mydb",
+    charset="utf8mb4"
 )
 
-<span class="pl-k">with</span> <span class="pl-s1">conn</span>.<span class="pl-c1">cursor</span>() <span class="pl-k">as</span> <span class="pl-s1">cursor</span>:
-    <span class="pl-s1">cursor</span>.<span class="pl-c1">execute</span>(<span class="pl-s">"SELECT * FROM users WHERE age &gt; %s"</span>, (<span class="pl-c1">20</span>,))
-    <span class="pl-s1">results</span> <span class="pl-c1">=</span> <span class="pl-s1">cursor</span>.<span class="pl-c1">fetchall</span>()
-    <span class="pl-k">for</span> <span class="pl-s1">row</span> <span class="pl-c1">in</span> <span class="pl-s1">results</span>:
-        <span class="pl-en">print</span>(<span class="pl-s1">row</span>)
+with conn.cursor() as cursor:
+    cursor.execute("SELECT * FROM users WHERE age &gt; %s", (20,))
+    results = cursor.fetchall()
+    for row in results:
+        print(row)
 
-<span class="pl-s1">conn</span>.<span class="pl-c1">close</span>()</pre></div>
+conn.close()
+</code></pre>
 <hr>
 <h2>十七、测试（pytest）</h2>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-c"># test_calc.py</span>
-<span class="pl-k">def</span> <span class="pl-en">add</span>(<span class="pl-s1">a</span>, <span class="pl-s1">b</span>):
-    <span class="pl-k">return</span> <span class="pl-s1">a</span> <span class="pl-c1">+</span> <span class="pl-s1">b</span>
+<pre lang="python" class="notranslate"><code class="notranslate"># test_calc.py
+def add(a, b):
+    return a + b
 
-<span class="pl-k">def</span> <span class="pl-en">test_add</span>():
-    <span class="pl-k">assert</span> <span class="pl-en">add</span>(<span class="pl-c1">1</span>, <span class="pl-c1">2</span>) <span class="pl-c1">==</span> <span class="pl-c1">3</span>
-    <span class="pl-k">assert</span> <span class="pl-en">add</span>(<span class="pl-c1">-</span><span class="pl-c1">1</span>, <span class="pl-c1">1</span>) <span class="pl-c1">==</span> <span class="pl-c1">0</span>
+def test_add():
+    assert add(1, 2) == 3
+    assert add(-1, 1) == 0
 
-<span class="pl-k">def</span> <span class="pl-en">test_add_float</span>():
-    <span class="pl-k">assert</span> <span class="pl-en">add</span>(<span class="pl-c1">0.1</span>, <span class="pl-c1">0.2</span>) <span class="pl-c1">==</span> <span class="pl-s1">pytest</span>.<span class="pl-c1">approx</span>(<span class="pl-c1">0.3</span>)
+def test_add_float():
+    assert add(0.1, 0.2) == pytest.approx(0.3)
 
-<span class="pl-c"># fixture</span>
-<span class="pl-k">import</span> <span class="pl-s1">pytest</span>
+# fixture
+import pytest
 
-<span class="pl-en">@<span class="pl-s1">pytest</span>.<span class="pl-c1">fixture</span></span>
-<span class="pl-k">def</span> <span class="pl-en">sample_data</span>():
-    <span class="pl-k">return</span> [<span class="pl-c1">1</span>, <span class="pl-c1">2</span>, <span class="pl-c1">3</span>, <span class="pl-c1">4</span>, <span class="pl-c1">5</span>]
+@pytest.fixture
+def sample_data():
+    return [1, 2, 3, 4, 5]
 
-<span class="pl-k">def</span> <span class="pl-en">test_with_fixture</span>(<span class="pl-s1">sample_data</span>):
-    <span class="pl-k">assert</span> <span class="pl-en">len</span>(<span class="pl-s1">sample_data</span>) <span class="pl-c1">==</span> <span class="pl-c1">5</span>
+def test_with_fixture(sample_data):
+    assert len(sample_data) == 5
 
-<span class="pl-c"># 参数化</span>
-<span class="pl-en">@<span class="pl-s1">pytest</span>.<span class="pl-c1">mark</span>.<span class="pl-c1">parametrize</span>(<span class="pl-s">"input,expected"</span>, [</span>
-<span class="pl-en">    (<span class="pl-c1">1</span>, <span class="pl-c1">2</span>),</span>
-<span class="pl-en">    (<span class="pl-c1">2</span>, <span class="pl-c1">4</span>),</span>
-<span class="pl-en">    (<span class="pl-c1">3</span>, <span class="pl-c1">6</span>),</span>
-<span class="pl-en">])</span>
-<span class="pl-k">def</span> <span class="pl-en">test_double</span>(<span class="pl-s1">input</span>, <span class="pl-s1">expected</span>):
-    <span class="pl-k">assert</span> <span class="pl-s1">input</span> <span class="pl-c1">*</span> <span class="pl-c1">2</span> <span class="pl-c1">==</span> <span class="pl-s1">expected</span>
+# 参数化
+@pytest.mark.parametrize("input,expected", [
+    (1, 2),
+    (2, 4),
+    (3, 6),
+])
+def test_double(input, expected):
+    assert input * 2 == expected
 
-<span class="pl-c"># 运行测试</span>
-<span class="pl-c"># pytest test_calc.py -v</span>
-<span class="pl-c"># pytest -v --tb=short</span>
-<span class="pl-c"># pytest -k "test_add"</span></pre></div>
+# 运行测试
+# pytest test_calc.py -v
+# pytest -v --tb=short
+# pytest -k "test_add"
+</code></pre>
 <hr>
 <h2>十八、常见报错与解决</h2>
 <markdown-accessiblity-table><table role="table">
@@ -1323,27 +1355,28 @@ pandas~=2.0
 </table></markdown-accessiblity-table>
 <hr>
 <h2>十九、Python 版本新特性速查</h2>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-c"># Python 3.8</span>
-:<span class="pl-c1">=</span> (<span class="pl-s1">海象运算符</span>)
-<span class="pl-k">if</span> (<span class="pl-s1">n</span> <span class="pl-c1">:=</span> <span class="pl-en">len</span>(<span class="pl-s1">data</span>)) <span class="pl-c1">&gt;</span> <span class="pl-c1">10</span>:
-    <span class="pl-en">print</span>(<span class="pl-s">f"too long: <span class="pl-s1"><span class="pl-kos">{</span><span class="pl-s1">n</span><span class="pl-kos">}</span></span>"</span>)
+<pre lang="python" class="notranslate"><code class="notranslate"># Python 3.8
+:= (海象运算符)
+if (n := len(data)) &gt; 10:
+    print(f"too long: {n}")
 
-<span class="pl-c"># Python 3.9</span>
-<span class="pl-s1">d1</span> <span class="pl-c1">|</span> <span class="pl-s1">d2</span>                    <span class="pl-c"># 字典合并</span>
-<span class="pl-s1">d</span> <span class="pl-c1">|=</span> {<span class="pl-s">"key"</span>: <span class="pl-s">"value"</span>}      <span class="pl-c"># 字典更新</span>
-<span class="pl-s1">list</span>[<span class="pl-s1">str</span>]                  <span class="pl-c"># 类型提示（无需 typing）</span>
+# Python 3.9
+d1 | d2                    # 字典合并
+d |= {"key": "value"}      # 字典更新
+list[str]                  # 类型提示（无需 typing）
 
-<span class="pl-c"># Python 3.10</span>
-<span class="pl-s1">match</span><span class="pl-c1">-</span><span class="pl-s1">case</span>                 <span class="pl-c"># 模式匹配</span>
-<span class="pl-s1">x</span>: <span class="pl-s1">int</span> <span class="pl-c1">|</span> <span class="pl-s1">float</span>             <span class="pl-c"># 联合类型</span>
+# Python 3.10
+match-case                 # 模式匹配
+x: int | float             # 联合类型
 
-<span class="pl-c"># Python 3.11</span>
-<span class="pl-v">ExceptionGroup</span>             <span class="pl-c"># 异常组</span>
-<span class="pl-s1">tomllib</span>                    <span class="pl-c"># 读取 TOML 文件</span>
+# Python 3.11
+ExceptionGroup             # 异常组
+tomllib                    # 读取 TOML 文件
 
-<span class="pl-c"># Python 3.12</span>
-type <span class="pl-s1">aliases</span>               <span class="pl-c"># 类型别名</span>
-<span class="pl-s1">f</span><span class="pl-c1">-</span><span class="pl-s1">string</span> <span class="pl-s1">改进</span>               <span class="pl-c"># 嵌套引号</span></pre></div></div>
+# Python 3.12
+type aliases               # 类型别名
+f-string 改进               # 嵌套引号
+</code></pre></div>
 <div style="font-size:small;margin-top:8px;float:right;">转载请注明出处</div>
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
